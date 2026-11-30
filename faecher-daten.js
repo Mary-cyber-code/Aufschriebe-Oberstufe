@@ -201,6 +201,13 @@ const subjectData = {
     section: "orchidee",
     type: "Wahlfach",
     accent: "lavender",
-    categories: []
+    categories: [
+      {
+        name: "J1",
+        topics: [
+          { title: "Psychisches System, Methoden, Paradigmen & Wahrnehmung", link: "psychologie/grundlagen-paradigmen-wahrnehmung.html" }
+        ]
+      }
+    ]
   }
 };

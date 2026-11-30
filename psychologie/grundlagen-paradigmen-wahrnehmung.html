@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychologie: Psychisches System, Methoden, Paradigmen &amp; Wahrnehmung</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap');
+
+        :root {
+            --paper-white: #F8F6F1;
+            --paper-cream: #FDFCF8;
+            --text-primary: #2D3A2E;
+            --text-secondary: #5A6B5C;
+            --gold: #C9A96E;
+            --forest: #3A5A3F;
+            --crimson: #9E3B2E;
+            --nav-bg: rgba(248, 246, 241, 0.95);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--paper-white);
+            color: var(--text-primary);
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 0.5rem; }
+        h1 { font-size: 2.1rem; text-align: center; margin-bottom: 1.5rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.9rem; }
+        h2 { font-size: 1.65rem; margin-top: 1.2rem; border-bottom: 1px solid rgba(201, 169, 110, 0.35); padding-bottom: 0.3rem; }
+        h2:first-of-type { margin-top: 0.2rem; }
+        h3 { font-size: 1.25rem; margin-top: 1rem; color: var(--text-primary); }
+
+        p { margin-bottom: 0.85rem; }
+        ul, ol { margin-bottom: 0.95rem; padding-left: 1.8rem; }
+        li { margin-bottom: 0.36rem; }
+
+        .highlight { color: var(--forest); font-weight: 600; }
+        .warn { color: var(--crimson); font-weight: 600; }
+
+        sub, sup { line-height: 0; vertical-align: baseline; font-size: 0.8em; }
+        sub { position: relative; top: 0.3em; }
+        sup { position: relative; top: -0.3em; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; background-color: var(--nav-bg); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 15px 20px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); border-bottom: 1px solid var(--gold);
+        }
+        .nav-group { display: flex; gap: 15px; align-items: center; }
+        .nav-btn {
+            background: transparent; border: 1px solid var(--forest); color: var(--forest); padding: 8px 16px;
+            font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 0.9rem; cursor: pointer; border-radius: 4px;
+            transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--forest); color: var(--paper-white); }
+        .nav-btn.gold { border-color: var(--gold); color: var(--text-primary); }
+        .nav-btn.gold:hover { background: var(--gold); color: #fff; }
+
+        /* Dropdown */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none; position: absolute; background-color: var(--paper-cream); min-width: 290px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1); border: 1px solid var(--gold); border-radius: 4px;
+            z-index: 1; top: 100%; left: 0; margin-top: 5px; max-height: 70vh; overflow-y: auto;
+        }
+        .dropdown.show .dropdown-content { display: block; }
+        .dropdown-item {
+            color: var(--text-primary); padding: 11px 16px; text-decoration: none; display: block; cursor: pointer;
+            font-family: 'Raleway', sans-serif; font-size: 0.9rem; border-bottom: 1px solid rgba(201, 169, 110, 0.1); transition: background 0.2s;
+        }
+        .dropdown-item:hover { background-color: rgba(201, 169, 110, 0.1); color: var(--forest); }
+        .dropdown-item:last-child { border-bottom: none; }
+
+        /* Container & Plakat-Modus (2-Spalten-Kartenraster) */
+        .content-wrapper { margin: 0 auto; transition: all 0.3s ease; }
+        body:not(.print-mode) .content-wrapper { max-width: 1500px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+        body:not(.print-mode) .page { display: contents; }
+        body:not(.print-mode) .page-footer { display: none !important; }
+        body:not(.print-mode) .card {
+            background: var(--paper-cream); border: 1px solid var(--gold); border-radius: 8px; padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); flex: 1 1 600px; max-width: 100%;
+        }
+
+        /* Tabellen */
+        .table-wrapper { overflow-x: auto; margin-bottom: 1.2rem; border-radius: 4px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02); border: 1px solid rgba(201, 169, 110, 0.25); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+        th, td { padding: 9px 13px; text-align: left; border-bottom: 1px solid rgba(45, 58, 46, 0.1); vertical-align: top; }
+        th { background-color: rgba(58, 90, 63, 0.06); color: var(--forest); font-family: 'Playfair Display', serif; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Druck-Modus (A4) */
+        body.print-mode { background-color: #E2E2E2; padding-top: 90px; font-size: 0.78rem; line-height: 1.33; }
+        body.print-mode h1 { font-size: 1.5rem; margin-bottom: 0.7rem; padding-bottom: 0.35rem; }
+        body.print-mode h2 { font-size: 1.18rem; margin-top: 0.65rem; padding-bottom: 0.16rem; }
+        body.print-mode h3 { font-size: 0.98rem; margin-top: 0.5rem; margin-bottom: 0.18rem; }
+        body.print-mode p, body.print-mode ul, body.print-mode ol { margin-bottom: 0.45rem; }
+        body.print-mode li { margin-bottom: 0.15rem; }
+        body.print-mode th, body.print-mode td { padding: 4px 7px; font-size: 0.74rem; }
+
+        body.print-mode .content-wrapper { max-width: none; padding: 0; display: block; }
+        body.print-mode .page {
+            width: 210mm; height: auto; min-height: 297mm; padding: 12mm 13mm; margin: 0 auto 20mm auto; background: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: visible; break-after: page;
+        }
+        body.print-mode .card { background: transparent; border: none; padding: 0; box-shadow: none; margin-bottom: 0; }
+
+        .page-footer {
+            margin-top: auto; border-top: 1px solid var(--gold); padding-top: 10px;
+            display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); font-family: 'Playfair Display', serif;
+        }
+
+        @media (max-width: 768px) {
+            #btn-fullscreen { display: none !important; }
+            .nav-group { gap: 8px; flex-wrap: wrap; justify-content: center; }
+            .nav-btn { padding: 6px 10px; font-size: 0.8rem; }
+            nav { padding: 10px; }
+        }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            nav { display: none !important; }
+        }
+
+        /* PC-Modus */
+        @media screen and (min-width: 1200px) {
+            html:not(:has(body.print-mode)) { font-size: 17.5px; }
+            body:not(.print-mode) { font-weight: 500; line-height: 1.65; --text-secondary: #4A5A4C; }
+            body:not(.print-mode) h1, body:not(.print-mode) h2, body:not(.print-mode) h3, body:not(.print-mode) .highlight { font-weight: 700; }
+            body:not(.print-mode) .card { border-width: 1.5px; padding: 32px 36px; box-shadow: 0 6px 22px rgba(45, 58, 46, 0.07); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-group">
+            <a href="../index.html" class="nav-btn">← Journal</a>
+            <div class="dropdown">
+                <button type="button" class="nav-btn" id="btn-inhalt">Inhalt ▼</button>
+                <div class="dropdown-content" id="toc-dropdown"></div>
+            </div>
+            <button type="button" class="nav-btn" id="btn-fullscreen">Vollbild</button>
+            <button type="button" class="nav-btn active" id="btn-plakat">Plakat-Modus</button>
+            <button type="button" class="nav-btn" id="btn-druck">Druck-Modus (A4)</button>
+            <button type="button" class="nav-btn gold" id="btn-save-pdf">📄 Als PDF speichern</button>
+            <button type="button" class="nav-btn" id="btn-print">🖨️ Drucken</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper" id="content">
+
+        <!-- ============================================================
+             SEITE 1: THEMA 1 – DAS PSYCHISCHE SYSTEM
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-1">
+                <h1 id="sec-titel">Psychisches System, Methoden, Paradigmen &amp; Wahrnehmung<br><small style="font-size: 0.58em; font-weight: normal;">(Psychologie · J1)</small></h1>
+
+                <h2 id="sec-1">Thema 1: Das psychische System</h2>
+
+                <h3 id="sec-1-1">1. Psychologie als Wissenschaft &amp; Die Elefanten-Geschichte</h3>
+                <ul>
+                    <li><span class="highlight">Psychologie:</span> Empirische Wissenschaft vom <span class="highlight">Erleben, Verhalten und Handeln</span> des Menschen (bewusste &amp; unbewusste Vorgänge &rarr; bestimmen Wesen, Verhalten, Wohlergehen).</li>
+                    <li><span class="highlight">Erleben vs. Verhalten:</span> <span class="highlight">Erleben</span> = innere, nicht von außen beobachtbare Zustände &amp; Vorgänge (Gedanken, Gefühle) &ne; <span class="highlight">Verhalten</span> = sämtliche (beobachtbare) Aktivitäten eines Menschen.</li>
+                    <li><span class="highlight">Abgrenzung:</span> &ne; Esoterik/Gläser rücken, Seelenspionage, Bauchgefühl („ich denke, ich fühle“), Kummerkasten, Selbsttherapie („eigene Probleme lösen“), „Psycho-Kacke“, weltfremd.</li>
+                    <li><span class="highlight">Besonderheit:</span> Mensch = selbst Gegenstand &amp; unmittelbar betroffen &rarr; Voraussetzung für Gelingen: Offenheit &amp; Ernsthaftigkeit.</li>
+                    <li><span class="highlight">Aristoteles (<em>„Das Ganze ist mehr als die Summe seiner Teile“</em>):</span> Zusammenspiel von Einzelteilen erzeugt Neues/Besseres als isolierte Betrachtung &rarr; <span class="highlight">Transfer:</span> Mensch/Psyche nur im vernetzten Zusammenspiel aller Faktoren (&ne; isolierte Einzelfaktoren) verstehbar.</li>
+                    <li><span class="highlight">Die Elefanten-Geschichte:</span> 6 blinde Weise ertasten je nur 1 Teil eines Elefanten (Stoßzahn = Speer, Flanke = Wand, Bein = Baum, Rüssel = Schlange, Ohr = Fächer, Schwanz = Seil) &amp; streiten &rarr; jeder hat teilweise Recht, alle irren im Ganzen &rarr; <span class="highlight">Transfer:</span> Menschliches Erleben &amp; Verhalten = hochkomplex; einzelne Beobachtungen/Perspektiven erfassen nur Teilaspekte &rarr; Psychologie braucht multiperspektivische, systematische Gesamtbetrachtung (&harr; Aristoteles).</li>
+                </ul>
+
+                <h3 id="sec-1-2">2. Modell des psychischen Systems nach Nolting &amp; Paulus</h3>
+                <ul>
+                    <li><span class="highlight">Status:</span> <span class="highlight">theorieneutral</span> = grundlegende Verstehenshilfe unabhängig von einzelnen Paradigmen/Theorien.</li>
+                    <li><span class="highlight">Kreislauf:</span> Bisherige Entwicklung (Reifen + Lernen) &rarr; prägt Personale Dispositionen &harr; beeinflussen Aktuelle innere Prozesse &amp; Verhalten &harr; Kontext/Situation (Anreger &rarr; aufnehmen &rarr; Verhalten wirkt ein &rarr; Effekte) &rarr; über Reifen/Lernen zurück zur Weiterentwicklung der Person.</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Säule 1: Person<br><small>(„Was kann man über X sagen?“)</small></th>
+                            <th>Säule 2: Aktuelle Prozesse &amp; Verhalten<br><small>(„Zu erklären ist…“)</small></th>
+                            <th>Säule 3: Kontext / Situation<br><small>(„Wann und wo tritt das Verhalten auf?“)</small></th>
+                        </tr>
+                        <tr>
+                            <td>
+                                • <span class="highlight">Bisherige Entwicklung (Entwicklungsfaktoren):</span> Reifen (Genom, Anlagen, alterstypische Entwicklung) + Lernen/Sozialisation (Modelle, Bekräftigungen/Bestrafungen, Einsichten, vergangene Situationen: Familie, Schule, Beruf) + körperliche Verletzungen/Krankheiten/Beeinträchtigungen <em>(Melden: frühere Auslach-/Loberfahrungen, Erziehung, private Belastungen)</em>.<br><br>
+                                • <span class="highlight">Personale Dispositionen (Personfaktoren):</span> Motive/Ziele (Leistung, Anerkennung, Kontakt, Hilfsbereitschaft, Vergeltung), Einstellungen (zu sich &amp; Umwelt: Vertrauen/Misstrauen/Feindseligkeit), Kompetenzen/Fähigkeiten (Wissen, Denkfähigkeiten, Arbeitstechniken, kommunikative Fertigkeiten), Gewohnheiten, Temperament/Grundstimmung (Erregbarkeit) <em>(Melden: Leistungs-/Anerkennungsmotiv, Fachwissen, Schüchternheit)</em>.<br><br>
+                                • <span class="highlight">Weiterentwicklung:</span> fortlaufende Veränderung der Dispositionen durch neues Reifen &amp; Lernen aus Erfahrungen <em>(Melden: Erfolgserlebnisse &rarr; langfristig mehr Selbstvertrauen)</em>.
+                            </td>
+                            <td>
+                                • <span class="highlight">5 innere Prozesse</span> (nicht direkt beobachtbares Erleben):<br>
+                                1. <span class="highlight">Wahrnehmung</span> = Reize aus Situation aufnehmen <em>(Melden: Lehrerfrage hören, Blicke der Klasse sehen)</em><br>
+                                2. <span class="highlight">Erfassendes Denken</span> = Vorstellungen, Annahmen, Interpretieren, Bewerten, Folgern <em>(Melden: „Ich weiß es“ vs. „Blamiere ich mich?“)</em><br>
+                                3. <span class="highlight">Emotion</span> = aktuelle Gefühle &amp; Stimmung <em>(Melden: Angst, Unsicherheit, Interesse)</em><br>
+                                4. <span class="highlight">Motivation</span> = momentanes Ziel: etwas erreichen/vermeiden <em>(Melden: gute Note erreichen / Blamage vermeiden)</em><br>
+                                5. <span class="highlight">Planendes Denken</span> = Handlungsplanung: geplant vs. impulsiv <em>(Melden: Antwort formulieren, Meldezeitpunkt abpassen)</em><br><br>
+                                • <span class="highlight">Äußeres Verhalten:</span> beobachtbares Tun/Sagen inkl. Mimik &amp; Körperhaltung, wirkt auf Situation ein (zusätzlich beeinflusst von körperlicher/emotionaler Verfassung; <em>Melden: Hand heben, sprechen vs. wegducken/schweigen</em>).
+                            </td>
+                            <td>
+                                • <span class="highlight">Situationsfaktoren &amp; Anreger (Auslöser):</span> Anlässe, Aufgaben, Anforderungen, Gelegenheiten, räumliche/materielle/klimatische Bedingungen, Ort &amp; Zeit <em>(Melden: Frage der Lehrkraft, Raumklima, Unterrichtsatmosphäre)</em>.<br><br>
+                                • <span class="highlight">Interpersonale Bezüge:</span> andere Personen (Aufforderungen, Fragen, Bitten, Angriffe), Kommunikation, Interaktionen, Beziehungen <em>(Melden: Verhältnis zu Lehrkraft/Klasse, sozialer Druck)</em>.<br><br>
+                                • <span class="highlight">Effekte / Konsequenzen (nachfolgende Bedingungen):</span> Erfolge, Misserfolge, Reaktionen der Umwelt (Beachtung, Zuwendung, Kritik, Nachgeben) &rarr; Rückwirkung auf Lernen/Weiterentwicklung <em>(Melden: Lob/gute Note vs. Kritik/Auslachen)</em>.
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <p><span class="highlight">Klausur-Check Fallanalyse:</span> Beobachtbares Verhalten (Tun/Mimik) konkret benennen &rarr; alle 3 Säulen (Person/Entwicklung + 5 innere Prozesse + Kontext: Anreger/Beziehungen/Effekte) abarbeiten &rarr; Wechselwirkungen (&harr;) &amp; Weiterentwicklung aufzeigen.</p>
+            </div>
+            <div class="page-footer">
+                <span>[Thema 1: Das psychische System]</span>
+                <span>Olga V.</span>
+                <span>Seite 1</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 2: THEMA 2 – ALLTAGSPSYCHOLOGIE VS. WISSENSCHAFT, VT & CONFIRMATION BIAS
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-2">
+                <h2 id="sec-2">Thema 2: Alltagspsychologie vs. Wissenschaft, Verschwörungsglaube &amp; Confirmation Bias</h2>
+
+                <h3 id="sec-2-1">1. Alltagspsychologie vs. Wissenschaftliche Psychologie</h3>
+                <ul>
+                    <li><span class="highlight">Alltagspsychologie:</span> Durch Lernen &amp; persönliche Erfahrungen gewonnenes Wissen zum Verstehen/Erklären von Handeln, Verhalten &amp; Reaktionen (bei sich/anderen) über „innere Vorgänge“ (geistig/emotional) &ne; wissenschaftliche Psychologie.
+                        <ul>
+                            <li><span class="highlight">Erwerb &amp; Weitergabe:</span> ab Geburt durch lebenslange Lern-/Anpassungsvorgänge &rarr; Orientierung an eigenen Erfahrungen, Erfahrungen anderer, Traditionen &amp; „Alltagsweisheiten“; Weitergabe über Menschen, Organisationen, Medien.</li>
+                            <li><span class="highlight">4 Funktionen:</span> (1) Hilfe bei Bewältigung lebenspraktischer Situationen, (2) Orientierung bei eigener Lebensgestaltung, (3) Orientierung im Umgang mit Menschen &amp; Situationen, (4) gibt Verhaltens- &amp; Handlungssicherheit.</li>
+                            <li><span class="highlight">Merkmale:</span> Subjektivität (eigenes Erleben als Basis); Ansammlung von „Alltagsweisheiten“ &ne; systematisches Wissen; Klischees („Schwarz-Weiß-Denken“) &amp; unzulässige Verallgemeinerungen; feste Überzeugung von Richtigkeit der Privatpsychologie; Tradition/Spruchweisheiten als Beleg; Erklärungen wirken subjektiv einleuchtend/logisch/plausibel &rarr; kaum hinterfragt; Änderungsresistenz („Habe ich doch gewusst…“).</li>
+                            <li><span class="warn">Typische Fehlerquellen:</span> <span class="highlight">Selbsttäuschung</span> (nur sehen, was man sehen will) + <span class="highlight">eigene Person als Maßstab</span> (Verhalten anderer anhand eigener Erfahrungswelt bewerten).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Wissenschaftliche Psychologie:</span> Empirische Erfahrungswissenschaft: Erkenntnisse auf objektiv erhobenen Daten in geordneten Schritten &ne; Einzelbeobachtungen/ungeprüfte Verallgemeinerungen &rarr; Ziel: Zusammenhänge (im besten, seltenen Fall: Ursache-Wirkung) aufdecken &amp; vielfach absichern.
+                        <ul>
+                            <li><span class="highlight">5 Kennzeichen:</span> (1) Basis = sinnliche Erfahrungen (Reize), (2) systematische Beobachtungen, (3) messbare, quantitativ erfassbare/zählbare (objektive) Daten, (4) strenge Kriterien &rarr; unabhängige Beobachter = gleiche, überprüfbare Ergebnisse, (5) präzise, für jeden überprüfbare Hypothesen.</li>
+                            <li><span class="highlight">4 Ziele:</span> <strong>1. Verhalten beschreiben</strong> (genaue, objektive Beobachtung von Verhalten &amp; „Umwelt“ &rarr; Verhaltensdaten, subjektive Sicht ausschalten) · <strong>2. Verhalten erklären</strong> (über Beobachtbares hinaus &rarr; regelhafte Muster in Verhalten &amp; mentalen Prozessen &rarr; Rückführung auf Prinzipien/Gesetzmäßigkeiten, Ursachen/Ziele benennen) · <strong>3. Verhalten vorhersagen (Prognosen)</strong> (Aussagen über Wahrscheinlichkeit &amp; Bedingungen für zukünftiges Verhalten) · <strong>4. Verhalten kontrollieren</strong> (Einfluss auf Auftreten, Starten, Aufrechterhalten, Beenden von Verhalten &rarr; Lebensbewältigung &amp; Lebensqualität erhöhen; Bsp. Therapie psych. Störungen, berufl. Eignungstests).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Übung „Vier Gesichter“:</span> Fotos nach „Wer ist am glücklichsten?“ beurteilen &rarr; bloßer äußerer Eindruck/Bauchgefühl täuscht (inneres Erleben &ne; direkt sichtbar; subjektive Deutung &ne; objektiv).</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Fall „Mädchen (3 J.) auf der Rutsche“: Alltagspsychologie (Bauchgefühl/Vorurteile)</th>
+                            <th>Wissenschaftliche Psychologie (systematisch/überprüfbar)</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                • <span class="highlight">Spontane Vermutungen ohne Belege:</span> pauschale Zuschreibung („hat halt Angst“), Vorurteil/Verallgemeinerung („Mädchen vorsichtiger als Jungs“), Charakterschublade („einfach schüchtern“), unprüfbare Unterstellung („will Aufmerksamkeit/Bestätigung vom Papa“), Alters-Faustregel („mit 3 zu klein“) / eigene Erfahrung (Höhenangst).<br>
+                                • Wirkt plausibel („kennt man doch“), aber: <span class="warn">– nicht allgemeingültig überprüft, – keine wiss. Methode, – nicht objektiv (nicht widerlegbar)</span>.
+                            </td>
+                            <td>
+                                1. <span class="highlight">Konkrete Forschungsfrage:</span> „Unter welchen Bedingungen zögern Kleinkinder bei riskanten motorischen Handlungen?“<br>
+                                2. <span class="highlight">Operationalisieren</span> = Begriffe messbar machen („nicht trauen“ &rarr; Zögerdauer, Blickkontakt zum Vater, verbale Äußerungen).<br>
+                                3. <span class="highlight">Systematische Beobachtung / Experiment</span> (viele Kinder &ne; Einzelfall; kontrollierte Bedingungen).<br>
+                                4. <span class="highlight">Wiederholbarkeit &amp; Objektivität</span> (unabhängige Beobachter &rarr; gleiches Ergebnis; replizierbar).<br>
+                                5. <span class="highlight">Wahrscheinlichkeitsaussagen &ne; Gewissheit:</span> „Bei X % trat Verhalten Y unter Bedingung Z auf“ (&ne; „Mädchen sind so“).
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 id="sec-2-2">2. Psychologie des Verschwörungsglaubens &amp; Confirmation Bias</h3>
+                <ul>
+                    <li><span class="highlight">Forschung &amp; Definition:</span> Junge Disziplin; 1994 Goertzel (generelle Tendenz zum Verschwörungsglauben); 2008 Whitson &amp; Galinsky (<em>Science</em>: Kontrollverlust &rarr; erhöhte illusorische Mustererkennung). <span class="highlight">Verschwörungstheorie/-erzählung</span> = Glaube, ein Ereignis entstand durch geheime Absprachen einer Gruppe zu deren Vorteil &amp; zum Schaden der Allgemeinheit (Bsp. „COVID existiert nicht“ &ne; VT; erst bei Annahme: geheime Gruppe erfand es wider besseres Wissen zum Vorteil = VT). <span class="highlight">4 Bausteine:</span> Ereignis (Krankheit, Anschlag, Tod) + geheime Absprachen (Gruppe „im Verborgenen“) + zum eigenen Vorteil (böse Absicht, wider besseres Wissen) + zum Schaden der Allgemeinheit (Opfer: „wir alle“).</li>
+                    <li><span class="highlight">Verschwörungsmentalität (Imhoff &amp; Bruder):</span> allgemeine, individuell variierende Neigung (generalisierte politische Einstellung), Welt durch Verschwörungen zu erklären &ne; <span class="highlight">Verschwörungsideologie:</span> geschlossenes Weltbild mit <span class="highlight">6 Grundannahmen</span>: (1) Nichts geschieht zufällig, (2) Nichts ist, wie es scheint, (3) Alles hängt zusammen, (4) Große Ereignisse = große Ursachen, (5) Gut gegen Böse („Wissende“ vs. „Schlafschafe“), (6) Immun gegen Widerlegung.</li>
+                    <li><span class="highlight">Bedürfnismodell:</span> Auslöser = Krisen, Unsicherheit, Kontrollverlust, Ohnmacht (Bsp. Jobverlust, unsichere Arbeit) &rarr; Verschwörungsglaube befriedigt (scheinbar) <span class="highlight">3 Bedürfnisse (&harr;)</span>:
+                        <ul>
+                            <li><span class="highlight">Existentielle Bedürfnisse</span> = Kontrolle &amp; Sicherheit &rarr; Zufall entfällt, Muster/Sinn, Welt wird begreifbar (Whitson &amp; Galinsky).</li>
+                            <li><span class="highlight">Soziale Bedürfnisse</span> = positive Selbstwahrnehmung / Selbstwert &amp; Einzigartigkeit (instrumentell, identitätsstiftend, Gemeinschaftsgefühl) &rarr; „Ich bin besonders / der Wissende &amp; Gute“ vs. andere = Verschwörer / „Schlafschafe“.</li>
+                            <li><span class="highlight">Epistemische Bedürfnisse</span> = Verstehen &amp; Welt ordnen &rarr; kognitive Verzerrungen: <span class="highlight">Illusorische Mustererkennung</span> (Gemälde-Studie van Prooijen et al. 2017: Verschwörungsgläubige sehen eher Muster/Strukturen/Absichten in abstrakten Gemälden) &amp; <span class="highlight">Proportionalitätsfehler (Proportionality Bias)</span> (unbewusste Annahme „große Ereignisse = große Ursachen“; Studie: Tod fiktiven Staatsführers &rarr; bei folgendem Krieg eher Anschlag vermutet, ohne Umwälzung eher natürlicher Tod; Bsp. Tod von Elvis).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Verstärker, Prävention &amp; 5-Schritte-Gesprächsleitfaden:</span> <em>Verstärker:</em> Confirmation Bias, Online-Communities/Filterblasen, Misstrauen aus eigenen Erfahrungen. <em>Prävention:</em> (1) Medien-/Quellenkompetenz (Urheber, Belege, seriöse Quellen, Faktenchecks), (2) Prebunking (Vorab-Aufklärung über typische Muster/Tricks), (3) eigene Denkfehler kennen (Mustererkennung, Proportionalitätsfehler), (4) Kontrolle &amp; Sicherheit stärken (Selbstwirksamkeit, soziale Einbindung, Krisenhilfe). <em>5-Schritte-Gesprächsleitfaden:</em> <strong>1. Beziehung halten</strong> (ruhig bleiben, nicht abwerten, Handy weg/durchatmen, Gefühl gesehen zu werden) &rarr; <strong>2. Fragen stellen</strong> („Woher weißt du das?“; Argumente allein helfen kaum) &rarr; <strong>3. Bedürfnis erkennen</strong> (Gefühle dahinter ansprechen/spiegeln: Angst? Unsicherheit? Anerkennung?) &rarr; <strong>4. Fakten anbieten</strong> (wenige Punkte, sachlich) &rarr; <strong>5. Grenzen ziehen</strong> (bei Hass &amp; Antisemitismus).</li>
+                    <li><span class="highlight">Bewertung „Verschwörungsideologie = Alltagspsychologie?“:</span>
+                        <ul>
+                            <li><span class="highlight">+ (Dafür):</span> naive, subjektive Erklärungen (böse Absichten &ne; Zufall/Komplexität); allgemein menschliche Denkmuster (Mustererkennung, Proportionalitätsfehler, Bedürfnisse); keine systematische Prüfung, nur Bestätigung (selektive Wahrnehmung, Confirmation Bias); weit verbreitetes Kontinuum (Goertzel; Alltagssatz „Kein Zufall!“).</li>
+                            <li><span class="warn">– (Dagegen):</span> geschlossenes, gegen Kritik immunisiertes Weltbild &ne; Alltagspsychologie meist korrigierbar; oft generalisierte politische Einstellung, ideologisch &amp; gefährlich (Feindbilder, Antisemitismus, Radikalisierung, Gewalt) &ne; harmlose Alltagsdeutung; teils gezielt verbreitet (Desinformation, politische/kommerzielle Interessen) &ne; nur private Erfahrung; individuell sehr unterschiedlich (Verschwörungsmentalität) &amp; lebenslagenabhängig; Gegenstand wissenschaftlicher Forschung.</li>
+                            <li><span class="highlight">Fazit – Kontinuum:</span> Alltagsdenken (eher Alltagspsychologie: „Kein Zufall!“, Mustererkennung, Kontrollbedürfnis &rarr; alle Menschen) &rarr; Verschwörungsmentalität (generelle Neigung, individuell verschieden) &rarr; Verschwörungsideologie (geht darüber hinaus: geschlossenes Weltbild, Feindbilder, politisch, immun gegen Kritik).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Confirmation Bias (Bestätigungsfehler):</span> (Meist unbewusste) Neigung, Infos so auszuwählen, zu deuten &amp; zu erinnern, dass sie bestehende Überzeugungen bestätigen; Unpassendes wird übersehen, heruntergespielt oder schneller vergessen (betrifft alle, auch Kluge).
+                        <ul>
+                            <li><span class="highlight">3 Ebenen &amp; 4er-Kreislauf:</span> <strong>1. Vorannahme</strong> („Ich weiß es schon“) &rarr; <strong>2. Selektive Suche</strong> („Warum ist X schädlich?“ &ne; „Ist X schädlich?“) &rarr; <strong>3. Verzerrte Deutung</strong> (Mehrdeutiges zugunsten eigener Meinung auslegen) &rarr; <strong>4. Selektives Erinnern</strong> (Treffer bleiben hängen, Gegenbeispiele verblassen) &rarr; zurück zu 1 (Überzeugung festigt sich weiter).</li>
+                            <li><span class="highlight">Filterblasen, Beispiele &amp; Gegenstrategien:</span> Social-Media-Algorithmen zeigen mehr vom Gemochten &rarr; Filterblase &rarr; verstärkt Confirmation Bias &rarr; Polarisierung &amp; Verschwörungsdenken. <em>Kurzbeispiele:</em> Aberglaube (Freitag der 13.: Missgeschicke gemerkt, normale Freitage vergessen); Schulalltag (Schüler gilt als faul &rarr; kurze Antwort = Desinteresse; anderer Schüler &rarr; knapp &amp; präzise). <em>3 Gegenstrategien:</em> (1) Gegenargumente suchen (gezielt widersprechende Infos), (2) Selbstprüfung („Woran würde ich merken, dass ich falsch liege?“), (3) Perspektivwechsel (bewusst andere Quellen/Sichtweisen lesen).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="page-footer">
+                <span>[Thema 2: Alltagspsychologie vs. Wissenschaft, VT &amp; Confirmation Bias]</span>
+                <span>Olga V.</span>
+                <span>Seite 2</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 3: THEMA 3 – WISSENSCHAFTLICHES ARBEITEN & BERUFSGRUPPEN
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-3">
+                <h2 id="sec-3">Thema 3: Wissenschaftliches Arbeiten &amp; Berufsgruppen</h2>
+
+                <h3 id="sec-3-1">1. Wissenschaftlicher Forschungsprozess (6 Schritte)</h3>
+                <p>Basis: wissenschaftliche Methoden &rarr; objektive Schlüsse auf Beweisen (&ne; Meinungen/Hörensagen).</p>
+                <ol>
+                    <li><span class="highlight">Beobachtung:</span> Ausgangspunkt (Bsp. Schulkinder schneiden bei IQ-Tests nach wenig Schlaf schlecht ab).</li>
+                    <li><span class="highlight">Hypothese:</span> Vorläufige Theorie, überprüfbar/falsifizierbar (durch Experiment/Beobachtung test- &amp; widerlegbar); oft Beziehung zw. 2 Variablen (Bsp. IQ-Ergebnis hängt von Schlafdauer ab).</li>
+                    <li><span class="highlight">Experiment:</span> Hypothesentest durch Manipulation von Variablen (UV Schlafdauer verkürzen &rarr; Effekt auf AV IQ sinkt; andere Variablen kontrollieren).</li>
+                    <li><span class="highlight">Schlussfolgerung:</span> Datenanalyse &rarr; Hypothese durch Beweise gestützt oder widerlegt, aber nie endgültig/unzweifelhaft als wahr beweisbar (stets vorläufig/widerlegbar).</li>
+                    <li><span class="highlight">Peer-Review:</span> Ergebnisse in Facharbeit zusammengefasst &rarr; Begutachtung durch Fachkundige vor Veröffentlichung (Sicherung wiss. Standards).</li>
+                    <li><span class="highlight">Wiederholung:</span> Replikation durch andere Forschende &rarr; ähnliche Ergebnisse stützen Hypothese &rarr; nach umfangreichen Tests Akzeptanz als Tatsache oder Teil einer umfassenderen wiss. Theorie.</li>
+                </ol>
+
+                <h3 id="sec-3-2">2. Die 4 wissenschaftlichen Methoden</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Methode</th>
+                            <th>Definition &amp; Unterformen</th>
+                            <th>+ (Stärken) / – (Grenzen)</th>
+                            <th>Typische Anwendung</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Beobachtung</span></td>
+                            <td>Planmäßige, systematische, zielgerichtete Wahrnehmung &amp; Aufzeichnung von Verhalten nach festgelegten Kategorien (Beobachtungsbogen).<br><em>Formen:</em> Selbst-/Eigen- vs. Fremdbeobachtung; teilnehmend vs. nicht teilnehmend; offen vs. verdeckt; Labor vs. Feld.</td>
+                            <td>+ echtes, natürliches, ungestörtes Verhalten im Alltag<br>– Verhaltensänderung durch Beobachtetwerden</td>
+                            <td>Pausenhofkonflikte bei Kindern; kindliches Verhalten nach Gewaltfilm</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Experiment</span></td>
+                            <td>Planmäßige Herbeiführung &amp; Veränderung einer UV &rarr; Prüfung der Wirkung auf AV (Ursache-Wirkungs-Zusammenhänge / Gesetzmäßigkeiten).<br><em>Formen:</em> Labor- vs. Feldexperiment.</td>
+                            <td>+ Ursache-Wirkung klar isolier-/nachweisbar<br>– künstliche Laborbedingungen &rarr; schwer auf Alltag übertragbar</td>
+                            <td>Musik &amp; Vokabellernen; Aufgabenlösung mit Zuschauern; Gewaltfilm-Experiment (Belohnung vs. Bestrafung)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Befragung</span></td>
+                            <td>Erfassung von Meinungen, Einstellungen, Gefühlen, Erfahrungen via Selbstauskunft (Zugang zu innerem Erleben).<br><em>Formen:</em> mündlich (Interview) vs. schriftlich (Fragebogen); standardisiert vs. offen; offene vs. geschlossene Fragen (Skalen).</td>
+                            <td>+ direkter Zugang zu Gedanken, Gefühlen, subjektiven Meinungen<br>– soziale Erwünschtheit, Suggestivfragen</td>
+                            <td>Zufriedenheit mit Stundenplan; Shell Jugendstudie (alle ~4 J.)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Test</span></td>
+                            <td>Standardisiertes Verfahren zur Messung individueller Ausprägung psych. Merkmale (Intelligenz, Konzentration, Persönlichkeit) + Vergleich mit Normstichprobe (erfüllt Gütekriterien).</td>
+                            <td>+ objektiver Vergleich mit Normgruppe; standardisiert messbar<br>– Momentaufnahme / tagesformabhängig</td>
+                            <td>Konzentrationsfähigkeit (Tim); Persönlichkeits-/IQ-Tests</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul>
+                    <li><span class="highlight">Experiment-Begriffe (Bsp. Vokabel-Musik: 60 SuS, 20 unbekannte Vokabeln, 10 Min.):</span> <span class="highlight">Hypothese:</span> Popmusik beim Lernen verschlechtert Vokabel-Gedächtnisleistung vs. Stille · <span class="highlight">Unabhängige Variable (UV)</span> = gezielt veränderte Bedingung (Lernumgebung: Popmusik vs. Stille) &rarr; <span class="highlight">Abhängige Variable (AV)</span> = gemessenes Verhalten (Anzahl richtig übersetzter Vokabeln) · <span class="highlight">Versuchsgruppe</span> (Gruppe A: Popmusik) vs. <span class="highlight">Kontrollgruppe</span> (Gruppe B: Stille als Vergleich) · <span class="highlight">Randomisierung (Losverfahren)</span> = zufällige Zuteilung &rarr; individuelle Unterschiede gleichmäßig verteilt &rarr; weniger Ergebnisverfälschung · <span class="highlight">Störvariablen</span> = ungewollte Nebeneinflüsse &rarr; konstant halten/kontrollieren (Bsp. Müdigkeit &rarr; exakt gleiche Tageszeit; gleiche Vokabeln &amp; Lernzeit).</li>
+                    <li><span class="highlight">Befragungsprobleme:</span> <span class="highlight">Suggestivfragen</span> = lenkende Fragestellung legt Antwort nahe (Bsp. „Du findest doch auch, dass Handys stören, oder?“ &rarr; neutral: „Wie wirken sich Handys deiner Meinung nach auf den Unterricht aus?“) · <span class="highlight">Soziale Erwünschtheit</span> = Befragte lügen/schönen Antworten, um besser dazustehen.</li>
+                </ul>
+
+                <h3 id="sec-3-3">3. Die 3 Gütekriterien wissenschaftlichen Arbeitens</h3>
+                <ul>
+                    <li><span class="highlight">Objektivität:</span> Ergebnis unabhängig von Beurteiler/Forscher/Testleitung &rarr; verschiedene Beurteiler = gleiches Ergebnis <em>(Bsp.: mehrere Forscher zählen Spielplatz-Aggression &rarr; gleiches Ergebnis; 2 Lehrkräfte werten selben Test unterschiedlich aus &rarr; verletzt; Lückendiktat Kl. 6 = eindeutig/objektiv vs. Interpretationsaufsatz Kl. 11 &rarr; ohne klare Kriterien Gefahr subjektiver Bewertung)</em>.</li>
+                    <li><span class="highlight">Reliabilität (Zuverlässigkeit):</span> Messgenauigkeit / frei von Messfehlern (z. B. Sympathie, Müdigkeit) &rarr; Wiederholung unter gleichen Bedingungen = gleiches Ergebnis <em>(Bsp.: Wand in Schritten &ne; reliabel vs. Meterstab = reliabel; Lisa im selben Konzentrationstest Mo 120 vs. Di 75 Pkt. ohne Änderung &rarr; verletzt; nur 2 Vokabeln abfragen &rarr; Wissen nicht verlässlich erfassbar, Zufall/unfair)</em>.</li>
+                    <li><span class="highlight">Validität (Gültigkeit):</span> Test misst tatsächlich das, was er messen soll <em>(Bsp.: Kreativität &ne; logisches Denken messen; „Intelligenztest“ fragt Fußballvereine ab &rarr; verletzt; Rechtschreibdiktat zu schnell, 1/3 nicht fertig &rarr; misst Schreibtempo statt Rechtschreibung &rarr; nicht valide/unangepasst; Lückendiktat Kl. 6 &rarr; valide für Rechtschreibung)</em>.</li>
+                </ul>
+
+                <h3 id="sec-3-4">4. Berufsgruppen: Psychologe, Psychiater, Psychotherapeut</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Merkmal</th>
+                            <th>Psychologe/-in</th>
+                            <th>Psychiater/-in</th>
+                            <th>Psychotherapeut/-in <small>(Titel gesetzl. geschützt)</small></th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Ausbildung &amp; Dauer</span></td>
+                            <td>Uni-Studium Psychologie (B.Sc. + M.Sc., ca. 5 J.); <strong>kein Arzt</strong>.</td>
+                            <td>Medizinstudium (ca. 6 J.) = <strong>Arzt</strong> + Facharzt-Weiterbildung „Psychiatrie &amp; Psychotherapie“ (ca. 5 J., ges. ~11 J.).</td>
+                            <td>Seit 2020: Psychotherapie-Studium (B.Sc. + M.Sc., ca. 5 J.) &rarr; Approbation; für Kassenpatienten + Weiterbildung „Fachpsychotherapeut“ (ca. 5 J., ges. ~10 J.; früher: Psychologie + Zusatzausbildung).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Approbation</span></td>
+                            <td>Nein (Krankenbehandlung nur mit Zusatz-Approbation)</td>
+                            <td>Ja (ärztliche Approbation)</td>
+                            <td>Ja (= staatliche, unbeschränkte Zulassung zur selbstständigen Ausübung eines akademischen Heilberufs)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Tätigkeiten</span></td>
+                            <td>Untersucht Denken, Fühlen, Handeln &rarr; Schulberatung, Unternehmen (Personalauswahl), Verkehrspsychologie, Forschung</td>
+                            <td>Behandelt psych. Erkrankungen, prüft auch körperliche Ursachen (Kliniken/Praxen)</td>
+                            <td>Behandelt psych. Störungen/Erkrankungen (Ängste, Depressionen) durch Gespräche &amp; anerkannte Verfahren (z. B. Verhaltenstherapie)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Medikamente?</span></td>
+                            <td>Nein</td>
+                            <td><strong>Ja</strong> (z. B. Antidepressiva)</td>
+                            <td>Nein (Ausnahme: ärztliche Psychotherapeuten = Ärzte mit psychotherap. Zusatzqualifikation)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Fallzuordnung</span></td>
+                            <td>Unternehmen sucht passende Bewerberin (Personalauswahl)</td>
+                            <td>Herr K.: schwere Depression + Bedarf an Medikamenten</td>
+                            <td>Mia: monatelange Panikattacken &rarr; regelmäßige Sitzungen zum Umgang damit</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Thema 3: Wissenschaftliches Arbeiten &amp; Berufsgruppen]</span>
+                <span>Olga V.</span>
+                <span>Seite 3</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 4: THEMA 4A – PARADIGMEN DER PSYCHOLOGIE (THEORIE DER 4 SCHULEN)
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-4a">
+                <h2 id="sec-4">Thema 4a: Paradigmen der Psychologie (Perspektiven &amp; Theorie der 4 Schulen)</h2>
+
+                <h3 id="sec-4-1">1. Perspektiven der psychologischen Forschung</h3>
+                <ul>
+                    <li><span class="highlight">Bruegel-Bild „Kinderspiele“:</span> 4 Personen beschreiben je nur 1 isolierten Bildaspekt (Farben / Verben / Natur / Formen; Rest = Tabu) &rarr; Gesamtbild nicht erkennbar &rarr; <span class="highlight">Transfer:</span> einzelne Blickwinkel erfassen nur Ausschnitte; Verständnis komplexen Erlebens/Verhaltens braucht mehrere Perspektiven.</li>
+                    <li><span class="highlight">Schattenbilder Zylinder/Kegel/Kugel:</span> 3 verschiedene Körper werfen von oben denselben Kreisschatten; 1 Zylinder wirft je nach Lichteinfall Rechteck oder Kreis &rarr; <span class="highlight">Transfer:</span> Paradigmen = unterschiedliche Perspektiven auf menschliches Erleben &amp; Verhalten (selbes Verhalten &larr; versch. Ursachen; gleicher Mensch wirkt je nach Blickwinkel anders).</li>
+                </ul>
+
+                <h3 id="sec-4-2">2. Die 4 psychologischen Schulen im Überblick</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Schule &amp; Entstehung</th>
+                            <th>Menschenbild &amp; Kernkonzepte</th>
+                            <th>Veränderung &amp; Therapie <small>(KK = krankenkassenanerkannt)</small></th>
+                            <th>Vertreter, Kritik &amp; Abgrenzung</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">1. Tiefenpsychologie</span><br>(~1900)</td>
+                            <td>
+                                • <span class="highlight">Determinismus:</span> vom eigenen Unbewussten, Trieben, inneren Konflikten &amp; früher Kindheit geprägt/bestimmt.<br>
+                                • <span class="highlight">3 Selbstanteile</span> (Konflikt/Spannung):<br>
+                                – <span class="highlight">ES (Kind-Ich)</span> = Triebe &amp; Wünsche (Sexualität, Nahrung, Sicherheit, Aggression); statisch, kaum bewusst.<br>
+                                – <span class="highlight">ÜBER-ICH</span> = verinnerlichte Gebote/Verbote von Eltern &amp; Gesellschaft („Sei fleißig!“); statisch, kaum bewusst.<br>
+                                – <span class="highlight">ICH (Erwachsenen-Ich)</span> = vernünftigster Vermittler zw. ES &amp; ÜBER-ICH; entsteht nach Kindheit, lebenslange Entwicklung.<br>
+                                • <span class="highlight">Verdrängung</span> (schambesetzte Anteile ins Unbewusste) &amp; <span class="highlight">Projektion</span> (Kindheitsmuster auf andere/Therapeut übertragen) &rarr; <em>Bsp. Tom:</em> aggressiv/trotzig gg. Vater &larr; verdrängte Eifersucht bzgl. Mutter &rarr; projiziert Rivalität auch auf Therapeuten.
+                            </td>
+                            <td>
+                                • <span class="highlight">Prinzip:</span> Unbewusstes bewusst machen &rarr; bearbeiten &amp; verarbeiten &rarr; innere Spannungen lösen.<br>
+                                • <span class="highlight">Therapieformen (KK):</span> Psychoanalyse (Couch &rarr; Fokus aufs Innere), tiefenpsychologisch fundierte Psychotherapie / Gesprächstherapie.<br>
+                                • <span class="highlight">Methoden:</span> freies Assoziieren, Traumdeutung (Zugang zu Unbewusstem), Aufdecken von Projektionen in Therapeut-Patient-Beziehung.
+                            </td>
+                            <td>
+                                • <span class="highlight">Vertreter:</span> Sigmund Freud (Begründer; 1. öffentl. Sexualitätsdiskurs in Europa; Unbewusstes = Eintritt in Moderne), C. G. Jung („kollektives Unbewusstes“), Gustav Adler.<br>
+                                • <span class="warn">– Kritik:</span> angeblich zu starker Fokus auf Vergangenheit/Kindheit &rarr; <em>Antwort:</em> nur wenn Unverarbeitetes Gegenwart bestimmt (verarbeitet = wirklich vergangen).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">2. Behaviorismus</span><br>(Anfang/Mitte 20. Jhd., USA)</td>
+                            <td>
+                                • <span class="highlight">„Psyche ohne Psyche“ / Blackbox:</span> nur objektiv messbares, beobachtbares Verhalten zählt; Gedanken/Gefühle = irrelevant.<br>
+                                • <span class="highlight">Umweltdeterminismus:</span> Steuerung durch Umweltreize; alles Verhalten erlernt &amp; verlernbar = Dressur <em>(Watson-Zitat 1914: 12 Kinder in eigener Welt &rarr; beliebig zu Arzt, Künstler, Dieb etc. erziehbar, &ne; Anlagen/Talente)</em>.<br>
+                                • <span class="highlight">Reiz-Reaktion:</span> äußerer Reiz löst Reaktion aus (Leckerli &rarr; Hund auf Hinterbeine; <span class="highlight">Pawlowscher Hund</span>: Kopplung Glocke + Futter &rarr; Speichelfluss allein auf Glocke ohne Futter).
+                            </td>
+                            <td>
+                                • <span class="highlight">Prinzip:</span> Verhalten steuern/umlernen über Reiz-Reaktion &rarr; <span class="highlight">Belohnung</span> (positiver Reiz &rarr; verstärkt/Gewohnheit) vs. <span class="highlight">Bestrafung</span> (negativer Reiz &rarr; Verhalten unterlassen); Nutzung in Pädagogik &amp; Motivationspsychologie.<br>
+                                • <span class="highlight">Therapieform (KK):</span> Verhaltenstherapie (basiert teils darauf &rarr; negative Verhaltens-/Erlebensmuster durch positivere ersetzen).
+                            </td>
+                            <td>
+                                • <span class="highlight">Vertreter:</span> John Watson, B. Skinner, Thorndike, Pawlow.<br>
+                                • <span class="highlight">Abgrenzung:</span> radikale Gegenbewegung zur Tiefenpsychologie (Abkehr von Seelen-/Innenschau &rarr; keine Seele/Psyche mehr übrig).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">3. Humanistische Psychologie</span><br>(1960er / Mitte 20. Jhd., USA)</td>
+                            <td>
+                                • <span class="highlight">Positives Menschenbild:</span> Mensch von Grund auf gut, frei, selbstbestimmt, aktiv/bewusst gestaltend; ganzheitlich (Denken, Fühlen, Handeln &ne; primär rational).<br>
+                                • <span class="highlight">Antrieb:</span> Potenzialentfaltung, Selbstverwirklichung &amp; Sinnfindung (Bedürfnisse im Zentrum).<br>
+                                • <span class="highlight">Existenzpsychologie (Nolting):</span> Mensch = „Schöpfer seiner selbst“; Risiko des Scheiterns = Basis für authentisches, gesundes Leben; Scheu vor Verantwortung/Entscheidung &rarr; Sinnkrisen &amp; existenzielles Schulderleben.
+                            </td>
+                            <td>
+                                • <span class="highlight">Prinzip:</span> Selbstbestimmung, Verantwortung für sich/Heilung &amp; Sinnfindung übernehmen, Potenzial realisieren.<br>
+                                • <span class="highlight">Therapieform:</span> nicht-direktive (humanistische) Gesprächspsychotherapie (Rogers: Therapeut lenkt nicht = „Hebamme“ für eigene Lösungen) + <span class="highlight">aktives Zuhören</span> (aufmerksam, wertschätzend, nicht beurteilend, empathisch).<br>
+                                • <span class="highlight">Technik:</span> <span class="highlight">paradoxe Intention</span> (Frankl: unerwünschtes Verhalten absichtlich vornehmen &rarr; Bsp. „Weltmeister im Namenvergessen“ &rarr; vergisst weniger).
+                            </td>
+                            <td>
+                                • <span class="highlight">Vertreter:</span> Carl R. Rogers (aktives Zuhören), Viktor Frankl (KZ-Überlebender, <em>„Trotzdem Ja zum Leben sagen“</em>, paradoxe Intention).<br>
+                                • <span class="highlight">Abgrenzung/Kritik:</span> Gegenreaktion auf Behaviorismus (– Mensch als passive Reiz-Maschine) &amp; Tiefenpsychologie (– zu negativ, zu triebdeterminiert).
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">4. Kognitivismus</span><br>(1950er / Mitte 20. Jhd.)</td>
+                            <td>
+                                • <span class="highlight">Rationales Menschenbild:</span> vernunftbegabt, einsichtig, aktiv, zielgerichtet, planvoll („Herr seiner selbst“); kann Reize verarbeiten, abwägen, beurteilen &amp; bewusst entscheiden.<br>
+                                • <span class="highlight">Lerntheorie</span> (Mensch = lernend/erkennend); Kern = <span class="highlight">Kognitionen</span> (Wahrnehmung, Denken, Reflektieren, Informationsverarbeitung, gedankliche Gewohnheiten) &rarr; steuern Sicht auf Welt/Selbst &amp; Verhalten.
+                            </td>
+                            <td>
+                                • <span class="highlight">Prinzip:</span> Veränderung durch Reflexion, Bewusstmachung, bewusste Entscheidungen, Einsicht &amp; Vernunft.<br>
+                                • <span class="highlight">Rational-Emotive Therapie (RET)</span> (Ellis, Vorläufer KVT):<br>
+                                – <em>irrationale Überzeugungen</em> („negative Glaubenssätze“) &rarr; ungünstiges Verhalten &amp; ungesunde/destruktive Emotionen (Angst, Depression, Wut, Schuld, Scham, Gekränktsein, ungesunde Eifersucht/Neid)<br>
+                                – <em>rationale Überzeugungen</em> &rarr; zielführend &amp; gesunde negative Emotionen (Besorgnis, Trauer, Verdruss, Bedauern, Enttäuschung, gesunde Eifersucht/Neid) &rarr; Änderbares ändern, Unveränderbares akzeptieren.<br>
+                                • <span class="highlight">Therapieform (KK):</span> Kognitive Verhaltenstherapie (KVT) (am intensivsten beforscht &amp; wirksamkeitsbestätigt).
+                            </td>
+                            <td>
+                                • <span class="highlight">Vertreter:</span> Albert Ellis (RET), Jerome Bruner (USA; Initiator „kognitive Wende“), Jean Piaget (CH; Entwicklungspsychologie, abstraktes Denken), Kurt Lewin (D/USA; Gestaltpsychologie).<br>
+                                • <span class="highlight">Abgrenzung:</span> &ne; Behaviorismus (keine automatische/dressierte Reiz-Reaktion &rarr; erst Verarbeitung, dann Entscheidung) &amp; &ne; Tiefenpsychologie (nicht von unbewussten Kindheitsprägungen/Trieben bestimmt).
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Thema 4a: Paradigmen der Psychologie – Die 4 Schulen]</span>
+                <span>Olga V.</span>
+                <span>Seite 4</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 5: THEMA 4B – KLAUSURANWENDUNG PARADIGMEN (FALL „FAHRKARTENAUTOMAT“)
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-4b">
+                <h2 id="sec-5">Thema 4b: Klausuranwendung Paradigmen (AFB II &amp; Fall „Fahrkartenautomat“)</h2>
+
+                <h3 id="sec-5-1">1. Klausur-Erwartungshorizont (Operator „Erklären“, AFB II) &amp; Fall-Kontext</h3>
+                <ul>
+                    <li><span class="highlight">Aufgabe:</span> 1 Schule wählen &rarr; auf Fall anwenden &rarr; zentrale Aspekte benennen.</li>
+                    <li><span class="highlight">Anforderungen:</span> <strong>1. Fachwissen</strong> (Grundannahmen der Schule korrekt &amp; mit Fachbegriffen darstellen) · <strong>2. Anwendung</strong> (mehrere konkrete Verhaltensweisen schlüssig erklären + mit Textbelegen stützen) · <strong>3. Schwerpunkte</strong> (für die gewählte Schule besonders wichtige Aspekte explizit benennen &amp; begründen) · <strong>4. Darstellung</strong> (strukturiert, sprachlich angemessen, Vermutungen im <span class="highlight">Konjunktiv</span> / „vermutlich“, „könnte“ kennzeichnen).</li>
+                    <li><span class="highlight">Fall-Kontext („Jugendliche zerstören einen Fahrkartenautomaten“):</span> Hanna, Christin, Ben, Nils (14–15 J., Freunde, gleiche Schule; Hintergrund: Armut, Vorort/schwierige Wohnsituation, Alkoholmissbrauch, Arbeitslosigkeit) &rarr; Auslöser: Ben fürchtet Lehrerbrief (Fehlzeiten), Warten auf S-Bahn &rarr; langsamer älterer Mann am Automaten (Maulen, „Rambo-Pose“, Spucken, Beleidigung, Kichern) &rarr; Geld fällt durch &rarr; Tritt, Messer/Schraubenzieher zerstören Display &amp; Münzschlitz, Edding-Sprüche &rarr; lachende Flucht vor Zugbegleitern.</li>
+                </ul>
+
+                <h3 id="sec-5-2">2. Vergleichsmatrix aller 4 Schulen am Fallbeispiel</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Aspekt</th>
+                            <th>Tiefenpsychologie<br><small>(Freud, Jung)</small></th>
+                            <th>Behaviorismus<br><small>(Watson, Skinner, Pawlow)</small></th>
+                            <th>Humanistische Psychologie<br><small>(Rogers, Frankl)</small></th>
+                            <th>Kognitivismus<br><small>(Ellis, Piaget, Bruner)</small></th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Menschenbild</span></td>
+                            <td>Vom Unbewussten determiniert; frühe Kindheit prägt</td>
+                            <td>Von Umwelt determiniert / gesteuert, „dressierbar“; Verhalten erlernt</td>
+                            <td>Gut, frei, selbstbestimmt; Streben nach Selbstverwirklichung &amp; Sinn</td>
+                            <td>Rational, vernunftbegabt, einsichtig, planvoll; handelt zielgerichtet &amp; entscheidet</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Ursache &amp; Schlüsselbegriffe</span></td>
+                            <td>Konflikt ES &harr; ÜBER-ICH (ICH), verdrängte Gefühle (Verdrängung, Projektion, Kindheit/Familie)</td>
+                            <td>Erlernte Reiz-Reaktion auf Umweltreize (nur Beobachtbares, Belohnung/Bestrafung, Lernumwelt)</td>
+                            <td>Frustrierte/unerfüllte Bedürfnisse (Anerkennung, Sinn), Perspektivlosigkeit („rumhängen“), fehlende Verantwortung</td>
+                            <td>Irrationale Bewertungen &amp; Denkmuster (Wahrnehmung, Bewertung, Ziele &amp; Entscheidungen)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Familiärer Hintergrund</span></td>
+                            <td>Belastete frühe Kindheit &rarr; fehlende verinnerlichte Gebote / schwaches ÜBER-ICH</td>
+                            <td>Lernumwelt mit aggressivem Modell</td>
+                            <td>Perspektivlosigkeit &rarr; kaum Entfaltungsmöglichkeiten</td>
+                            <td>Prägt Denkgewohnheiten</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Ben &amp; Lehrerbrief</span></td>
+                            <td>Verdrängte Angst/Scham entlädt sich am Ersatzobjekt &rarr; ES setzt sich durch (Aggression)</td>
+                            <td>Keine Rolle (innerer Vorgang &ne; beobachtbar)</td>
+                            <td>Weicht Konflikt &amp; Verantwortung aus</td>
+                            <td>Ziel: Ablenkung vom Problem</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">„Rambo-Pose“, Spucken &amp; älterer Mann</span></td>
+                            <td>Triebdurchbruch (ES); „Lass Vatter mal ran“ &rarr; Mann = Autoritäts-/„Vaterfigur“ &rarr; Projektion familiärer Konflikte</td>
+                            <td>Reiz (langsamer Mann) &rarr; gelerntes Verhalten (Reaktion: Beschimpfen/Spucken) &rarr; sofort belohnt (Mann geht)</td>
+                            <td>Imponiergehabe &rarr; destruktive Suche nach Anerkennung &amp; Selbstwert in der Gruppe</td>
+                            <td>Bewertung (Mann = Hindernis) + irrationale Überzeugung („Ich darf nicht warten müssen“ / „Hau endlich ab, jetzt sind wir dran!“) &rarr; Wut/Beleidigung</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Kichern der Mädchen (+ Edding)</span></td>
+                            <td>Stützt das Ausleben des ES</td>
+                            <td>Positive Verstärkung (Kichern, begeistertes Mitmachen) &rarr; Wiederholung wahrscheinlich</td>
+                            <td>Bestätigung in der Gruppe (Selbstwert)</td>
+                            <td>Ziel: Ansehen in der Gruppe</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Zerstörung des Automaten</span></td>
+                            <td>Aufgestaute Spannung bricht durch (ES)</td>
+                            <td>Reaktion (Treten, Zerstören) auf Reiz („Geld fällt durch“)</td>
+                            <td>Ausdruck von Frust &amp; Sinnleere</td>
+                            <td>Abwertung („Wer braucht schon so ein blödes Ticket?“) &rarr; Wut &rarr; Zerstörung</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Lachende Flucht</span></td>
+                            <td>ICH entzieht sich dem Konflikt</td>
+                            <td>Keine Bestrafung &rarr; Verhalten wird wahrscheinlich wiederholt</td>
+                            <td>Keine Verantwortungsübernahme</td>
+                            <td>Bewusste Entscheidung nach Abwägen</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Weg zur Veränderung</span></td>
+                            <td>Unbewusstes bewusst machen &rarr; tiefenpsychologische Therapie</td>
+                            <td>Umlernen: konsequente Folgen/Konsequenzen + Belohnung von Alternativverhalten</td>
+                            <td>Verantwortung übernehmen, wertschätzende Begleitung, Empathie, aktives Zuhören</td>
+                            <td>Einsicht: irrationale durch rationale Überzeugungen ersetzen (KVT)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Thema 4b: Klausuranwendung Paradigmen – Fall Fahrkartenautomat]</span>
+                <span>Olga V.</span>
+                <span>Seite 5</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 6: THEMA 5 – WAHRNEHMUNG & EXKURS WERBEPSYCHOLOGIE
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-5">
+                <h2 id="sec-6">Thema 5: Wahrnehmung &amp; Exkurs Werbepsychologie</h2>
+
+                <h3 id="sec-6-1">1. Der Begriff „Wahrnehmung“ &amp; Fallbeispiele (Sehen vs. Wahrnehmen)</h3>
+                <ul>
+                    <li><span class="highlight">Definition Wahrnehmung:</span> Prozess (Informationsgewinnung &amp; -verarbeitung von Sinneseindrücken) und Ergebnis dieses Prozesses (Reize aus Umwelt &amp; eigener Person). <span class="highlight">Reizarten:</span> Umweltreize (Mitmenschen, Tiere, Dinge, Objekte) &ne; Körperreize (eigene Person: Schmerz, Gefühl).</li>
+                    <li><span class="highlight">Ablauf:</span> Sinnesorgane (Informationsgewinnung) &rarr; Weiterleitung über <span class="highlight">Nervensystem</span> (~100 Mrd. Nervenzellen = stoffliche Grundlage aller psych. Prozesse, steuert Lebensvorgänge, Vermittler zur Umwelt) &rarr; <span class="highlight">Gehirn</span> (Informationsverarbeitung, Auswertung, teils Speicherung) &rarr; Reaktion als Erleben &amp; Verhalten.</li>
+                    <li><span class="highlight">Eigenschaften &amp; Störungen:</span> Selektiv &amp; subjektiv, aber &ne; beliebig &rarr; optimal an Lebensbedingungen angepasst &rarr; <span class="highlight">Überlebensfunktion</span> (aus unendlicher Infoflut schnell Wichtiges filtern &amp; Sinn konstruieren). <span class="highlight">Wahrnehmungsstörungen</span> = Einschränkung der Filter-/Sortierfunktion &rarr; starke psych. Einschränkungen (Bsp. Hörbehinderung bei intaktem Innenohr + gestörter auditiver Hirnverarbeitung; Autismus-Spektrum). <em>Transfer:</em> Wissen um Wahrnehmungsmechanismen erklärt Phänomene der Esoterik wissenschaftlich.</li>
+                    <li><span class="highlight">Blinden-Übung:</span> Rundgang durch Schulhaus/Schulhof zu zweit (A blind, B schweigender Begleiter &rarr; Orientierung ohne Sehen) &rarr; Erkenntnis: bewusste Verfeinerung/Schärfung der übrigen Sinne &amp; Erleben der eigenen Wahrnehmung.</li>
+                    <li><span class="highlight">„Der sehende Blinde“ (Mike May &amp; Fall SB):</span> Mike May: mit 3 J. erblindet (Kalziumkarbid-Unfall), nach Jahrzehnten erfolgreiche OP (Stammzellen/Spenderhornhaut/-netzhaut &rarr; Auge intakt, klare Sicht), dennoch „Blinder, der sehen kann“:
+                        <ul>
+                            <li><span class="highlight">Auge intakt &ne; Sehen:</span> Gehirnverarbeitung entscheidend (Hirn hat keine Verwendung mehr für Sehbilder &rarr; Sehen müsste von Grund auf neu gelernt werden).</li>
+                            <li><span class="highlight">Reizüberflutung:</span> unkoordinierter Ansturm von Farben/Flächen/Linien/Bewegungen („Hirnsausen“ beim Skifahren &rarr; schließt Augen; wendet Blick im Gespräch ab, um Worte zu verstehen; Verwechslungen: Pfirsich/Cola-Dose, Stufe/Schatten).</li>
+                            <li><span class="highlight">Fehlende Verknüpfung Sehbild &harr; Tastbild:</span> erkennt Frau Jennifer visuell auf Fotos/in Bewegung nicht, obwohl Gesicht per Tasten bekannt.</li>
+                            <li><span class="highlight">Kompensation &amp; Echo-Ortung:</span> Gehör ersetzt Sehen (Ski-Weltrekord 105 km/h nach Führer-Rufen, Schnee, Wind); Echo-Ortung (Dan Kish „Batman“: Zungenschnalzen &rarr; räumliche Orientierung beim Mountainbiken = Übung; Sehende nutzen dies nicht wegen Dominanz des Sehsinns).</li>
+                            <li><span class="highlight">Fall SB (1960er):</span> OP &rarr; fühlte sich als Sehender erstmals behindert (Angst beim Straßeüberqueren, Ablehnung von Gesicht der Frau &amp; eigenem Gesicht &rarr; Rasieren im Dunkeln) &rarr; schwere Depression, Tod nach 2 J. (fast alle operierten Langzeitblinden &rarr; schwere Krisen / Rückzug ins blinde Leben).</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3 id="sec-6-2">2. Wahrnehmungsmechanismen &amp; Gestaltgesetze</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Mechanismus / Gestaltgesetz</th>
+                            <th>Erklärung &amp; Beispiel</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Priming &amp; Aufmerksamkeitssteuerung</span></td>
+                            <td><span class="highlight">Priming</span> = subtile Manipulation der Wahrnehmung (Bsp. Frage nach Schafanzahl + Hinweis auf Schätzaufgabe).<br><span class="highlight">Aufmerksamkeitssteuerung</span> (Form von Priming) = gezielte Fokussierung auf Bestimmtes &rarr; Rest wird ausgeblendet.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Figur-Grund-Prinzip</span></td>
+                            <td>Trennung in Vordergrund/wichtig vs. Hintergrund/unwichtiger (Bsp. Vase vs. 2 Gesichter).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Gesetz der Nähe &amp; der Ähnlichkeit</span></td>
+                            <td><span class="highlight">Nähe:</span> geringer Abstand zw. Dingen/Menschen &rarr; als zusammengehörig wahrgenommen.<br><span class="highlight">Ähnlichkeit:</span> Sortierung/Gruppierung nach Ähnlichkeit &rarr; Ähnliches = zusammengehörig (Bsp. gleichfarbige Trikots &rarr; 1 Fußballmannschaft).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Geschlossenheit &amp; Prägnanz</span></td>
+                            <td><span class="highlight">Geschlossenheit / gute Fortsetzung:</span> Disparates/Unverbundenes wird als geschlossene Gestalt wahrgenommen.<br><span class="highlight">Prägnanz / beste Gestalt:</span> dominante Gestalten bevorzugt wahrgenommen (Bsp. rechte Winkel zw. kurzen Linien „erzeugt“ &rarr; parallele Diagonalen wirken geneigt).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Tiefen-, Größen-, Form- &amp; Farbkonstanz</span></td>
+                            <td>• <span class="highlight">Tiefenwahrnehmung:</span> 3D-Wahrnehmung trotz 2D-Netzhautbild + Entfernungseinschätzung.<br>• <span class="highlight">Größenwahrnehmung / Größenkonstanz:</span> Wissen um gleichbleibende Größe trotz klein in Ferne / groß in Nähe.<br>• <span class="highlight">Formkonstanz:</span> Gegenstände trotz wechselnder Perspektive als gleich wahrgenommen (Bsp. rechteckige Tischplatte &ne; trapezförmig).<br>• <span class="highlight">Farbkonstanz:</span> Farben trotz stark veränderter Lichtverhältnisse gleichbleibend wahrgenommen (Bsp. Schnee bleibt „weiß“, obwohl im Schatten eigentlich blau).</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3 id="sec-6-3">3. Exkurs: Werbepsychologie</h3>
+                <ul>
+                    <li><span class="highlight">Definition &amp; Ziele:</span> Teil der Wirtschaftspsychologie; erforscht Wahrnehmung, Verhalten &amp; Empfinden durch Werbung, Verarbeitung von Werbebotschaften, Aktivierung von Kaufmotiven durch Gefühle &amp; psych. Markenverbindungen &rarr; Verhaltensbeeinflussung. <em>Ziele:</em> Umsatzsteigerung &rarr; zum Kauf anregen, informieren, Aufmerksamkeit erzeugen, Vertrauen aufbauen, Abhebung von Konkurrenz.</li>
+                    <li><span class="highlight">5 Werbestrategien</span> (Ziel: Aufmerksamkeit &amp; Kundenverhalten &rarr; Kaufentscheidung):
+                        <ol>
+                            <li><span class="highlight">Emotionen:</span> Gefühle statt nur Fakten; Produkt &harr; positive Erlebnisse &rarr; steuern Kaufentscheidung.</li>
+                            <li><span class="highlight">Farben, Musik &amp; Bilder:</span> Farben &rarr; Assoziationen; Musik &rarr; Stimmung &amp; Erinnerung; Bilder &rarr; Botschaften &rarr; Gestaltung prägt Wahrnehmung mit.</li>
+                            <li><span class="highlight">Knappheit &amp; Zeitdruck:</span> begrenzte Stückzahl, zeitlich begrenzte Angebote, Countdowns, Sonderaktionen &rarr; <span class="highlight">FOMO</span> (Angst, etwas zu verpassen).</li>
+                            <li><span class="highlight">Soziale Beweise:</span> Orientierung an anderen (Bewertungen/Rezensionen, Influencer/Promis, Verkaufszahlen, Empfehlungen) &rarr; „Wenn andere es gut finden, muss es gut sein“.</li>
+                            <li><span class="highlight">Wiederholung &amp; Markenverbindung:</span> regelmäßige Werbung &rarr; Markenname im Gedächtnis; Logo, Slogan, Farben, Melodien, positive Erlebnisse &rarr; Vertrautheit fördert Sympathie.</li>
+                        </ol>
+                    </li>
+                    <li><span class="highlight">Schutz vor Manipulation &amp; Bewertung:</span> Werbeabsichten erkennen, keine Käufe unter Zeitdruck, Bewertungen kritisch hinterfragen, eigene Bedürfnisse prüfen, Preise &amp; Produkte vergleichen. <em>Bewertung:</em> grundsätzlich nicht manipulativ, beeinflusst aber Entscheidungen &rarr; Ehrlichkeit &amp; Fakten entscheidend.</li>
+                </ul>
+            </div>
+            <div class="page-footer">
+                <span>[Thema 5: Wahrnehmung &amp; Werbepsychologie]</span>
+                <span>Olga V.</span>
+                <span>Seite 6</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const body = document.body;
+        const btnPlakat = document.getElementById('btn-plakat');
+        const btnDruck = document.getElementById('btn-druck');
+        const btnPrint = document.getElementById('btn-print');
+        const btnInhalt = document.getElementById('btn-inhalt');
+        const dropdown = document.getElementById('toc-dropdown');
+
+        btnPlakat.addEventListener('click', () => { body.classList.remove('print-mode'); btnPlakat.classList.add('active'); btnDruck.classList.remove('active'); });
+        btnDruck.addEventListener('click', () => { body.classList.add('print-mode'); btnDruck.classList.add('active'); btnPlakat.classList.remove('active'); });
+        btnPrint.addEventListener('click', () => { window.print(); });
+
+        btnInhalt.addEventListener('click', (e) => { e.stopPropagation(); dropdown.parentElement.classList.toggle('show'); });
+        document.addEventListener('click', (e) => { if (!dropdown.contains(e.target) && e.target !== btnInhalt) dropdown.parentElement.classList.remove('show'); });
+
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        if (btnFullscreen) {
+            btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => { console.error(err); });
+                    btnFullscreen.textContent = 'Vollbild beenden';
+                } else {
+                    if (document.exitFullscreen) { document.exitFullscreen(); btnFullscreen.textContent = 'Vollbild'; }
+                }
+            });
+        }
+
+        document.querySelectorAll('h1[id], h2[id], h3[id]').forEach(heading => {
+            const item = document.createElement('a');
+            item.className = 'dropdown-item';
+            if (heading.tagName === 'H2') item.style.paddingLeft = '20px';
+            if (heading.tagName === 'H3') item.style.paddingLeft = '30px';
+
+            item.textContent = heading.textContent;
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdown.parentElement.classList.remove('show');
+                const topPosition = heading.getBoundingClientRect().top + window.scrollY - 80;
+                window.scrollTo({ top: topPosition, behavior: 'smooth' });
+            });
+            dropdown.appendChild(item);
+        });
+    </script>
+    <script src="../pdf-export.js"></script>
+</body>
+</html>
