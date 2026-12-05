@@ -570,8 +570,6 @@
       var afb = afbElement ? afbElement.value : "II";
       var topicName = topicSelect.options[topicSelect.selectedIndex].text;
       var extra = customText.value.trim();
-      var zusatzBox = document.getElementById('quiz-zusatz');
-      var zusatz = (zusatzBox && zusatzBox.checked) ? LernTools.getZusatzwissen(fachKey) : '';
 
       generateBtn.textContent = 'Lade Lernzettel...';
       generateBtn.disabled = true;
@@ -584,7 +582,7 @@
             text: textContent,
             afb: afb,
             extra: extra,
-            zusatz: zusatz
+            zusatz: ''
           });
           if (quizPromptBox) quizPromptBox.value = prompt;
           return LernTools.copyToClipboard(prompt);
@@ -604,7 +602,6 @@
     var lastQuizFach = '';
     function updateAfbInfo() {
       var info = document.getElementById('quiz-afb-info');
-      var zGroup = document.getElementById('quiz-zusatz-group');
       var fachKey = subjectSelect.value;
       if (!info || !window.LernTools) return;
 
@@ -631,7 +628,7 @@
         lbl.appendChild(document.createTextNode(' ' + radioLabels[r.value]));
       });
 
-      if (!fachKey) { info.style.display = 'none'; if (zGroup) zGroup.style.display = 'none'; return; }
+      if (!fachKey) { info.style.display = 'none'; return; }
 
       var afbEl = document.querySelector('input[name="quiz-afb"]:checked');
       var afb = afbEl ? afbEl.value : 'II';
@@ -661,8 +658,6 @@
       }
       info.innerHTML = html;
       info.style.display = 'block';
-
-      if (zGroup) zGroup.style.display = LernTools.getZusatzwissen(fachKey) ? 'block' : 'none';
     }
 
     subjectSelect.addEventListener('change', updateAfbInfo);
@@ -821,11 +816,6 @@
           
           if (extra) {
             prompt += "4. Zusätzliche Wünsche des Schülers:\n" + extra + "\n\n";
-          }
-
-          var ankiZusatz = window.LernTools ? LernTools.getZusatzwissen(subjectSelect.value) : '';
-          if (ankiZusatz) {
-            prompt += "\nErstelle zusätzlich Karteikarten zu folgendem Zusatzwissen, das ebenfalls prüfungsrelevant ist (gleiches Format):\n" + ankiZusatz + "\n";
           }
           
           prompt += "\nHier ist der Text, den du als einzige Grundlage nutzen sollst:\n";
@@ -1031,7 +1021,7 @@
   }
 
   /* ──────────────────────────────────────────────────────────
-     DEEP-LINKS AUS DEM LERNPLANER
+     DEEP-LINKS FÜR LERNTOOLS
      z. B. index.html?tool=quiz&fach=mathe&topic=mathe/x.html&afb=III
      ────────────────────────────────────────────────────────── */
   function handleToolDeepLink() {
