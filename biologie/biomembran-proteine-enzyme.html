@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biologie (J1): Biomembran, Proteine &amp; Enzyme</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --paper-white: #F8F6F1;
+            --paper-cream: #FDFCF8;
+            --text-primary: #2D3A2E;
+            --text-secondary: #5A6B5C;
+            --gold: #C9A96E;
+            --gold-soft: rgba(201, 169, 110, 0.14);
+            --forest: #3A5A3F;
+            --forest-soft: rgba(58, 90, 63, 0.07);
+            --crimson: #9E3B2E;
+            --crimson-soft: rgba(158, 59, 46, 0.06);
+            --nav-bg: rgba(248, 246, 241, 0.95);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--paper-white);
+            color: var(--text-primary);
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.58;
+            padding-top: 70px;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 0.45rem; }
+        h1 { font-size: 2.05rem; text-align: center; margin-bottom: 1.3rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.8rem; }
+        h2 { font-size: 1.55rem; margin-top: 1.15rem; border-bottom: 1px solid rgba(201, 169, 110, 0.4); padding-bottom: 0.28rem; }
+        h2:first-of-type { margin-top: 0.2rem; }
+        h3 { font-size: 1.16rem; margin-top: 0.85rem; color: var(--text-primary); }
+
+        p { margin-bottom: 0.7rem; }
+        ul, ol { margin-bottom: 0.85rem; padding-left: 1.7rem; }
+        li { margin-bottom: 0.34rem; }
+
+        .highlight { color: var(--forest); font-weight: 600; }
+        .warn { color: var(--crimson); font-weight: 600; }
+
+        sub, sup { line-height: 0; vertical-align: baseline; font-size: 0.78em; }
+        sub { position: relative; top: 0.28em; }
+        sup { position: relative; top: -0.32em; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; background-color: var(--nav-bg); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 14px 18px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); border-bottom: 1px solid var(--gold);
+        }
+        .nav-group { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .nav-btn {
+            background: transparent; border: 1px solid var(--forest); color: var(--forest); padding: 7px 14px;
+            font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 0.88rem; cursor: pointer; border-radius: 4px;
+            transition: all 0.25s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--forest); color: var(--paper-white); }
+        .nav-btn.gold { border-color: var(--gold); color: var(--text-primary); }
+        .nav-btn.gold:hover { background: var(--gold); color: #fff; }
+
+        /* Dropdown */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none; position: absolute; background-color: var(--paper-cream); min-width: 295px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1); border: 1px solid var(--gold); border-radius: 4px;
+            z-index: 1; top: 100%; left: 0; margin-top: 5px; max-height: 72vh; overflow-y: auto;
+        }
+        .dropdown.show .dropdown-content { display: block; }
+        .dropdown-item {
+            color: var(--text-primary); padding: 10px 15px; text-decoration: none; display: block; cursor: pointer;
+            font-family: 'Raleway', sans-serif; font-size: 0.88rem; border-bottom: 1px solid rgba(201, 169, 110, 0.12); transition: background 0.2s;
+        }
+        .dropdown-item:hover { background-color: rgba(201, 169, 110, 0.12); color: var(--forest); }
+        .dropdown-item:last-child { border-bottom: none; }
+
+        /* Container & Plakat-Modus (2-Spalten-Kartenraster) */
+        .content-wrapper { margin: 0 auto; transition: all 0.3s ease; }
+        body:not(.print-mode) .content-wrapper { max-width: 1500px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+        body:not(.print-mode) .page { display: contents; }
+        body:not(.print-mode) .page-footer { display: none !important; }
+        body:not(.print-mode) .card {
+            background: var(--paper-cream); border: 1px solid var(--gold); border-radius: 8px; padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); flex: 1 1 620px; max-width: 100%;
+        }
+
+        /* Modul-Überschrift */
+        .modul-badge {
+            display: inline-block; background: var(--forest); color: var(--paper-white); font-family: 'Raleway', sans-serif;
+            font-size: 0.76rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+            padding: 3px 11px; border-radius: 999px; border-left: 3px solid var(--gold); margin-bottom: 0.45rem;
+        }
+
+        /* Merk- & Warnboxen */
+        .merk-box {
+            background: #FFFDF8; border: 1px solid var(--gold); border-left: 4px solid var(--forest);
+            border-radius: 6px; padding: 11px 15px; margin: 0.65rem 0 0.9rem;
+        }
+        .merk-box.warn-box { border-left-color: var(--crimson); }
+        .merk-box-title {
+            display: block; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--forest);
+            font-size: 1rem; margin-bottom: 5px;
+        }
+        .merk-box.warn-box .merk-box-title { color: var(--crimson); }
+        .merk-box ul, .merk-box ol { margin-bottom: 0; }
+
+        /* Grafik-Boxen für Skizzen */
+        .graphic-box {
+            background: #fff; border: 1px solid rgba(201, 169, 110, 0.45); border-radius: 7px;
+            padding: 10px 14px; margin: 0.65rem 0 0.95rem; display: flex; flex-direction: column; align-items: center;
+        }
+        .graphic-title {
+            font-family: 'Playfair Display', serif; font-weight: 700; color: var(--forest);
+            font-size: 0.95rem; margin-bottom: 6px; text-align: center; width: 100%;
+        }
+        .graphic-svg { width: 100%; max-width: 720px; height: auto; display: block; }
+
+        /* Tabellen */
+        .table-wrapper { overflow-x: auto; margin-bottom: 1.05rem; border-radius: 4px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02); border: 1px solid rgba(201, 169, 110, 0.28); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid rgba(45, 58, 46, 0.1); vertical-align: top; }
+        th { background-color: rgba(58, 90, 63, 0.06); color: var(--forest); font-family: 'Playfair Display', serif; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Checkliste */
+        .checklist { list-style: none; padding-left: 0; }
+        .checklist li { position: relative; padding-left: 1.55rem; margin-bottom: 0.42rem; }
+        .checklist li::before {
+            content: '☐'; position: absolute; left: 0; top: 0; color: var(--forest); font-weight: 700; font-size: 1.05em;
+        }
+
+        /* Druck-Modus (A4) */
+        body.print-mode { background-color: #E2E2E2; padding-top: 86px; font-size: 0.76rem; line-height: 1.32; }
+        body.print-mode h1 { font-size: 1.45rem; margin-bottom: 0.65rem; padding-bottom: 0.3rem; }
+        body.print-mode h2 { font-size: 1.12rem; margin-top: 0.55rem; padding-bottom: 0.14rem; }
+        body.print-mode h3 { font-size: 0.94rem; margin-top: 0.42rem; margin-bottom: 0.16rem; }
+        body.print-mode p, body.print-mode ul, body.print-mode ol { margin-bottom: 0.42rem; }
+        body.print-mode li { margin-bottom: 0.14rem; }
+        body.print-mode th, body.print-mode td { padding: 4px 7px; font-size: 0.72rem; }
+        body.print-mode .merk-box { padding: 6px 10px; margin: 0.32rem 0 0.45rem; }
+        body.print-mode .merk-box-title { font-size: 0.82rem; margin-bottom: 3px; }
+        body.print-mode .graphic-box { padding: 5px 8px; margin: 0.3rem 0 0.45rem; }
+        body.print-mode .graphic-title { font-size: 0.78rem; margin-bottom: 3px; }
+        body.print-mode .graphic-svg { max-height: 145px; width: auto; max-width: 100%; }
+
+        body.print-mode .content-wrapper { max-width: none; padding: 0; display: block; }
+        body.print-mode .page {
+            width: 210mm; height: auto; min-height: 297mm; padding: 10mm 12mm; margin: 0 auto 18mm auto; background: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: visible; break-after: page;
+        }
+        body.print-mode .card { background: transparent; border: none; padding: 0; box-shadow: none; margin-bottom: 0; }
+
+        .page-footer {
+            margin-top: auto; border-top: 1px solid var(--gold); padding-top: 8px;
+            display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); font-family: 'Playfair Display', serif;
+        }
+
+        @media (max-width: 768px) {
+            #btn-fullscreen { display: none !important; }
+            body { padding-top: 86px; }
+            .nav-group { gap: 7px; }
+            .nav-btn { padding: 5px 9px; font-size: 0.78rem; }
+            nav { padding: 9px; }
+            body:not(.print-mode) .card { padding: 17px 15px; }
+        }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            nav { display: none !important; }
+        }
+
+        /* PC-Modus */
+        @media screen and (min-width: 1200px) {
+            html:not(:has(body.print-mode)) { font-size: 17px; }
+            body:not(.print-mode) { font-weight: 500; line-height: 1.62; --text-secondary: #4A5A4C; }
+            body:not(.print-mode) h1, body:not(.print-mode) h2, body:not(.print-mode) h3, body:not(.print-mode) .highlight { font-weight: 700; }
+            body:not(.print-mode) .card { border-width: 1.5px; padding: 30px 34px; box-shadow: 0 6px 22px rgba(45, 58, 46, 0.07); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-group">
+            <a href="../index.html" class="nav-btn">← Journal</a>
+            <div class="dropdown">
+                <button type="button" class="nav-btn" id="btn-inhalt">Inhalt ▼</button>
+                <div class="dropdown-content" id="toc-dropdown"></div>
+            </div>
+            <button type="button" class="nav-btn" id="btn-fullscreen">Vollbild</button>
+            <button type="button" class="nav-btn active" id="btn-plakat">Plakat-Modus</button>
+            <button type="button" class="nav-btn" id="btn-druck">Druck-Modus (A4)</button>
+            <button type="button" class="nav-btn gold" id="btn-save-pdf">📄 Als PDF speichern</button>
+            <button type="button" class="nav-btn" id="btn-print">🖨️ Drucken</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper" id="content">
+
+        <!-- ============================================================
+             SEITE 1: MODUL 1 (TEIL 1) – CYTOLOGIE, PLASMOLYSE & ROTKOHL-VERSUCH
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-1">
+                <h1 id="sec-titel">Biomembran, Proteine &amp; Enzyme<br><small style="font-size: 0.58em; font-weight: normal;">(Biologie · J1)</small></h1>
+
+                <span class="modul-badge">Modul 1 · Biomembran &amp; Stofftransport</span>
+
+                <h2 id="sec-m1-0">0. Mini-Wiederholung: Cytologie-Vorwissen</h2>
+                <ul>
+                    <li><span class="highlight">Zelle:</span> kleinste lebende Einheit eines Organismus &nbsp;|&nbsp; <span class="highlight">Gewebe:</span> Verband bau- und funktionsgleicher Zellen &nbsp;|&nbsp; <span class="highlight">Kolonie:</span> Zellverband mehrerer Einzelzellen.</li>
+                    <li><span class="highlight">Kompartimente:</span> membranumgrenzte Reaktionsräume mit spezifischer Funktion &nbsp;|&nbsp; <span class="highlight">Zellorganellen:</span> membranumschlossene Zellbestandteile mit bestimmten Aufgaben &nbsp;|&nbsp; <span class="highlight">Biomembran:</span> Trennschicht um Zelle oder Organell.</li>
+                    <li><span class="highlight">Zellplasma (Cytosol):</span> zu 70 % Wasser, bettet Organellen ein &nbsp;|&nbsp; <span class="highlight">Cytoskelett:</span> stützendes Netzwerk aus Proteinen &nbsp;|&nbsp; <span class="highlight">Zellwand:</span> stabile äußere Hülle (Pflanzen/Bakterien).</li>
+                    <li><span class="highlight">Zellkern:</span> enthält Erbinformation, steuert Zellfunktionen &nbsp;|&nbsp; <span class="highlight">Mitochondrium:</span> Doppelmembran-Organell zur Energiebereitstellung &nbsp;|&nbsp; <span class="highlight">Chloroplast:</span> Doppelmembran-Organell für Fotosynthese (Pflanzen).</li>
+                    <li><span class="highlight">Endoplasmatisches Retikulum (ER):</span> Membrankanalsystem (rau: mit Ribosomen; glatt: ohne) &nbsp;|&nbsp; <span class="highlight">Dictyosomen:</span> Membranstapel für Sekrete (Gesamtheit = Golgi-Apparat) &nbsp;|&nbsp; <span class="highlight">Vakuole:</span> flüssigkeitsgefülltes Pflanzen-Organell mit Membran.</li>
+                    <li><span class="highlight">selektiv permeabel:</span> lässt Lösungsmittel durch, bestimmte Gelöststoffe nicht &nbsp;|&nbsp; <span class="highlight">Diffusion:</span> Konzentrationsausgleich durch Brownsche Molekularbewegung &nbsp;|&nbsp; <span class="highlight">Osmose:</span> gerichteter Wasserfluss durch selektiv permeable Membran.</li>
+                    <li><span class="highlight">hydrophil:</span> polar, wasserliebend &nbsp;|&nbsp; <span class="highlight">hydrophob:</span> unpolar, wasserabweisend.</li>
+                    <li><span class="highlight">hyperton:</span> höhere Teilchenkonzentration / höherer osmotischer Druck &nbsp;|&nbsp; <span class="highlight">hypoton:</span> niedrigere Teilchenkonzentration / niedrigerer osmotischer Druck.</li>
+                    <li><span class="highlight">Plasmolyse:</span> Wasseraustritt in hypertoner Lösung &rarr; Membranablösung &nbsp;|&nbsp; <span class="highlight">Deplasmolyse:</span> Wassereinstrom in hypotoner Lösung &rarr; Volumenzunahme.</li>
+                </ul>
+
+                <h2 id="sec-m1-1">1. Plasmolyse &amp; Deplasmolyse (Membran-Eigenschaften)</h2>
+                <ul>
+                    <li><span class="highlight">Vorversuch „Wo steckt die rote Farbe?“:</span> Rote Zwiebel &rarr; Vakuole &nbsp;|&nbsp; <em>Tradescantia</em> (Epidermis) &rarr; Vakuole &nbsp;|&nbsp; Hagebutte (Fruchtfleisch) &rarr; Zellplasma.</li>
+                    <li><span class="highlight">Zwiebelhaut-Praktikum (Ablaufkette):</span>
+                        <ol>
+                            <li><span class="highlight">Leitungswasser:</span> Zelle prall gefüllt &rarr; Vakuole groß, Membran liegt Zellwand fest an.</li>
+                            <li><span class="highlight">Kochsalzlösung (NaCl, außen hyperton):</span> Konzentrationsgefälle &rarr; Wasser diffundiert per Osmose durch selektiv permeable Membran aus Vakuole nach außen &rarr; Vakuole schrumpft (Farbstoff konzentriert sich innen, tritt nicht aus!) &rarr; Zellmembran löst sich von starrer Zellwand (= <span class="highlight">Plasmolyse</span>).</li>
+                            <li><span class="highlight">Leitungswasser (außen hypoton):</span> Wasser strömt per Osmose zurück in Vakuole &rarr; Vakuole vergrößert sich &rarr; Zellmembran legt sich wieder an Zellwand an (= <span class="highlight">Deplasmolyse</span>).</li>
+                        </ol>
+                    </li>
+                    <li><span class="highlight">Gleichgewichtszustand:</span> Hydrostatischer Druck (Wanddruck/Innendruck) wirkt gegen osmotischen Druck &rarr; Gleichgewicht erreicht, wenn Wassereinstrom = Wasserausstrom.</li>
+                    <li><span class="highlight">Erkenntnis für die Biomembran:</span>
+                        <ul>
+                            <li><span class="highlight">Selektive Permeabilität:</span> Kontrollfunktion beim Stoffaustausch &rarr; H<sub>2</sub>O passiert ungehindert, Farbstoffmoleküle und Ionen (Na<sup>+</sup>, Cl<sup>&minus;</sup>) werden zurückgehalten.</li>
+                            <li><span class="highlight">Flexibilität / Verformbarkeit:</span> Membran ist elastisch verformbar (löst sich ab und legt sich wieder an, ohne zu reißen).</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- SVG 1: Plasmolyse & Deplasmolyse -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Plasmolyse &amp; Deplasmolyse der Zwiebelzelle</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" aria-label="Plasmolyse und Deplasmolyse einer Pflanzenzelle">
+                        <rect x="0" y="0" width="720" height="195" rx="6" fill="#FDFCF8"/>
+                        <!-- 1. Turgeszent -->
+                        <text x="115" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#3A5A3F">1. Turgeszent (in H₂O)</text>
+                        <rect x="35" y="34" width="160" height="118" rx="14" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="5"/>
+                        <rect x="42" y="41" width="146" height="104" rx="10" fill="#F6E6E4" stroke="#C9A96E" stroke-width="2"/>
+                        <rect x="49" y="48" width="132" height="90" rx="8" fill="#D98880" stroke="#9E3B2E" stroke-width="1.5"/>
+                        <text x="115" y="96" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#fff">Vakuole (prall)</text>
+                        <text x="115" y="170" text-anchor="middle" font-family="Raleway" font-size="9.5" fill="#2D3A2E">Membran liegt eng an</text>
+                        <text x="115" y="183" text-anchor="middle" font-family="Raleway" font-size="9.5" fill="#5A6B5C">starrer Zellwand an</text>
+
+                        <!-- Pfeil 1 -> 2 -->
+                        <line x1="205" y1="93" x2="255" y2="93" stroke="#9E3B2E" stroke-width="2.2"/>
+                        <polygon points="259,93 251,88 251,98" fill="#9E3B2E"/>
+                        <text x="230" y="83" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#9E3B2E">+ NaCl</text>
+                        <text x="230" y="109" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">(hyperton)</text>
+
+                        <!-- 2. Plasmolyse -->
+                        <text x="360" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#9E3B2E">2. Plasmolyse (in NaCl)</text>
+                        <rect x="280" y="34" width="160" height="118" rx="14" fill="#F2F0EA" stroke="#3A5A3F" stroke-width="5"/>
+                        <path d="M 318 62 Q 360 52 402 62 Q 412 93 402 124 Q 360 134 318 124 Q 308 93 318 62 Z" fill="#F7ECEA" stroke="#C9A96E" stroke-width="2.2"/>
+                        <ellipse cx="360" cy="93" rx="33" ry="24" fill="#9E3B2E" stroke="#6E241B" stroke-width="1.5"/>
+                        <text x="360" y="96" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#fff">dunkelrot</text>
+                        <!-- H2O raus Pfeile -->
+                        <line x1="360" y1="62" x2="360" y2="38" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="360,34 356,41 364,41" fill="#2B6CB0"/>
+                        <line x1="312" y1="93" x2="286" y2="93" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="282,93 289,89 289,97" fill="#2B6CB0"/>
+                        <line x1="408" y1="93" x2="434" y2="93" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="438,93 431,89 431,97" fill="#2B6CB0"/>
+                        <text x="394" y="49" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2B6CB0">H₂O raus</text>
+                        <text x="360" y="170" text-anchor="middle" font-family="Raleway" font-size="9.5" fill="#2D3A2E">Vakuole schrumpft, Membran</text>
+                        <text x="360" y="183" text-anchor="middle" font-family="Raleway" font-size="9.5" fill="#5A6B5C">löst sich ab (Zellwand starr)</text>
+
+                        <!-- Pfeil 2 -> 3 -->
+                        <line x1="450" y1="93" x2="500" y2="93" stroke="#2B6CB0" stroke-width="2.2"/>
+                        <polygon points="504,93 496,88 496,98" fill="#2B6CB0"/>
+                        <text x="475" y="83" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2B6CB0">+ H₂O</text>
+                        <text x="475" y="109" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">(hypoton)</text>
+
+                        <!-- 3. Deplasmolyse -->
+                        <text x="605" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#2B6CB0">3. Deplasmolyse (in H₂O)</text>
+                        <rect x="525" y="34" width="160" height="118" rx="14" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="5"/>
+                        <rect x="533" y="42" width="144" height="102" rx="10" fill="#F6E6E4" stroke="#C9A96E" stroke-width="2"/>
+                        <rect x="541" y="50" width="128" height="86" rx="8" fill="#D98880" stroke="#9E3B2E" stroke-width="1.5"/>
+                        <!-- H2O rein Pfeile -->
+                        <line x1="605" y1="32" x2="605" y2="56" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="605,60 601,53 609,53" fill="#2B6CB0"/>
+                        <line x1="523" y1="93" x2="549" y2="93" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="553,93 546,89 546,97" fill="#2B6CB0"/>
+                        <line x1="687" y1="93" x2="661" y2="93" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="657,93 664,89 664,97" fill="#2B6CB0"/>
+                        <text x="605" y="96" text-anchor="middle" font-family="Raleway" font-size="10" font-weight="700" fill="#fff">H₂O strömt rein</text>
+                        <text x="605" y="170" text-anchor="middle" font-family="Raleway" font-size="9.5" fill="#2D3A2E">Vakuole wächst wieder,</text>
+                        <text x="605" y="183" text-anchor="middle" font-family="Raleway" font-size="9.5" fill="#5A6B5C">Membran legt sich wieder an</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-m1-2">2. Rotkohl-Versuch (Chemischer Aufbau der Biomembran)</h2>
+                <ul>
+                    <li><span class="highlight">Ziel (Frage 1):</span> Wirkung von Spülmittel &amp; Essigsäure auf Lipide/Proteine prüfen &rarr; indirekter Nachweis der Bestandteile der Biomembran.</li>
+                    <li><span class="highlight">Vorbereitung – Ausbluten (Frage 2):</span> Rotkohlstreifen 4–5 Min. in Wasser waschen &rarr; Farbstoff aus beim Schneiden zerstörten Zellen entfernen &rarr; späterer Farbaustritt stammt sicher aus intakten Zellen mit chemisch geschädigter Membran.</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Ansatz</th>
+                            <th>Versuchsreihe I: Nachweis von Lipiden (Frage 3)</th>
+                            <th>Versuchsreihe II: Nachweis von Proteinen (Frage 4)</th>
+                            <th>Funktion / Kontrolle (Fragen 5–9)</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Rgl. 1</span></td>
+                            <td>Öl + H<sub>2</sub>O &rarr; trüb, Phasentrennung</td>
+                            <td>Eiklar + H<sub>2</sub>O &rarr; Schaum, bleibt gelöst</td>
+                            <td><span class="highlight">Negativkontrollen</span> (Frage 7): Verhalten ohne chemische Zusätze</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Rgl. 2</span></td>
+                            <td>Öl + H<sub>2</sub>O + Spülmittel &rarr; Emulsion / leichte Verfärbung (löst Fett)</td>
+                            <td>Eiklar + Essigsäure &rarr; Eiklar flockt aus / setzt sich ab (Denaturierung)</td>
+                            <td><span class="highlight">Allgemeine Vorversuche</span> (Frage 5/6): Spülmittel wirkt auf Lipide, Säure auf Proteine</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Rgl. 3</span></td>
+                            <td>Öl + Essigsäure &rarr; keine Fettlösung</td>
+                            <td>Eiklar + Spülmittel + H<sub>2</sub>O &rarr; nur Schaum, kein Absetzen</td>
+                            <td><span class="highlight">Gegenproben</span> (Frage 8): schließen Kreuzreaktionen aus (Säure löst kein Fett; Spüli fällt kein Protein)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Rgl. 4</span></td>
+                            <td>Rotkohl + H<sub>2</sub>O &rarr; kaum/keine Verfärbung (Membran intakt)</td>
+                            <td>Rotkohl + H<sub>2</sub>O &rarr; kaum/keine Verfärbung (Membran intakt)</td>
+                            <td><span class="highlight">Ausblutkontrollen</span> (Frage 9): beweisen vollständiges Ausbluten vor Versuchsstart</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Rgl. 5</span></td>
+                            <td>Rotkohl + H<sub>2</sub>O + Spülmittel &rarr; lila / rosa-lila Verfärbung</td>
+                            <td>Rotkohl + Essigsäure &rarr; rosa / rote Verfärbung (Säure-Indikator!)</td>
+                            <td><span class="highlight">Hauptnachweis am Rotkohl:</span> I,5 = Lipide in Membran (Frage 5) | II,5 = Proteine in Membran (Frage 6)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul>
+                    <li><span class="highlight">Wirkungskette &amp; Gesamtergebnis:</span>
+                        <ul>
+                            <li><span class="highlight">I,5:</span> Spülmittel löst Membranlipide heraus &rarr; Membran wird löchrig &rarr; Vakuolenfarbstoff tritt aus (indirekter Lipidnachweis).</li>
+                            <li><span class="highlight">II,5:</span> Essigsäure denaturiert Membranproteine &rarr; Membran verliert Struktur/wird undicht &rarr; Farbstoff tritt aus (indirekter Proteinnachweis).</li>
+                            <li><span class="highlight">Fazit:</span> Biomembranen bestehen aus <strong>Lipiden</strong> und <strong>Proteinen</strong>.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="page-footer">
+                <span>[Modul 1: Cytologie, Plasmolyse &amp; Rotkohl-Versuch]</span>
+                <span>Olga V.</span>
+                <span>Seite 1</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 2: MODUL 1 (TEIL 2) – LIPIDE, PHOSPHOLIPIDE & MEMBRANMODELLE
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-2">
+                <h2 id="sec-m1-3">3. Lipide &amp; Phospholipide</h2>
+                <ul>
+                    <li><span class="highlight">Neutralfett (Triglycerid):</span> 1 Glycerin (Propantriol) (3-wertiger Alkohol mit 3 –OH-Gruppen) + 3 Fettsäuren (Carbonsäuren mit –COOH) &rarr; Veresterung (Kondensation unter Abspaltung von 3 H<sub>2</sub>O) &rarr; Verknüpfung über 3 Esterbindungen (–O–CO–).</li>
+                    <li><span class="highlight">Phospholipid (Bsp. Lecithin):</span>
+                        <ul>
+                            <li><span class="highlight">Kopf</span> (Glycerin + negativ geladene Phosphatgruppe + polarer Rest, z. B. positiv geladenes Cholin): polar &rarr; <span class="highlight">hydrophil</span> (wasserliebend) &amp; <span class="highlight">lipophob</span> (fettabweisend).</li>
+                            <li><span class="highlight">2 Schwänze</span> (2 Fettsäureketten über Esterbindungen): unpolar &rarr; <span class="highlight">hydrophob</span> (wasserabweisend) &amp; <span class="highlight">lipophil</span> (fettliebend); <span class="highlight">gesättigte Fettsäure</span> (nur C–C-Einfachbindungen &rarr; gestreckt) vs. <span class="highlight">ungesättigte Fettsäure</span> (mind. eine C=C-Doppelbindung &rarr; Knick).</li>
+                            <li><span class="highlight">Gesamtmolekül:</span> <span class="highlight">amphiphil</span> (besitzt gleichzeitig hydrophilen und hydrophoben Molekülteil).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Ausrichtung &amp; Membranbildung:</span>
+                        <ul>
+                            <li><span class="highlight">Luft-Wasser-Grenze:</span> Ausbildung einer <span class="highlight">Monoschicht</span> &rarr; hydrophile Köpfe ins Wasser, hydrophobe Schwänze ragen in die Luft.</li>
+                            <li><span class="highlight">In wässriger Lösung:</span> hydrophobe Schwänze lagern sich unter Wasserausschluss zusammen, hydrophile Köpfe weisen zum Wasser &rarr; Bildung von <span class="highlight">Mizellen</span> oder einer <span class="highlight">Phospholipid-Doppelschicht</span> (= ideales Grundgerüst biologischer Membranen).</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="merk-box">
+                    <span class="merk-box-title">Klausur-Merkbox: Phospholipid in Strukturformeln sofort erkennen</span>
+                    <ul>
+                        <li><span class="highlight">Schwanz-Check:</span> Nur 2 lange Kohlenwasserstoffketten (Fettsäuren) am Glycerin-Grundgerüst &rarr; ein Neutralfett (Triglycerid) hat immer 3!</li>
+                        <li><span class="highlight">Phosphat-Check:</span> Am 3. C-Atom des Glycerins sitzt eine Phosphatgruppe (erkennbar am zentralen P-Atom mit 4 O-Atomen, oft gekoppelt an ein geladenes N<sup>+</sup>-Atom wie beim Lecithin).</li>
+                        <li><span class="highlight">Ladungs-Check:</span> Echte Plus-/Minus-Ladungen im Kopfbereich &rarr; machen den Kopf polar/hydrophil (Triglyceride sind komplett ungeladen).</li>
+                        <li><span class="warn">Rechtschreib-Korrektur:</span> Die Bindung zwischen Alkohol und Säure heißt <strong>Ester / Esterbindung</strong> (immer ohne „h“ – niemals „Esther“!).</li>
+                    </ul>
+                </div>
+
+                <!-- SVG 2: Phospholipid Bau & Verhalten -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Bau &amp; Verhalten von Phospholipiden</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 195" xmlns="http://www.w3.org/2000/svg" aria-label="Bau eines Phospholipids, Monoschicht, Mizelle und Doppelschicht">
+                        <rect x="0" y="0" width="720" height="195" rx="6" fill="#FDFCF8"/>
+                        <!-- 1. Phospholipid-Schema -->
+                        <text x="115" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">1. Phospholipid (amphiphil)</text>
+                        <rect x="78" y="28" width="74" height="24" rx="12" fill="#2B6CB0" opacity="0.16" stroke="#2B6CB0" stroke-width="1.6"/>
+                        <text x="115" y="44" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2B6CB0">Phosphat⁻ (+Cholin⁺)</text>
+                        <rect x="85" y="57" width="60" height="20" rx="4" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.4"/>
+                        <text x="115" y="71" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#3A5A3F">Glycerin</text>
+                        <line x1="115" y1="52" x2="115" y2="57" stroke="#2D3A2E" stroke-width="1.5"/>
+                        <!-- Esterbindungen -->
+                        <line x1="98" y1="77" x2="98" y2="90" stroke="#9E3B2E" stroke-width="2"/>
+                        <line x1="132" y1="77" x2="132" y2="90" stroke="#9E3B2E" stroke-width="2"/>
+                        <text x="48" y="88" font-family="Raleway" font-size="8.5" font-weight="700" fill="#9E3B2E">Ester-</text>
+                        <text x="36" y="98" font-family="Raleway" font-size="8.5" font-weight="700" fill="#9E3B2E">bindungen</text>
+                        <!-- Gesättigte FS (gerade) -->
+                        <polyline points="98,90 93,102 103,114 93,126 103,138 93,150 98,162" fill="none" stroke="#C9A96E" stroke-width="2.4"/>
+                        <text x="62" y="138" text-anchor="end" font-family="Raleway" font-size="8.5" fill="#5A6B5C">gesättigt</text>
+                        <text x="62" y="149" text-anchor="end" font-family="Raleway" font-size="8.2" fill="#5A6B5C">(gerade)</text>
+                        <!-- Ungesättigte FS (Knick) -->
+                        <polyline points="132,90 127,102 137,114 129,124 146,133 156,147 166,158" fill="none" stroke="#C9A96E" stroke-width="2.4"/>
+                        <line x1="133" y1="120" x2="144" y2="127" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <text x="160" y="118" font-family="Raleway" font-size="8.5" font-weight="700" fill="#9E3B2E">C=C Knick</text>
+                        <text x="160" y="129" font-family="Raleway" font-size="8.2" fill="#5A6B5C">(ungesättigt)</text>
+                        <text x="115" y="182" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#2D3A2E"><tspan fill="#2B6CB0" font-weight="700">Kopf: hydrophil</tspan> | <tspan fill="#9A7635" font-weight="700">Schwänze: hydrophob</tspan></text>
+
+                        <!-- Trennlinie -->
+                        <line x1="238" y1="14" x2="238" y2="184" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- 2. Monoschicht -->
+                        <text x="355" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">2. Luft-Wasser-Monoschicht</text>
+                        <rect x="258" y="106" width="194" height="58" rx="4" fill="#EBF4FB"/>
+                        <line x1="258" y1="106" x2="452" y2="106" stroke="#2B6CB0" stroke-width="1.6"/>
+                        <text x="355" y="42" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#5A6B5C">LUFT (unpolar)</text>
+                        <text x="355" y="150" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2B6CB0">WASSER (polar)</text>
+                        <!-- Phospholipide in Monoschicht -->
+                        <g stroke="#C9A96E" stroke-width="2" fill="#2B6CB0">
+                            <line x1="281" y1="100" x2="281" y2="62"/><line x1="287" y1="100" x2="287" y2="62"/><circle cx="284" cy="107" r="7.5" stroke="#1E4E8C" stroke-width="1.2"/>
+                            <line x1="309" y1="100" x2="309" y2="62"/><line x1="315" y1="100" x2="315" y2="62"/><circle cx="312" cy="107" r="7.5" stroke="#1E4E8C" stroke-width="1.2"/>
+                            <line x1="337" y1="100" x2="337" y2="62"/><line x1="343" y1="100" x2="343" y2="62"/><circle cx="340" cy="107" r="7.5" stroke="#1E4E8C" stroke-width="1.2"/>
+                            <line x1="365" y1="100" x2="365" y2="62"/><line x1="371" y1="100" x2="371" y2="62"/><circle cx="368" cy="107" r="7.5" stroke="#1E4E8C" stroke-width="1.2"/>
+                            <line x1="393" y1="100" x2="393" y2="62"/><line x1="399" y1="100" x2="399" y2="62"/><circle cx="396" cy="107" r="7.5" stroke="#1E4E8C" stroke-width="1.2"/>
+                            <line x1="421" y1="100" x2="421" y2="62"/><line x1="427" y1="100" x2="427" y2="62"/><circle cx="424" cy="107" r="7.5" stroke="#1E4E8C" stroke-width="1.2"/>
+                        </g>
+                        <text x="355" y="182" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#5A6B5C">Köpfe im Wasser, Schwänze in Luft</text>
+
+                        <!-- Trennlinie -->
+                        <line x1="472" y1="14" x2="472" y2="184" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- 3. Mizelle & Doppelschicht -->
+                        <text x="596" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">3. Mizelle &amp; Doppelschicht (H₂O)</text>
+                        <!-- Mizelle links -->
+                        <circle cx="534" cy="96" r="34" fill="#FFF8EA" stroke="#2B6CB0" stroke-width="5" stroke-dasharray="9,4"/>
+                        <g stroke="#C9A96E" stroke-width="1.8">
+                            <line x1="534" y1="67" x2="534" y2="91"/><line x1="534" y1="125" x2="534" y2="101"/>
+                            <line x1="505" y1="96" x2="529" y2="96"/><line x1="563" y1="96" x2="539" y2="96"/>
+                            <line x1="513" y1="75" x2="530" y2="92"/><line x1="555" y1="117" x2="538" y2="100"/>
+                            <line x1="555" y1="75" x2="538" y2="92"/><line x1="513" y1="117" x2="530" y2="100"/>
+                        </g>
+                        <text x="534" y="150" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">Mizelle</text>
+                        <!-- Doppelschicht rechts -->
+                        <rect x="590" y="64" width="114" height="62" rx="4" fill="#FFF8EA"/>
+                        <g stroke="#C9A96E" stroke-width="1.8" fill="#2B6CB0">
+                            <!-- Obere Reihe -->
+                            <line x1="603" y1="68" x2="603" y2="92"/><line x1="608" y1="68" x2="608" y2="92"/><circle cx="605.5" cy="64" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="624" y1="68" x2="624" y2="92"/><line x1="629" y1="68" x2="629" y2="92"/><circle cx="626.5" cy="64" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="645" y1="68" x2="645" y2="92"/><line x1="650" y1="68" x2="650" y2="92"/><circle cx="647.5" cy="64" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="666" y1="68" x2="666" y2="92"/><line x1="671" y1="68" x2="671" y2="92"/><circle cx="668.5" cy="64" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="687" y1="68" x2="687" y2="92"/><line x1="692" y1="68" x2="692" y2="92"/><circle cx="689.5" cy="64" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <!-- Untere Reihe -->
+                            <line x1="603" y1="122" x2="603" y2="98"/><line x1="608" y1="122" x2="608" y2="98"/><circle cx="605.5" cy="126" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="624" y1="122" x2="624" y2="98"/><line x1="629" y1="122" x2="629" y2="98"/><circle cx="626.5" cy="126" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="645" y1="122" x2="645" y2="98"/><line x1="650" y1="122" x2="650" y2="98"/><circle cx="647.5" cy="126" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="666" y1="122" x2="666" y2="98"/><line x1="671" y1="122" x2="671" y2="98"/><circle cx="668.5" cy="126" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="687" y1="122" x2="687" y2="98"/><line x1="692" y1="122" x2="692" y2="98"/><circle cx="689.5" cy="126" r="6" stroke="#1E4E8C" stroke-width="1"/>
+                        </g>
+                        <text x="647" y="48" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#2B6CB0">H₂O</text>
+                        <text x="647" y="150" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">Doppelschicht</text>
+                        <text x="596" y="182" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#5A6B5C">hydrophobe Schwänze nach innen</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-m1-4">4. Membranmodelle &amp; Fluid-Mosaik-Modell</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Jahr &amp; Modell</th>
+                            <th>Forscher &amp; Experimentelle Basis</th>
+                            <th>Kernaussage zum Membranbau</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">1925: Lipid-Doppelschicht</span></td>
+                            <td><strong>Gorter &amp; Grendel:</strong> Lipide aus Erythrozyten isoliert &rarr; als Monoschicht auf Wasser ausgebreitet &rarr; doppelte Fläche der Erythrozyten-Oberfläche.</td>
+                            <td>2 Schichten Phospholipide: hydrophile Köpfe nach außen (wässrige Räume), hydrophobe Schwänze nach innen gewandt.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">1935: Sandwich-Modell</span></td>
+                            <td><strong>Davson &amp; Danielli:</strong> Nachweis von Proteinen + Messungen der Oberflächenspannung (zu niedrig für reine Lipidschicht).</td>
+                            <td>Phospholipid-Doppelschicht innen, beidseitig bedeckt von einer durchgängigen, starren Proteinschicht auf der Oberfläche.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">1972: Fluid-Mosaik-Modell</span></td>
+                            <td><strong>Singer &amp; Nicolson:</strong> Gefrierbruchtechnik im EM (zeigt Protein-Partikel mitten in der Lipidschicht) + <strong>Frye &amp; Edidin</strong> (Zellfusion mit Fluoreszenzfarbstoffen beweist seitliche Beweglichkeit).</td>
+                            <td>Zähflüssige (fluide), dynamische Lipid-Doppelschicht; Proteine sind mosaikartig eingelagert oder aufgelagert und seitlich beweglich.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul>
+                    <li><span class="highlight">Wissenschaftlicher Modellbegriff &amp; Modellkritik:</span> Vereinfachte Darstellungen der Wirklichkeit &rarr; veranschaulichen komplexe wissenschaftliche Erkenntnisse. Bilden Realität nie vollständig ab &rarr; technischer Fortschritt (z. B. Elektronen-/Fluoreszenzmikroskopie) liefert neue Daten &rarr; Modelle werden modifiziert oder abgelöst.</li>
+                    <li><span class="highlight">Bestandteile &amp; Eigenschaften im Fluid-Mosaik-Modell (heute anerkannt):</span>
+                        <ul>
+                            <li><span class="highlight">Phospholipid-Doppelschicht:</span> Zähflüssige (fluide) Grundstruktur &rarr; Lipide und viele Proteine driften seitwärts in der Membranebene („wie Eisberge im Wasser“), wechseln aber nicht spontan die Membranseite (kein Flip-Flop).</li>
+                            <li><span class="highlight">Integrale Proteine:</span> Fest in die Lipidschicht eingebettet (hydrophobe Bereiche in Kontakt mit Fettsäureschwänzen, hydrophile ragen ins Wasser); durchspannen sie die Membran komplett = <span class="highlight">Transmembranproteine</span> (z. B. Kanal-/Transportproteine).</li>
+                            <li><span class="highlight">Periphere Proteine:</span> Liegen locker nur an der Innen- oder Außenseite der Membran an.</li>
+                            <li><span class="highlight">Kohlenhydrate &amp; Asymmetrie:</span> Kohlenhydratketten sitzen <strong>ausschließlich auf der Außenseite</strong> (Extrazellulärraum) &rarr; an Proteine gebunden = <span class="highlight">Glykoproteine</span>, an Lipide gebunden = <span class="highlight">Glykolipide</span> &rarr; bewirkt <span class="highlight">Asymmetrie</span> (Innen- &ne; Außenseite).</li>
+                            <li><span class="highlight">Cholesterol (nur in tierischen Membranen):</span> Sitzt zwischen den Phospholipiden &rarr; reguliert Stabilität &amp; Fluidität: <strong>Hohe Temperatur (Hitze)</strong> &rarr; hemmt übermäßige Bewegung der Phospholipide (stabilisiert); <strong>Niedrige Temperatur (Kälte)</strong> &rarr; wirkt als Abstandhalter, verhindert zu dichtes Zusammenrücken/Erstarren.</li>
+                            <li><span class="highlight">Elektronenmikroskopisches Bild (EM):</span> Erscheint als zwei dunkle Linien (hydrophile Köpfe + Proteine) mit hellem Zwischenraum (hydrophobe Fettsäureschwänze).</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- SVG 3: Fluid-Mosaik-Modell + EM-Bild -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Fluid-Mosaik-Modell (Singer &amp; Nicolson) &amp; EM-Dreischichtbild</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" aria-label="Fluid-Mosaik-Modell der Biomembran und elektronenmikroskopisches Dreischichtbild">
+                        <rect x="0" y="0" width="720" height="215" rx="6" fill="#FDFCF8"/>
+                        <text x="270" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">Fluid-Mosaik-Modell (Extrazellulärraum oben / Cytosol unten)</text>
+                        <!-- Membran-Hintergrund -->
+                        <rect x="24" y="68" width="500" height="76" rx="6" fill="#FFF8EA"/>
+                        <!-- Phospholipid-Reihen (vereinfacht mit Lücken für Proteine) -->
+                        <g stroke="#C9A96E" stroke-width="1.8" fill="#2B6CB0">
+                            <!-- Links -->
+                            <line x1="38" y1="74" x2="38" y2="103"/><line x1="43" y1="74" x2="43" y2="103"/><circle cx="40.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="58" y1="74" x2="58" y2="103"/><line x1="63" y1="74" x2="63" y2="103"/><circle cx="60.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="78" y1="74" x2="78" y2="103"/><line x1="83" y1="74" x2="83" y2="103"/><circle cx="80.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="98" y1="74" x2="98" y2="103"/><line x1="103" y1="74" x2="103" y2="103"/><circle cx="100.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="38" y1="138" x2="38" y2="109"/><line x1="43" y1="138" x2="43" y2="109"/><circle cx="40.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="58" y1="138" x2="58" y2="109"/><line x1="63" y1="138" x2="63" y2="109"/><circle cx="60.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="78" y1="138" x2="78" y2="109"/><line x1="83" y1="138" x2="83" y2="109"/><circle cx="80.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="98" y1="138" x2="98" y2="109"/><line x1="103" y1="138" x2="103" y2="109"/><circle cx="100.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <!-- Mitte 1 -->
+                            <line x1="186" y1="74" x2="186" y2="103"/><line x1="191" y1="74" x2="191" y2="103"/><circle cx="188.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="206" y1="74" x2="206" y2="103"/><line x1="211" y1="74" x2="211" y2="103"/><circle cx="208.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="226" y1="74" x2="226" y2="103"/><line x1="231" y1="74" x2="231" y2="103"/><circle cx="228.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="246" y1="74" x2="246" y2="103"/><line x1="251" y1="74" x2="251" y2="103"/><circle cx="248.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="186" y1="138" x2="186" y2="109"/><line x1="191" y1="138" x2="191" y2="109"/><circle cx="188.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="206" y1="138" x2="206" y2="109"/><line x1="211" y1="138" x2="211" y2="109"/><circle cx="208.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="226" y1="138" x2="226" y2="109"/><line x1="231" y1="138" x2="231" y2="109"/><circle cx="228.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="246" y1="138" x2="246" y2="109"/><line x1="251" y1="138" x2="251" y2="109"/><circle cx="248.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <!-- Mitte 2 -->
+                            <line x1="334" y1="74" x2="334" y2="103"/><line x1="339" y1="74" x2="339" y2="103"/><circle cx="336.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="354" y1="74" x2="354" y2="103"/><line x1="359" y1="74" x2="359" y2="103"/><circle cx="356.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="374" y1="74" x2="374" y2="103"/><line x1="379" y1="74" x2="379" y2="103"/><circle cx="376.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="334" y1="138" x2="334" y2="109"/><line x1="339" y1="138" x2="339" y2="109"/><circle cx="336.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="354" y1="138" x2="354" y2="109"/><line x1="359" y1="138" x2="359" y2="109"/><circle cx="356.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="374" y1="138" x2="374" y2="109"/><line x1="379" y1="138" x2="379" y2="109"/><circle cx="376.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <!-- Rechts -->
+                            <line x1="454" y1="74" x2="454" y2="103"/><line x1="459" y1="74" x2="459" y2="103"/><circle cx="456.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="474" y1="74" x2="474" y2="103"/><line x1="479" y1="74" x2="479" y2="103"/><circle cx="476.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="494" y1="74" x2="494" y2="103"/><line x1="499" y1="74" x2="499" y2="103"/><circle cx="496.5" cy="70" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="454" y1="138" x2="454" y2="109"/><line x1="459" y1="138" x2="459" y2="109"/><circle cx="456.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="474" y1="138" x2="474" y2="109"/><line x1="479" y1="138" x2="479" y2="109"/><circle cx="476.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                            <line x1="494" y1="138" x2="494" y2="109"/><line x1="499" y1="138" x2="499" y2="109"/><circle cx="496.5" cy="142" r="6.5" stroke="#1E4E8C" stroke-width="1"/>
+                        </g>
+
+                        <!-- Transmembran- / Kanalprotein -->
+                        <rect x="118" y="54" width="22" height="104" rx="9" fill="#3A5A3F" stroke="#243A28" stroke-width="1.4"/>
+                        <rect x="148" y="54" width="22" height="104" rx="9" fill="#3A5A3F" stroke="#243A28" stroke-width="1.4"/>
+                        <text x="144" y="176" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">Kanal- / Trans-</text>
+                        <text x="144" y="187" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">membranprotein</text>
+
+                        <!-- Integrales Protein mit Glykoprotein-Kette -->
+                        <rect x="268" y="54" width="48" height="104" rx="18" fill="#527958" stroke="#243A28" stroke-width="1.4"/>
+                        <text x="292" y="109" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#fff">Integral</text>
+                        <!-- Glykoprotein-Kette (NUR außen!) -->
+                        <polyline points="292,54 282,42 292,32 308,32" fill="none" stroke="#9E3B2E" stroke-width="2"/>
+                        <circle cx="282" cy="42" r="3.5" fill="#9E3B2E"/><circle cx="292" cy="32" r="3.5" fill="#9E3B2E"/><circle cx="308" cy="32" r="3.5" fill="#9E3B2E"/>
+                        <text x="316" y="36" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">Glykoprotein</text>
+
+                        <!-- Glykolipid (NUR außen!) -->
+                        <polyline points="80.5,63 72,48 80,36 66,30" fill="none" stroke="#9E3B2E" stroke-width="2"/>
+                        <circle cx="72" cy="48" r="3.2" fill="#9E3B2E"/><circle cx="80" cy="36" r="3.2" fill="#9E3B2E"/><circle cx="66" cy="30" r="3.2" fill="#9E3B2E"/>
+                        <text x="86" y="42" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">Glykolipid (nur außen!)</text>
+
+                        <!-- Cholesterol zwischen Fettsäuren -->
+                        <polygon points="218,80 223,88 218,96 213,88" fill="#E6A832" stroke="#8C6214" stroke-width="1.2"/>
+                        <polygon points="346,114 351,122 346,130 341,122" fill="#E6A832" stroke="#8C6214" stroke-width="1.2"/>
+                        <text x="234" y="176" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#8C6214">Cholesterol</text>
+                        <text x="234" y="187" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">(Hitze/Kälte-Puffer)</text>
+
+                        <!-- Integrales halb + Peripheres Protein -->
+                        <rect x="394" y="64" width="46" height="52" rx="16" fill="#6D9473" stroke="#243A28" stroke-width="1.4"/>
+                        <ellipse cx="420" cy="158" rx="34" ry="13" fill="#C9A96E" stroke="#8C6D32" stroke-width="1.4"/>
+                        <text x="420" y="161" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#2D3A2E">Peripheres Prot.</text>
+                        <text x="420" y="198" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">Cytosol (Innen ≠ Außen = Asymmetrie)</text>
+
+                        <!-- EM-Bild rechts -->
+                        <line x1="544" y1="14" x2="544" y2="202" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+                        <text x="632" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">EM-Bild (Dreischicht)</text>
+                        <rect x="566" y="62" width="132" height="16" fill="#2D3A2E"/>
+                        <rect x="566" y="78" width="132" height="54" fill="#F0EDE6" stroke="#C9A96E" stroke-width="1"/>
+                        <rect x="566" y="132" width="132" height="16" fill="#2D3A2E"/>
+                        <text x="632" y="54" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#2D3A2E">dunkel: Köpfe + Proteine</text>
+                        <text x="632" y="109" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#5A6B5C">hell: hydrophobe</text>
+                        <text x="632" y="121" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#5A6B5C">Fettsäureschwänze</text>
+                        <text x="632" y="163" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#2D3A2E">dunkel: Köpfe + Proteine</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Modul 1: Lipide, Phospholipide &amp; Fluid-Mosaik-Modell]</span>
+                <span>Olga V.</span>
+                <span>Seite 2</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 3: MODUL 1 (TEIL 3) – STOFFTRANSPORT (PASSIV & AKTIV)
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-3">
+                <h2 id="sec-m1-5">5. Stofftransport durch die Biomembran</h2>
+
+                <h3>A) Durchlässigkeit der reinen Lipid-Doppelschicht</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Durchlässigkeit</th>
+                            <th>Teilcheneigenschaften</th>
+                            <th>Konkrete Beispiele</th>
+                            <th>Begründung</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Ungehindert</span></td>
+                            <td>klein, unpolar (lipophil / fettlöslich), ungeladen</td>
+                            <td>O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub>, Benzol</td>
+                            <td>Lösen sich direkt in der hydrophoben Fettsäureschicht und diffundieren frei hindurch.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Schwerlich</span></td>
+                            <td>klein, polar, aber ungeladen</td>
+                            <td>H<sub>2</sub>O, Harnstoff</td>
+                            <td>Hydrophil, schlüpfen aber wegen geringer Größe begrenzt durch kleine Membranlücken.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="warn">Überhaupt nicht</span></td>
+                            <td>groß &amp; polar oder geladen (Ionen)</td>
+                            <td>Glucose, Aminosäuren, Proteine; Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, Cl<sup>&minus;</sup></td>
+                            <td>Stark hydrophil (bzw. Hydrathülle) &rarr; werden vom hydrophoben Inneren komplett abgestoßen.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>B) Passiver Transport (entlang des Konzentrationsgefälles: hoch &rarr; niedrig | OHNE Energie/ATP)</h3>
+                <ul>
+                    <li><span class="highlight">Einfache Diffusion:</span> Konzentrationsgefälle &rarr; kleine, unpolare Teilchen (z. B. O<sub>2</sub>, CO<sub>2</sub>) diffundieren direkt durch die Lipiddoppelschicht &rarr; Konzentrationsausgleich.</li>
+                    <li><span class="highlight">Erleichterte Diffusion – Kanalprotein:</span> Konzentrationsgefälle &rarr; Transmembranproteine bilden stoffspezifische, wassergefüllte Poren (z. B. Ionenkanäle, Aquaporine für H<sub>2</sub>O) &rarr; kontrollierter, stark beschleunigter Einstrom/Ausstrom geladener oder polarer Teilchen.</li>
+                    <li><span class="highlight">Erleichterte Diffusion – Membrangebundener Carrier:</span> Konzentrationsgefälle &rarr; spezifisches Substrat (z. B. Glucose) bindet an Carrier &rarr; löst <span class="highlight">Konformationsänderung</span> (Änderung der 3D-Raumstruktur) aus &rarr; Abgabe auf der anderen Membranseite.</li>
+                    <li><span class="highlight">Erleichterte Diffusion – Mobiler Carrier (Ionophor, Bsp. Antibiotikum Valinomycin):</span> Außen hydrophob, innen hydrophil &rarr; bindet spezifisch ein K<sup>+</sup>-Ion im Inneren (schirmt Ladung ab) &rarr; diffundiert samt K<sup>+</sup> frei durch die Lipidschicht &rarr; gibt K<sup>+</sup> auf der Gegenseite ab &rarr; ungeregelter K<sup>+</sup>-Transport zerstört Ionenmilieu/Membranpotenzial (tötet Bakterien).</li>
+                </ul>
+
+                <!-- SVG 4: Passive Transportarten -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Die 4 passiven Transportarten (mit dem Gefälle, ohne ATP)</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" aria-label="Einfache Diffusion, Kanalprotein, Membrangebundener Carrier und Valinomycin">
+                        <rect x="0" y="0" width="720" height="185" rx="6" fill="#FDFCF8"/>
+                        <!-- Membran-Balken -->
+                        <rect x="20" y="64" width="680" height="62" rx="6" fill="#FFF8EA" stroke="#C9A96E" stroke-width="2"/>
+                        <line x1="20" y1="72" x2="700" y2="72" stroke="#2B6CB0" stroke-width="3" stroke-dasharray="10,4"/>
+                        <line x1="20" y1="118" x2="700" y2="118" stroke="#2B6CB0" stroke-width="3" stroke-dasharray="10,4"/>
+
+                        <!-- 1. Einfache Diffusion -->
+                        <text x="95" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">1. Einfache Diffusion</text>
+                        <circle cx="80" cy="40" r="5" fill="#5A6B5C"/><circle cx="96" cy="34" r="5" fill="#5A6B5C"/><circle cx="110" cy="42" r="5" fill="#5A6B5C"/>
+                        <line x1="95" y1="48" x2="95" y2="146" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <polygon points="95,152 90,144 100,144" fill="#3A5A3F"/>
+                        <circle cx="95" cy="162" r="5" fill="#5A6B5C"/>
+                        <text x="95" y="177" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#5A6B5C">klein, unpolar (O₂, CO₂)</text>
+
+                        <!-- 2. Kanalprotein -->
+                        <text x="265" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">2. Kanalprotein (Pore)</text>
+                        <rect x="238" y="54" width="18" height="82" rx="7" fill="#3A5A3F"/>
+                        <rect x="274" y="54" width="18" height="82" rx="7" fill="#3A5A3F"/>
+                        <rect x="256" y="58" width="18" height="74" fill="#EBF4FB"/>
+                        <circle cx="265" cy="38" r="5.5" fill="#2B6CB0"/><circle cx="265" cy="95" r="5.5" fill="#2B6CB0"/>
+                        <line x1="265" y1="46" x2="265" y2="146" stroke="#2B6CB0" stroke-width="2"/>
+                        <polygon points="265,152 260,144 270,144" fill="#2B6CB0"/>
+                        <text x="265" y="177" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#5A6B5C">Ionenkanäle, Aquaporine</text>
+
+                        <!-- 3. Membrangebundener Carrier -->
+                        <text x="445" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">3. Membrangeb. Carrier</text>
+                        <path d="M 412 56 L 434 56 L 444 95 L 434 134 L 412 134 L 424 95 Z" fill="#527958"/>
+                        <path d="M 478 56 L 456 56 L 446 95 L 456 134 L 478 134 L 466 95 Z" fill="#527958"/>
+                        <polygon points="445,32 453,42 445,52 437,42" fill="#9E3B2E"/>
+                        <polygon points="445,146 453,156 445,166 437,156" fill="#9E3B2E"/>
+                        <text x="445" y="177" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#5A6B5C">Konformationsänderung (Glucose)</text>
+
+                        <!-- 4. Valinomycin -->
+                        <text x="615" y="20" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#9E3B2E">4. Mobiler Carrier</text>
+                        <circle cx="615" cy="95" r="20" fill="#E6A832" opacity="0.3" stroke="#9E3B2E" stroke-width="2.2"/>
+                        <circle cx="615" cy="95" r="10" fill="#2B6CB0"/>
+                        <text x="615" y="99" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#fff">K⁺</text>
+                        <line x1="615" y1="36" x2="615" y2="68" stroke="#9E3B2E" stroke-width="1.8" stroke-dasharray="3,2"/>
+                        <line x1="615" y1="120" x2="615" y2="148" stroke="#9E3B2E" stroke-width="2"/>
+                        <polygon points="615,154 610,146 620,146" fill="#9E3B2E"/>
+                        <text x="615" y="177" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#5A6B5C">Valinomycin (schmuggelt K⁺)</text>
+                    </svg>
+                </div>
+
+                <h3>C) Aktiver Transport (GEGEN Konzentrations-/Ladungsgefälle: niedrig &rarr; hoch | MIT Energie &amp; Protein)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Kriterium</th>
+                            <th>Primär aktiver Transport</th>
+                            <th>Sekundär aktiver Transport (Cotransport)</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Gemeinsamkeiten</span></td>
+                            <td colspan="2">Transport gegen ein Konzentrations-/Ladungsgefälle; benötigen spezifische Membran-Transportproteine und Energie.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Energiequelle</span></td>
+                            <td>Direkt durch <span class="highlight">ATP-Spaltung</span> (ATP &rarr; ADP + P) unmittelbar am Transportprotein (Pumpe).</td>
+                            <td>Indirekt über einen zuvor primär aktiv aufgebauten <span class="highlight">Ionengradienten</span> („Energiespeicher“); kein ATP direkt am Cotransporter.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Mechanismus (Pfeilkette)</span></td>
+                            <td>Substrat bindet an Pumpe &rarr; ATP-Spaltung liefert Energie &rarr; Konformationsänderung pumpt Teilchen gegen Gefälle.</td>
+                            <td>1. Pumpe baut mit ATP Ionengradienten auf &rarr; 2. Ionen strömen passiv durch Cotransporter zurück &rarr; ziehen Zielstoff gegen dessen Gefälle mit (gekoppelter Transport).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Prüfungsbeispiele</span></td>
+                            <td>Ca<sup>2+</sup>-Pumpe im sarkoplasmatischen Retikulum (Skelettmuskel: pumpt Ca<sup>2+</sup> aus Cytosol ins ER); Na<sup>+</sup>/K<sup>+</sup>-Pumpe; H<sup>+</sup>-Pumpe.</td>
+                            <td><strong>Na<sup>+</sup>/Glucose-Cotransport:</strong> Na<sup>+</sup> strömt passiv rein &rarr; nimmt Glucose gegen Gefälle mit.<br><strong>H<sup>+</sup>/Saccharose-Cotransport:</strong> Protonenpumpe baut H<sup>+</sup>-Gradienten (Membranpotenzial) auf &rarr; H<sup>+</sup>-Rückstrom nimmt Saccharose (oder K<sup>+</sup>) mit.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- SVG 5: Sekundär aktiver Transport -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Kopplung aus primär aktiver Pumpe (ATP) &amp; sekundär aktivem Cotransporter</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" aria-label="Primär aktive Pumpe und sekundär aktiver Cotransport">
+                        <rect x="0" y="0" width="720" height="185" rx="6" fill="#FDFCF8"/>
+                        <text x="64" y="24" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2B6CB0">AUSSEN (hoher Na⁺/H⁺-Gradient)</text>
+                        <text x="64" y="172" font-family="Raleway" font-size="9.5" font-weight="700" fill="#5A6B5C">INNEN / CYTOSOL (hohe Glucose/Saccharose-Konz.)</text>
+
+                        <!-- Membran -->
+                        <rect x="30" y="64" width="660" height="58" rx="6" fill="#FFF8EA" stroke="#C9A96E" stroke-width="2"/>
+
+                        <!-- Primär aktive Pumpe links -->
+                        <rect x="135" y="50" width="90" height="86" rx="14" fill="#3A5A3F"/>
+                        <text x="180" y="88" text-anchor="middle" font-family="Playfair Display, serif" font-size="10.5" font-weight="700" fill="#fff">1. Pumpe</text>
+                        <text x="180" y="102" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#E8EFE9">(primär aktiv)</text>
+                        <!-- Pfeil Na+/H+ hoch -->
+                        <line x1="180" y1="154" x2="180" y2="34" stroke="#9E3B2E" stroke-width="2.4"/>
+                        <polygon points="180,28 175,37 185,37" fill="#9E3B2E"/>
+                        <rect x="65" y="130" width="96" height="22" rx="11" fill="#9E3B2E"/>
+                        <text x="113" y="144" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#fff">ATP → ADP + P</text>
+                        <text x="234" y="45" font-family="Raleway" font-size="9.2" font-weight="700" fill="#9E3B2E">Na⁺ / H⁺ (gegen Gefälle)</text>
+
+                        <!-- Gradient-Pfeil oben rüber -->
+                        <path d="M 210 34 Q 345 14 480 34" fill="none" stroke="#2B6CB0" stroke-width="2" stroke-dasharray="5,3"/>
+                        <polygon points="484,35 475,30 477,39" fill="#2B6CB0"/>
+                        <text x="345" y="20" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2B6CB0">aufgebauter Ionengradient („Energiespeicher“)</text>
+
+                        <!-- Sekundär aktiver Cotransporter rechts -->
+                        <rect x="460" y="50" width="124" height="86" rx="14" fill="#527958"/>
+                        <text x="522" y="88" text-anchor="middle" font-family="Playfair Display, serif" font-size="10.5" font-weight="700" fill="#fff">2. Cotransporter</text>
+                        <text x="522" y="102" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#E8EFE9">(sekundär aktiv, kein ATP!)</text>
+                        <!-- Na+/H+ passiv rein -->
+                        <line x1="496" y1="32" x2="496" y2="152" stroke="#2B6CB0" stroke-width="2.4"/>
+                        <polygon points="496,158 491,149 501,149" fill="#2B6CB0"/>
+                        <text x="454" y="152" text-anchor="end" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2B6CB0">Na⁺ / H⁺ passiv</text>
+                        <!-- Glucose/Saccharose gegen Gefälle mit rein -->
+                        <line x1="548" y1="32" x2="548" y2="152" stroke="#C9A96E" stroke-width="2.8"/>
+                        <polygon points="548,158 543,149 553,149" fill="#C9A96E"/>
+                        <text x="562" y="152" font-family="Raleway" font-size="8.8" font-weight="700" fill="#8C6214">Glucose / Saccharose</text>
+                        <text x="562" y="163" font-family="Raleway" font-size="8.2" fill="#5A6B5C">(gegen Gefälle mitgezogen!)</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Modul 1: Stofftransport – Passiv &amp; Aktiv]</span>
+                <span>Olga V.</span>
+                <span>Seite 3</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 4: MODUL 1 (TEIL 4) – VESIKELTRANSPORT, COLA-FALLE & FALLEN
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-4">
+                <h3>D) Vesikeltransport &amp; Membranfluss (große Partikel / Flüssigkeiten unter Energieverbrauch)</h3>
+                <ul>
+                    <li><span class="highlight">Grundprinzip:</span> Einschluss in <span class="highlight">Vesikel</span> (Membranbläschen) &rarr; Inhalt bleibt im nicht-plasmatischen Raum (für Eintritt ins Cytosol ist zusätzlicher Transport durch die Vesikelmembran nötig!).</li>
+                    <li><span class="highlight">Endozytose (Aufnahme):</span> Stoff trifft auf Zellmembran &rarr; Einstülpung &rarr; Abschnürung als Vesikel &rarr; Transport am Cytoskelett ins Zellinnere.
+                        <ul>
+                            <li><span class="highlight">Pinozytose:</span> Aufnahme flüssiger Stoffe &nbsp;|&nbsp; <span class="highlight">Phagozytose:</span> Aufnahme fester Partikel (z. B. Nahrung, Erreger).</li>
+                            <li><span class="highlight">Intrazelluläre Verdauung:</span> Phagozytose-Vesikel + <span class="highlight">Lysosom</span> (enthält Verdauungsenzyme) verschmelzen &rarr; <span class="highlight">Verdauungsvakuole</span> &rarr; Abbau in Einzelbausteine &rarr; Übertritt ins Cytosol.</li>
+                            <li><span class="highlight">Rezeptorvermittelte Endozytose:</span> Passendes Teilchen bindet spezifisch an Zelloberflächen-Rezeptor &rarr; löst Einstülpung aus &rarr; Anlagerung eines Proteinmantels auf der Cytosolseite &rarr; <span class="highlight">coated vesicle</span> (Mantelproteine wirken wie „Adressaufkleber“ für den exakten Zielort in der Zelle).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Exozytose (Abgabe):</span> Stoffsynthese im ER &rarr; Transportvesikel &rarr; Dictyosomen (Golgi-Apparat = „Endverteiler“) &rarr; Abschnürung von Golgi-Vesikeln &rarr; Verschmelzung mit Zellmembran &rarr; Entleerung nach außen (Sonderfall Darm: komplettes Durchschleusen von Fetttröpfchen).</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Vorgang</th>
+                            <th>Funktion bei Einzellern (z. B. Hefe, Algen)</th>
+                            <th>Funktion bei Vielzellern</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Endozytose</span></td>
+                            <td>Meist unspezifisch &rarr; ausschließlich zur Nahrungsaufnahme (mit anschließender Verdauungsvakuole).</td>
+                            <td>Oft spezifisch (rezeptorvermittelt) &rarr; Immunabwehr (Erregeraufnahme), Signalstoffaufnahme, Stoffweiterverarbeitung.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Exozytose</span></td>
+                            <td>Ausscheidung unverwertbarer Verdauungsreste / Abfallstoffe.</td>
+                            <td>Gezielte Abgabe von Signalstoffen &amp; Sekreten (Hormone, Enzyme, Neurotransmitter), Durchschleusen (Fette im Darm).</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul>
+                    <li><span class="highlight">Membranfluss:</span> Ständiger Membranaustausch zwischen ER, Golgi-Apparat, Vesikeln und Zellmembran. <strong>Wachsende Zellen:</strong> Exozytose-Vesikel bleiben in Zellmembran &rarr; Membranwachstum. <strong>Ausgewachsene Zellen</strong> (z. B. Drüsenzellen): Rückgewinnung überschüssiger Membranabschnitte (samt Rezeptoren/Lipiden) durch Endozytose zurück zum Golgi-Apparat &rarr; konstante Zelloberfläche. <span class="warn">Ausnahmen (KEIN Teil des Membranflusses!):</span> Plastiden (Chloroplasten), Mitochondrien, Peroxisomen.</li>
+                </ul>
+
+                <!-- SVG 6: Vesikeltransport & Membranfluss -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Vesikeltransport, Membranfluss &amp; Rezeptorvermittelte Endozytose</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" aria-label="Sekretionsweg Exozytose, Phagozytose mit Lysosom und rezeptorvermittelte Endozytose">
+                        <rect x="0" y="0" width="720" height="185" rx="6" fill="#FDFCF8"/>
+                        <!-- 1. Sekretionsweg / Exozytose -->
+                        <text x="120" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">1. Exozytose (Sekretion)</text>
+                        <rect x="20" y="42" width="54" height="36" rx="8" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.6"/>
+                        <text x="47" y="64" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#3A5A3F">ER</text>
+                        <line x1="76" y1="60" x2="96" y2="60" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="100,60 93,56 93,64" fill="#3A5A3F"/>
+                        <path d="M 104 42 Q 130 34 154 42 M 104 56 Q 130 48 154 56 M 104 70 Q 130 62 154 70" fill="none" stroke="#C9A96E" stroke-width="5" stroke-linecap="round"/>
+                        <text x="129" y="88" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">Dictyosom</text>
+                        <text x="129" y="99" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">(Golgi-Apparat)</text>
+                        <circle cx="182" cy="60" r="11" fill="#FFF8EA" stroke="#C9A96E" stroke-width="2"/>
+                        <circle cx="182" cy="60" r="3" fill="#9E3B2E"/>
+                        <line x1="158" y1="60" x2="168" y2="60" stroke="#3A5A3F" stroke-width="1.6"/>
+                        <!-- Zellmembran-Ausstülpung -->
+                        <path d="M 218 28 L 218 52 Q 204 60 218 68 L 218 112" fill="none" stroke="#3A5A3F" stroke-width="2.6"/>
+                        <circle cx="228" cy="56" r="3" fill="#9E3B2E"/><circle cx="234" cy="65" r="3" fill="#9E3B2E"/>
+                        <text x="120" y="136" text-anchor="middle" font-family="Raleway" font-size="8.8" fill="#2D3A2E">ER → Golgi-Vesikel → Verschmelzung</text>
+                        <text x="120" y="149" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">mit Zellmembran → Abgabe nach außen</text>
+                        <text x="120" y="170" text-anchor="middle" font-family="Raleway" font-size="8.2" font-weight="700" fill="#9E3B2E">Kein Membranfluss: Chloropl., Mito., Peroxis.</text>
+
+                        <line x1="252" y1="14" x2="252" y2="174" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- 2. Phagozytose + Lysosom -->
+                        <text x="368" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">2. Phagozytose &amp; Verdauung</text>
+                        <path d="M 272 34 L 272 56 Q 290 64 272 72 L 272 114" fill="none" stroke="#3A5A3F" stroke-width="2.6"/>
+                        <rect x="275" y="59" width="9" height="9" rx="2" fill="#9E3B2E"/>
+                        <circle cx="322" cy="64" r="14" fill="#FFF8EA" stroke="#3A5A3F" stroke-width="1.8"/>
+                        <rect x="318" y="60" width="8" height="8" rx="1.5" fill="#9E3B2E"/>
+                        <text x="322" y="92" text-anchor="middle" font-family="Raleway" font-size="8.3" fill="#5A6B5C">Phago-Vesikel</text>
+                        <circle cx="322" cy="126" r="13" fill="#EBF4FB" stroke="#2B6CB0" stroke-width="1.8"/>
+                        <text x="322" y="129" text-anchor="middle" font-family="Raleway" font-size="7.8" font-weight="700" fill="#2B6CB0">Lyso</text>
+                        <text x="322" y="150" text-anchor="middle" font-family="Raleway" font-size="8.3" fill="#2B6CB0">Lysosom (Enzyme)</text>
+                        <!-- Verschmelzung -->
+                        <line x1="340" y1="72" x2="386" y2="92" stroke="#3A5A3F" stroke-width="1.8"/>
+                        <line x1="340" y1="120" x2="386" y2="100" stroke="#2B6CB0" stroke-width="1.8"/>
+                        <circle cx="416" cy="96" r="24" fill="#F2F7F3" stroke="#3A5A3F" stroke-width="2"/>
+                        <circle cx="410" cy="91" r="3" fill="#9E3B2E"/><circle cx="422" cy="100" r="3" fill="#9E3B2E"/><circle cx="412" cy="103" r="2.5" fill="#2B6CB0"/>
+                        <text x="416" y="135" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">Verdauungsvakuole</text>
+                        <text x="416" y="148" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">Abbau → Übertritt</text>
+                        <text x="416" y="159" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">ins Cytosol</text>
+
+                        <line x1="474" y1="14" x2="474" y2="174" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- 3. Rezeptorvermittelte Endozytose -->
+                        <text x="596" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#9E3B2E">3. Rezeptorverm. Endozytose</text>
+                        <!-- Einstülpung mit Y-Rezeptoren -->
+                        <path d="M 492 52 L 520 52 Q 548 100 576 52 L 604 52" fill="none" stroke="#3A5A3F" stroke-width="2.6"/>
+                        <!-- Y-Rezeptoren -->
+                        <path d="M 534 70 L 538 62 M 538 62 L 534 56 M 538 62 L 542 56" fill="none" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <circle cx="538" cy="52" r="4" fill="#2B6CB0"/>
+                        <path d="M 562 70 L 558 62 M 558 62 L 554 56 M 558 62 L 562 56" fill="none" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <circle cx="558" cy="52" r="4" fill="#2B6CB0"/>
+                        <!-- Mantelproteine -->
+                        <path d="M 526 74 Q 548 106 570 74" fill="none" stroke="#C9A96E" stroke-width="4" stroke-dasharray="5,3"/>
+                        <text x="548" y="114" text-anchor="middle" font-family="Raleway" font-size="8.3" fill="#5A6B5C">Y-Rezeptor + Teilchen</text>
+                        <line x1="596" y1="88" x2="624" y2="88" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="628,88 621,84 621,92" fill="#3A5A3F"/>
+                        <!-- Coated Vesicle -->
+                        <circle cx="662" cy="88" r="24" fill="none" stroke="#C9A96E" stroke-width="4" stroke-dasharray="5,3"/>
+                        <circle cx="662" cy="88" r="18" fill="#FFFDF8" stroke="#3A5A3F" stroke-width="1.8"/>
+                        <circle cx="656" cy="84" r="3.5" fill="#2B6CB0"/><circle cx="668" cy="92" r="3.5" fill="#2B6CB0"/>
+                        <text x="662" y="128" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">coated vesicle</text>
+                        <text x="662" y="141" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">Mantelproteine =</text>
+                        <text x="662" y="152" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">„Adressaufkleber“</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-m1-6">6. Anwendungsbeispiel: „Cola &amp; Salzstangen bei Durchfall“</h2>
+                <ul>
+                    <li><span class="highlight">Verdauung der Hausmittel:</span> Cola liefert extrem viel Saccharose (10,6 g/100 ml) &rarr; Spaltung im Darm in Glucose + Fructose; Salzstangen liefern NaCl &rarr; zerfällt in Na<sup>+</sup> + Cl<sup>&minus;</sup> (wichtiges K<sup>+</sup> fehlt fast komplett!).</li>
+                    <li><span class="highlight">Normaler Transport an der Darmwandzelle:</span> Primär aktive Pumpe schafft Na<sup>+</sup> unter ATP-Verbrauch aus der Darmwandzelle &rarr; hält Na<sup>+</sup> innen niedrig &rarr; Na<sup>+</sup>/Glucose-Cotransporter schleust Na<sup>+</sup> + Glucose aus dem Darmlumen in die Zelle &rarr; Cl<sup>&minus;</sup> und H<sub>2</sub>O folgen osmotisch nach.</li>
+                    <li><span class="warn">Warum Cola &amp; Salzstangen SCHADEN (Pfeilkette):</span> Extreme Zuckermenge flutet Darmlumen &rarr; <span class="highlight">Sättigungskurve der Glucose-Carrier erreicht Maximum (v<sub>max</sub>: alle Carrier besetzt/überlastet!)</span> &rarr; überschüssige Glucose, Fructose und Ionen bleiben unresorbiert im Darmlumen &rarr; Darmlumen wird stark <span class="highlight">hyperton</span> &rarr; Umkehr des osmotischen Drucks ins Darmlumen (Prinzip <span class="highlight">„Weinende Gurke“</span>: hohe Außenkonzentration zieht Wasser aus Zellen) &rarr; Wasser strömt per Osmose AUS den Darmwandzellen INS Darmlumen &rarr; Wasser- und Elektrolytverlust steigen &rarr; Durchfall verschlimmert sich!</li>
+                    <li><span class="highlight">Medizinische Lösung (Oralpädon) – „Die Menge macht das Gift“:</span> Enthält exakt dosierte, niedrigere Konzentrationen (90 mmol/l Glucose, 60 mmol/l Na<sup>+</sup>, 20 mmol/l K<sup>+</sup>, 60 mmol/l Cl<sup>&minus;</sup>; Osmolarität nur 240 mosm/l) &rarr; Na<sup>+</sup>/Glucose-Cotransport arbeitet optimal unterhalb der Überlastungsgrenze, ohne hypertonen Sog im Darm zu erzeugen &rarr; Wasser strömt osmotisch in den Körper zurück (bessere Hausmittel: geriebener Apfel mit Pektin oder Reis mit Brühe).</li>
+                </ul>
+
+                <!-- SVG 7: Cola-Falle im Darm + Sättigungsdiagramm -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Cola-Falle an der Darmwandzelle &amp; Carrier-Sättigungskurve</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" aria-label="Darmwandzelle mit überlastetem Cotransporter und Carrier-Sättigungsdiagramm">
+                        <rect x="0" y="0" width="720" height="190" rx="6" fill="#FDFCF8"/>
+                        <!-- Links: Darmwandzelle -->
+                        <text x="200" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#9E3B2E">1. Darmwandzelle bei Cola-Überschuss</text>
+                        <!-- Darmlumen links -->
+                        <rect x="18" y="30" width="128" height="142" rx="6" fill="#FFF3F0" stroke="#9E3B2E" stroke-width="1.4"/>
+                        <text x="82" y="47" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#9E3B2E">Darmlumen (hyperton!)</text>
+                        <text x="82" y="62" text-anchor="middle" font-family="Raleway" font-size="8.3" fill="#5A6B5C">Zucker- &amp; Salzflut</text>
+                        <circle cx="42" cy="80" r="4" fill="#C9A96E"/><circle cx="62" cy="86" r="4" fill="#C9A96E"/><circle cx="84" cy="76" r="4" fill="#C9A96E"/><circle cx="104" cy="84" r="4" fill="#C9A96E"/>
+                        <circle cx="52" cy="102" r="4" fill="#C9A96E"/><circle cx="76" cy="98" r="4" fill="#C9A96E"/><circle cx="96" cy="106" r="4" fill="#C9A96E"/>
+                        <!-- Zelle Mitte -->
+                        <rect x="156" y="30" width="150" height="142" rx="10" fill="#F2F7F3" stroke="#3A5A3F" stroke-width="2.4"/>
+                        <text x="231" y="48" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#3A5A3F">Darmwandzelle</text>
+                        <!-- Gesättigter Cotransporter -->
+                        <rect x="142" y="66" width="28" height="34" rx="6" fill="#527958"/>
+                        <text x="231" y="78" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#3A5A3F">Na⁺/Glucose-Carrier</text>
+                        <text x="231" y="90" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#9E3B2E">GESÄTTIGT (v_max)</text>
+                        <!-- H2O strömt ZURÜCK ins Darmlumen -->
+                        <line x1="192" y1="132" x2="108" y2="132" stroke="#2B6CB0" stroke-width="2.8"/>
+                        <polygon points="102,132 111,127 111,137" fill="#2B6CB0"/>
+                        <text x="152" y="123" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2B6CB0">H₂O raus (Osmose!)</text>
+                        <text x="82" y="156" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#9E3B2E">Durchfall wird stärker</text>
+                        <!-- Basale Na+-Pumpe rechts -->
+                        <rect x="292" y="88" width="28" height="36" rx="6" fill="#3A5A3F"/>
+                        <line x1="274" y1="106" x2="346" y2="106" stroke="#9E3B2E" stroke-width="2"/>
+                        <polygon points="352,106 344,102 344,110" fill="#9E3B2E"/>
+                        <text x="358" y="98" font-family="Raleway" font-size="8.2" font-weight="700" fill="#3A5A3F">Blut</text>
+                        <text x="358" y="110" font-family="Raleway" font-size="8" fill="#9E3B2E">Na⁺-Pumpe</text>
+                        <text x="358" y="121" font-family="Raleway" font-size="8" fill="#9E3B2E">(ATP)</text>
+
+                        <line x1="422" y1="14" x2="422" y2="178" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- Rechts: Sättigungsdiagramm -->
+                        <text x="568" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">2. Carrier-Sättigungskurve</text>
+                        <!-- Achsen -->
+                        <line x1="464" y1="152" x2="690" y2="152" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <polygon points="694,152 687,148 687,156" fill="#2D3A2E"/>
+                        <line x1="464" y1="152" x2="464" y2="34" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <polygon points="464,30 460,37 468,37" fill="#2D3A2E"/>
+                        <text x="580" y="172" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#2D3A2E">Glucosekonzentration im Darm</text>
+                        <text x="452" y="96" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2D3A2E" transform="rotate(-90 452 96)">Aufnahmegeschw. v</text>
+                        <!-- v_max Linie -->
+                        <line x1="464" y1="62" x2="682" y2="62" stroke="#9E3B2E" stroke-width="1.4" stroke-dasharray="5,3"/>
+                        <text x="472" y="54" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">v_max (alle Carrier besetzt!)</text>
+                        <!-- Sättigungskurve -->
+                        <path d="M 464 152 Q 492 72 560 64 L 680 63" fill="none" stroke="#3A5A3F" stroke-width="2.6"/>
+                        <!-- Punkte Oralpädon vs Cola -->
+                        <circle cx="512" cy="84" r="4.5" fill="#2B6CB0"/>
+                        <text x="520" y="96" font-family="Raleway" font-size="8.3" font-weight="700" fill="#2B6CB0">Oralpädon (optimal)</text>
+                        <circle cx="635" cy="63" r="4.5" fill="#9E3B2E"/>
+                        <text x="635" y="82" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#9E3B2E">Cola (Überlastung)</text>
+                    </svg>
+                </div>
+
+                <div class="merk-box warn-box">
+                    <span class="merk-box-title">Top-3 Klausur-Fallen (Modul 1)</span>
+                    <ol>
+                        <li><span class="highlight">Bezugspunkt bei hyperton/hypoton immer dazuschreiben:</span> Formuliere präzise „Die Außenlösung ist hyperton zum Zellsaft“ (alleinstehend führt es oft zu Verwechslungen mit dem Zellzustand!).</li>
+                        <li><span class="highlight">Osmose betrifft NUR das Lösungsmittel (H<sub>2</sub>O):</span> Bei der Plasmolyse wandert ausschließlich Wasser durch die Membran – weder Salz noch Vakuolenfarbstoff passieren sie!</li>
+                        <li><span class="highlight">Carrier &ne; automatisch aktiv:</span> Membrangebundene Carrier arbeiten bei der erleichterten Diffusion passiv (mit dem Gefälle, Sättigungskinetik!) und beim Cotransport sekundär aktiv (gegen das Gefälle durch Ionengradienten).</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Modul 1: Vesikeltransport, Cola-Falle &amp; Klausur-Fallen]</span>
+                <span>Olga V.</span>
+                <span>Seite 4</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 5: MODUL 2 – AMINOSÄUREN & PROTEINE
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-5">
+                <span class="modul-badge">Modul 2 · Aminosäuren &amp; Proteine</span>
+
+                <h2 id="sec-m2-1">1. Grundbau der Aminosäuren (Grundbausteine der Proteine)</h2>
+                <ul>
+                    <li><span class="highlight">Allgemeiner Bauplan:</span> Zentrales &alpha;-C-Atom mit 4 Bindungspartnern:
+                        <ol>
+                            <li><span class="highlight">Wasserstoffatom (–H)</span></li>
+                            <li><span class="highlight">Aminogruppe (–NH<sub>2</sub>):</span> basisch (nimmt H<sup>+</sup> auf &rarr; in wässriger Lösung oft protoniert als –NH<sub>3</sub><sup>+</sup>)</li>
+                            <li><span class="highlight">Carboxylgruppe / Säuregruppe (–COOH):</span> sauer (gibt H<sup>+</sup> ab &rarr; in wässriger Lösung oft deprotoniert als –COO<sup>&minus;</sup>; Gesamtmolekül mit beiden Ladungen = <span class="highlight">Zwitterion</span>)</li>
+                            <li><span class="highlight">Variabler Rest / Seitenkette (–R):</span> unterscheidet die Aminosäuren und bestimmt ihre chemischen Eigenschaften</li>
+                        </ol>
+                    </li>
+                    <li><span class="highlight">Vielfalt:</span> Alle menschlichen Proteine bestehen aus <strong>20 verschiedenen proteinogenen Aminosäuren</strong> (identisches Grundgerüst &rarr; Unterschied liegt ausschließlich im Rest R).</li>
+                </ul>
+
+                <!-- SVG 8: Grundbau einer Aminosäure -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Allgemeiner Grundbau einer Aminosäure (inkl. Zwitterion)</div>
+                    <svg class="graphic-svg" viewBox="0 0 640 148" xmlns="http://www.w3.org/2000/svg" aria-label="Strukturformel einer allgemeinen Aminosäure mit Aminogruppe, Carboxylgruppe, H-Atom und Rest R">
+                        <rect x="0" y="0" width="640" height="148" rx="6" fill="#FDFCF8"/>
+                        <!-- Bindungen -->
+                        <line x1="320" y1="74" x2="320" y2="34" stroke="#2D3A2E" stroke-width="2.2"/>
+                        <line x1="320" y1="74" x2="320" y2="112" stroke="#9E3B2E" stroke-width="2.4"/>
+                        <line x1="320" y1="74" x2="236" y2="74" stroke="#2B6CB0" stroke-width="2.2"/>
+                        <line x1="320" y1="74" x2="404" y2="74" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <!-- Zentrales alpha-C -->
+                        <circle cx="320" cy="74" r="18" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="2"/>
+                        <text x="320" y="78" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#2D3A2E">α-C</text>
+                        <!-- Oben: H -->
+                        <text x="320" y="25" text-anchor="middle" font-family="Raleway" font-size="13" font-weight="700" fill="#2D3A2E">H</text>
+                        <!-- Links: Aminogruppe -->
+                        <rect x="52" y="54" width="182" height="40" rx="8" fill="#EBF4FB" stroke="#2B6CB0" stroke-width="1.6"/>
+                        <text x="143" y="71" text-anchor="middle" font-family="Raleway" font-size="11.5" font-weight="700" fill="#2B6CB0">H₂N–  (bzw. H₃N⁺–)</text>
+                        <text x="143" y="86" text-anchor="middle" font-family="Raleway" font-size="9" fill="#5A6B5C">Aminogruppe (basisch)</text>
+                        <!-- Rechts: Carboxylgruppe -->
+                        <rect x="406" y="54" width="184" height="40" rx="8" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.6"/>
+                        <text x="498" y="71" text-anchor="middle" font-family="Raleway" font-size="11.5" font-weight="700" fill="#3A5A3F">–COOH  (bzw. –COO⁻)</text>
+                        <text x="498" y="86" text-anchor="middle" font-family="Raleway" font-size="9" fill="#5A6B5C">Carboxyl- / Säuregruppe (sauer)</text>
+                        <!-- Unten: Variabler Rest R -->
+                        <rect x="218" y="106" width="204" height="32" rx="8" fill="#FFF3F0" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <text x="320" y="126" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#9E3B2E">Rest R (variable Seitenkette)</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-m2-2">2. Die 3 Seitenketten-Klassen der Aminosäuren</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Seitenketten-Klasse</th>
+                            <th>Chemisches Erkennungsmerkmal (Rest R)</th>
+                            <th>Eigenschaften</th>
+                            <th>Wichtige Beispiele</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Unpolar</span></td>
+                            <td>Reine Kohlenwasserstoffketten oder -ringe (nur C und H; Ausnahme: blockiertes S in Methionin, N-Ring in Tryptophan), keine Ladung</td>
+                            <td>hydrophob (wasserabweisend), lipophil &rarr; lagern sich im Proteininneren zusammen</td>
+                            <td><strong>Glycin</strong> (R = –H, kleinste AS!), Alanin (R = –CH<sub>3</sub>), Valin, Leucin, Isoleucin, Methionin, Phenylalanin</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Polar, ungeladen</span></td>
+                            <td>Enthält polare Gruppen mit O, N oder S (–OH Hydroxyl-, –SH Thiol-, –CONH<sub>2</sub> Amidgruppe), aber keine echte Ionenladung (+/&minus;)</td>
+                            <td>hydrophil (wasserliebend) &rarr; bilden Wasserstoffbrücken aus</td>
+                            <td>Serin (–CH<sub>2</sub>OH), Threonin, Cystein (–CH<sub>2</sub>SH), Asparagin, Glutamin, Tyrosin</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Polar, geladen</span></td>
+                            <td>Trägt echte positive (+) oder negative (&minus;) Ladung am Ende der Seitenkette (zusätzliche Amino- bzw. Säuregruppe)</td>
+                            <td>Stark hydrophil, sauer (&minus;) oder basisch (+) &rarr; bilden Ionenbindungen aus</td>
+                            <td><strong>Positiv (basisch):</strong> Lysin, Arginin, Histidin<br><strong>Negativ (sauer):</strong> Glutaminsäure, Asparaginsäure</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="merk-box">
+                    <span class="merk-box-title">Klausur-Merkbox: Aminosäure &amp; Peptidbindung in Strukturformeln sofort erkennen</span>
+                    <ol>
+                        <li><span class="highlight">Grundgerüst-Check (Aminosäure?):</span> Suche das &alpha;-C-Atom, an dem gleichzeitig Aminogruppe (–NH<sub>2</sub> bzw. –NH<sub>3</sub><sup>+</sup>), Carboxylgruppe (–COOH bzw. –COO<sup>&minus;</sup>) und 1 H-Atom hängen &rarr; alles Vierte an diesem C-Atom ist der Rest R.</li>
+                        <li><span class="highlight">Seitenketten-Check (Welche Klasse?):</span> Grundgerüst gedanklich abdecken und nur R prüfen &rarr; nur C &amp; H = unpolar | –OH, –SH oder –NH<sub>2</sub> ohne Ladungssymbol = polar ungeladen | echtes + oder &minus; im Rest = polar geladen.</li>
+                        <li><span class="highlight">Peptidbindungs-Check:</span> Suche im Kettenrückgrat die Atomgruppe <strong>–CO–NH–</strong> (C=O direkt gebunden an N–H) &rarr; markiert exakt die Verknüpfungsstelle zweier Aminosäuren.</li>
+                        <li><span class="highlight">Bausteine zählen:</span> Anzahl der Peptidbindungen + 1 = Anzahl der verknüpften Aminosäuren (z. B. 2 Peptidbindungen &rarr; Tripeptid).</li>
+                    </ol>
+                </div>
+
+                <h2 id="sec-m2-3">3. Verknüpfung von Aminosäuren (Peptidbindung)</h2>
+                <ul>
+                    <li><span class="highlight">Reaktionsablauf (Kondensation):</span> Carboxylgruppe (–COOH) von AS 1 + Aminogruppe (–NH<sub>2</sub>) von AS 2 &rarr; Abspaltung von 1 H<sub>2</sub>O (–OH der Säuregruppe + –H der Aminogruppe) &rarr; kovalente <span class="highlight">Peptidbindung (–CO–NH–)</span>.</li>
+                    <li><span class="highlight">Kettenlängen-Begriffe:</span> Dipeptid = 2 AS (1 Peptidbindung) | Tripeptid = 3 AS (2 Peptidbindungen) | Oligopeptid = wenige AS (ca. 3–10 AS) | Polypeptid / Protein = viele AS (&gt; 10 bzw. &gt; 100 AS).</li>
+                    <li><span class="highlight">Konkrete Beispiele:</span> Glycin + Alanin &rarr; Dipeptid (Glycylalanin) + 1 H<sub>2</sub>O &nbsp;|&nbsp; Serin + Threonin + Asparagin &rarr; Tripeptid + 2 H<sub>2</sub>O (+ Glutamin &rarr; Oligopeptid + 3 H<sub>2</sub>O).</li>
+                    <li><span class="warn">Wichtige Namens-Korrektur:</span> Die einfachste Aminosäure heißt <strong>Glycin</strong> (niemals „Glycerin“ schreiben &rarr; Glycerin ist der dreiwertige Alkohol bei den Fetten/Lipiden!). Rechtschreibung beachten: <strong>Threonin</strong> (mit „r“, nicht „Theonin“/„Theodin“).</li>
+                </ul>
+
+                <!-- SVG 9: Bildung der Peptidbindung -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Bildung der Peptidbindung (Glycin + Alanin &rarr; Dipeptid + H<sub>2</sub>O)</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 142" xmlns="http://www.w3.org/2000/svg" aria-label="Kondensation von Glycin und Alanin zu einem Dipeptid unter Abspaltung von Wasser">
+                        <rect x="0" y="0" width="720" height="142" rx="6" fill="#FDFCF8"/>
+                        <!-- Glycin -->
+                        <text x="95" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">Glycin (R = H)</text>
+                        <text x="26" y="70" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂N–CH–C</text>
+                        <line x1="65" y1="74" x2="65" y2="96" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="65" y="110" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#5A6B5C">H</text>
+                        <line x1="94" y1="54" x2="94" y2="38" stroke="#2D3A2E" stroke-width="1.6"/><line x1="98" y1="54" x2="98" y2="38" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="96" y="34" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">O</text>
+                        <!-- H2O-Abspaltungskreis -->
+                        <rect x="108" y="54" width="66" height="26" rx="13" fill="#EBF4FB" stroke="#2B6CB0" stroke-width="1.8" stroke-dasharray="4,2"/>
+                        <text x="141" y="71" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2B6CB0">–OH + H–</text>
+                        <text x="141" y="96" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2B6CB0">− H₂O</text>
+                        <!-- Alanin -->
+                        <text x="230" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">Alanin (R = CH₃)</text>
+                        <text x="178" y="70" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">NH–CH–COOH</text>
+                        <line x1="216" y1="74" x2="216" y2="96" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="216" y="110" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#5A6B5C">CH₃</text>
+
+                        <!-- Reaktionspfeil -->
+                        <line x1="284" y1="67" x2="342" y2="67" stroke="#3A5A3F" stroke-width="2.4"/>
+                        <polygon points="348,67 340,62 340,72" fill="#3A5A3F"/>
+                        <text x="315" y="55" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">Kondensation</text>
+
+                        <!-- Dipeptid -->
+                        <text x="530" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#9E3B2E">Dipeptid (Glycylalanin) + H₂O</text>
+                        <text x="364" y="70" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂N–CH–</text>
+                        <line x1="404" y1="74" x2="404" y2="96" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="404" y="110" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#5A6B5C">H</text>
+                        <!-- Rot markierte Peptidbindung -->
+                        <rect x="424" y="48" width="76" height="32" rx="6" fill="#FFF3F0" stroke="#9E3B2E" stroke-width="2"/>
+                        <text x="462" y="69" text-anchor="middle" font-family="Raleway" font-size="11.5" font-weight="700" fill="#9E3B2E">CO–NH</text>
+                        <text x="462" y="96" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">Peptidbindung</text>
+                        <text x="504" y="70" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">–CH–COOH   +   </text>
+                        <text x="614" y="70" font-family="Raleway" font-size="11.5" font-weight="700" fill="#2B6CB0">H₂O</text>
+                        <line x1="523" y1="74" x2="523" y2="96" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="523" y="110" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#5A6B5C">CH₃</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-m2-4">4. Die 4 Strukturebenen der Proteine</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Strukturebene</th>
+                            <th>Aufbau / Räumliche Form</th>
+                            <th>Stabilisierende Bindungen / Wechselwirkungen</th>
+                            <th>Bedeutung / Beispiele</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">1. Primärstruktur</span></td>
+                            <td>Exakte lineare Aminosäuresequenz (Reihenfolge der AS in der Polypeptidkette)</td>
+                            <td>Kovalente Peptidbindungen (–CO–NH–) entlang des Rückgrats</td>
+                            <td>Genetisch festgelegt; bestimmt zwingend die spätere 3D-Faltung</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">2. Sekundärstruktur</span></td>
+                            <td>Lokale Faltungsmuster der Kette:<br>• <strong>&alpha;-Helix:</strong> schraubige/spiralige Struktur<br>• <strong>&beta;-Faltblatt:</strong> ziehharmonikaartige Struktur zwischen gestreckten Kettenbereichen</td>
+                            <td>Wasserstoffbrücken (H-Brücken) zwischen –C=O und –N–H des Peptidrückgrats (<strong>ohne</strong> Beteiligung der Reste R!)</td>
+                            <td>Verleiht einzelnen Kettenabschnitten regelmäßige Grundstabilität</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">3. Tertiärstruktur</span></td>
+                            <td>Übergeordnete, dreidimensional gewundene und gefaltete Gesamt-Raumstruktur einer Polypeptidkette</td>
+                            <td>Wechselwirkungen zwischen den <strong>Seitenketten (Resten R)</strong>:<br>• London-Kräfte (Van-der-Waals, unpolare Reste)<br>• Dipol-Dipol-Kräfte · Wasserstoffbrücken (polare Reste)<br>• Ionenbindungen (positiv + negativ geladene Reste)<br>• <strong>Disulfidbrücken (–S–S–)</strong> (echte kovalente Bindung &rarr; am stärksten!)</td>
+                            <td>Entscheidend für die biologische Funktion (z. B. spezifische Form des aktiven Zentrums bei Enzymen)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">4. Quartärstruktur</span></td>
+                            <td>Zusammenlagerung mehrerer Polypeptidketten (Untereinheiten) zu einem funktionellen Proteinkomplex</td>
+                            <td>Gleiche Wechselwirkungen wie bei der Tertiärstruktur (wirken zwischen den verschiedenen Ketten)</td>
+                            <td>Hämoglobin (4 Polypeptidketten), Insulin (2 Polypeptidketten)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p><span class="warn">Korrekturhinweis zu Disulfidbrücken (Cystein vs. Methionin):</span> Nur <strong>Cystein</strong> besitzt eine freie, reaktive –SH-Gruppe (Thiolgruppe) am Ende der Seitenkette &rarr; zwei Cystein-Reste reagieren zu einer stabilen kovalenten Disulfidbrücke (–S–S–). Methionin enthält zwar ebenfalls Schwefel (–S–CH<sub>3</sub>), dieser ist aber durch die Methylgruppe blockiert &rarr; bildet <strong>keine</strong> Disulfidbrücken!</p>
+
+                <!-- SVG 10: Strukturebenen & Tertiär-Wechselwirkungen -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Die 4 Proteinstrukturebenen &amp; die 5 Bindungstypen der Tertiärstruktur</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" aria-label="Primär-, Sekundär-, Tertiär- und Quartärstruktur sowie die fünf Wechselwirkungen der Tertiärstruktur">
+                        <rect x="0" y="0" width="720" height="190" rx="6" fill="#FDFCF8"/>
+                        <!-- Links: 4 Ebenen -->
+                        <text x="190" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#3A5A3F">1. Die 4 Strukturebenen</text>
+                        <!-- Primär -->
+                        <circle cx="34" cy="60" r="7" fill="#3A5A3F"/><circle cx="52" cy="60" r="7" fill="#C9A96E"/><circle cx="70" cy="60" r="7" fill="#2B6CB0"/><circle cx="88" cy="60" r="7" fill="#9E3B2E"/>
+                        <line x1="34" y1="60" x2="88" y2="60" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="61" y="88" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">1. Primär</text>
+                        <text x="61" y="99" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">AS-Kette</text>
+                        <!-- Sekundär -->
+                        <path d="M 124 44 C 138 36, 138 56, 124 56 C 138 56, 138 72, 124 72 C 138 72, 138 86, 124 86" fill="none" stroke="#3A5A3F" stroke-width="2.4"/>
+                        <polyline points="148,50 158,72 168,50 178,72" fill="none" stroke="#C9A96E" stroke-width="2.4"/>
+                        <text x="150" y="106" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">2. Sekundär</text>
+                        <text x="150" y="117" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">α-Helix / β-Faltblatt</text>
+                        <!-- Tertiär -->
+                        <path d="M 218 50 C 200 76, 258 34, 246 72 C 234 94, 206 86, 232 62" fill="none" stroke="#2B6CB0" stroke-width="3" stroke-linecap="round"/>
+                        <text x="232" y="106" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">3. Tertiär</text>
+                        <text x="232" y="117" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">3D-Knäuel</text>
+                        <!-- Quartär -->
+                        <circle cx="312" cy="56" r="14" fill="#3A5A3F" opacity="0.82"/>
+                        <circle cx="334" cy="56" r="14" fill="#C9A96E" opacity="0.88"/>
+                        <circle cx="312" cy="76" r="14" fill="#2B6CB0" opacity="0.82"/>
+                        <circle cx="334" cy="76" r="14" fill="#9E3B2E" opacity="0.82"/>
+                        <text x="323" y="106" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">4. Quartär</text>
+                        <text x="323" y="117" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">z. B. Hämoglobin (4)</text>
+                        <text x="190" y="156" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">Sekundär: H-Brücken am Rückgrat</text>
+                        <text x="190" y="169" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">Tertiär &amp; Quartär: Bindungen zwischen Resten R</text>
+
+                        <line x1="382" y1="14" x2="382" y2="178" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- Rechts: 5 Tertiär-Bindungstypen -->
+                        <text x="550" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.5" font-weight="700" fill="#9E3B2E">2. Die 5 Bindungstypen (Tertiärstruktur)</text>
+                        <!-- Geschwungene Polypeptidkette -->
+                        <path d="M 404 42 C 446 42, 446 164, 488 164 C 534 164, 534 42, 580 42 C 626 42, 626 164, 686 164" fill="none" stroke="#3A5A3F" stroke-width="4.5" stroke-linecap="round"/>
+                        <!-- 1. Disulfidbrücke -->
+                        <line x1="436" y1="74" x2="546" y2="74" stroke="#9E3B2E" stroke-width="2.6"/>
+                        <rect x="458" y="64" width="66" height="18" rx="4" fill="#FFF3F0" stroke="#9E3B2E"/>
+                        <text x="491" y="76" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#9E3B2E">–S–S– (kov.)</text>
+                        <!-- 2. Ionenbindung -->
+                        <line x1="444" y1="112" x2="538" y2="112" stroke="#2B6CB0" stroke-width="2" stroke-dasharray="3,2"/>
+                        <text x="491" y="108" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#2B6CB0">+ ··· − Ionenbind.</text>
+                        <!-- 3. H-Brücke -->
+                        <line x1="456" y1="144" x2="526" y2="144" stroke="#3A5A3F" stroke-width="2" stroke-dasharray="2,3"/>
+                        <text x="491" y="140" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#3A5A3F">H-Brücke (–OH)</text>
+                        <!-- 4. London-Kräfte -->
+                        <line x1="598" y1="84" x2="646" y2="84" stroke="#C9A96E" stroke-width="2" stroke-dasharray="2,2"/>
+                        <text x="646" y="75" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#8C6214">London-Kräfte</text>
+                        <text x="646" y="96" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">(unpolare R)</text>
+                        <!-- 5. Dipol-Dipol -->
+                        <line x1="606" y1="132" x2="660" y2="132" stroke="#5A6B5C" stroke-width="2" stroke-dasharray="3,2"/>
+                        <text x="650" y="124" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#2D3A2E">Dipol-Dipol</text>
+                        <text x="650" y="144" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">(δ+ ··· δ−)</text>
+                    </svg>
+                </div>
+
+                <div class="merk-box warn-box">
+                    <span class="merk-box-title">Top-2 Klausur-Tipps (Modul 2)</span>
+                    <ol>
+                        <li><span class="highlight">H-Brücken präzise zuordnen:</span> In der <strong>Sekundärstruktur</strong> wirken H-Brücken zwischen dem Peptidrückgrat (–CO– und –NH–), in der <strong>Tertiärstruktur</strong> dagegen zwischen polaren Seitenketten (Resten R)!</li>
+                        <li><span class="highlight">Wasser-Formel bei Kondensation:</span> Bei der Verknüpfung von <em>n</em> Aminosäuren entstehen immer <strong><em>n</em> &minus; 1</strong> Peptidbindungen und es werden exakt <strong><em>n</em> &minus; 1</strong> Wassermoleküle (H<sub>2</sub>O) abgespalten (z. B. 4 AS &rarr; 3 Peptidbindungen + 3 H<sub>2</sub>O).</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Modul 2: Aminosäuren, Peptidbindung &amp; Proteinstrukturen]</span>
+                <span>Olga V.</span>
+                <span>Seite 5</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 6: MODUL 3 – ENZYME & BIOKATALYSE + LAST-MINUTE-CHECKLISTE
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-6">
+                <span class="modul-badge">Modul 3 · Enzyme &amp; Biokatalyse</span>
+
+                <h2 id="sec-m3-1">1. Katalysator-Prinzip &amp; Aktivierungsenergie</h2>
+                <ul>
+                    <li><span class="highlight">Würfelzucker-Versuch (Ablaufketten):</span>
+                        <ul>
+                            <li><strong>V1 (ohne Asche):</strong> Würfelzucker + Flamme &rarr; Aktivierungsenergie (E<sub>A</sub>) für Verbrennung zu hoch &rarr; nur Karamellisierung (Schmelzen).</li>
+                            <li><strong>V2 (mit Asche):</strong> Würfelzucker + Asche + Flamme &rarr; Asche wirkt als Katalysator &rarr; senkt Aktivierungsenergie (E<sub>A</sub>) für Reaktion mit O<sub>2</sub> &rarr; Zucker brennt / schwarze Verfärbung (Verbrennungsreaktion).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">3 Grundregeln für Enzyme (= Biokatalysatoren):</span>
+                        <ol>
+                            <li><span class="highlight">Senken die Aktivierungsenergie (E<sub>A</sub>)</span> &rarr; Energieschwelle wird kleiner &rarr; Stoffwechselreaktionen laufen schon bei Körpertemperatur deutlich schneller ab.</li>
+                            <li><span class="highlight">Gehen unverändert aus der Reaktion hervor</span> &rarr; werden nicht verbraucht &rarr; sofort wieder einsatzbereit.</li>
+                            <li><span class="highlight">Verändern nicht das Edukt- und Produktniveau</span> im Energiediagramm &rarr; freiwerdende Gesamtenergie (&Delta;E) bleibt identisch.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <!-- SVG 11: Energiediagramm Biokatalyse -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Energiediagramm der Biokatalyse (ohne vs. mit Enzym)</div>
+                    <svg class="graphic-svg" viewBox="0 0 660 175" xmlns="http://www.w3.org/2000/svg" aria-label="Energiediagramm einer exergonischen Reaktion ohne und mit Enzym">
+                        <rect x="0" y="0" width="660" height="175" rx="6" fill="#FDFCF8"/>
+                        <!-- Achsen -->
+                        <line x1="68" y1="150" x2="610" y2="150" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <polygon points="615,150 607,146 607,154" fill="#2D3A2E"/>
+                        <line x1="68" y1="150" x2="68" y2="20" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <polygon points="68,15 64,23 72,23" fill="#2D3A2E"/>
+                        <text x="340" y="168" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">Reaktionsverlauf</text>
+                        <text x="48" y="88" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E" transform="rotate(-90 48 88)">Energie</text>
+
+                        <!-- Edukt- und Produktniveau -->
+                        <line x1="88" y1="84" x2="180" y2="84" stroke="#2D3A2E" stroke-width="2.4"/>
+                        <line x1="180" y1="84" x2="540" y2="84" stroke="#C9A96E" stroke-width="1.2" stroke-dasharray="4,3"/>
+                        <text x="134" y="76" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">Edukte</text>
+
+                        <line x1="468" y1="128" x2="575" y2="128" stroke="#2D3A2E" stroke-width="2.4"/>
+                        <text x="522" y="120" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">Produkte</text>
+
+                        <!-- Kurve ohne Enzym -->
+                        <path d="M 180 84 C 245 84, 265 24, 325 24 C 385 24, 412 128, 468 128" fill="none" stroke="#9E3B2E" stroke-width="2.6"/>
+                        <text x="325" y="16" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#9E3B2E">ohne Katalysator (E_A groß)</text>
+
+                        <!-- Kurve mit Enzym -->
+                        <path d="M 180 84 C 245 84, 270 58, 325 58 C 380 58, 415 128, 468 128" fill="none" stroke="#3A5A3F" stroke-width="2.6" stroke-dasharray="6,4"/>
+                        <text x="415" y="54" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">mit Enzym (E_A klein)</text>
+
+                        <!-- E_A Pfeile -->
+                        <line x1="296" y1="84" x2="296" y2="28" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <polygon points="296,24 292,31 300,31" fill="#9E3B2E"/>
+                        <text x="288" y="56" text-anchor="end" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">E_A</text>
+
+                        <line x1="325" y1="84" x2="325" y2="62" stroke="#3A5A3F" stroke-width="1.8"/>
+                        <polygon points="325,58 321,65 329,65" fill="#3A5A3F"/>
+                        <text x="332" y="75" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">E_A (Enzym)</text>
+
+                        <!-- Delta E Pfeil -->
+                        <line x1="518" y1="84" x2="518" y2="124" stroke="#2B6CB0" stroke-width="2.2"/>
+                        <polygon points="518,128 514,121 522,121" fill="#2B6CB0"/>
+                        <text x="530" y="104" font-family="Raleway" font-size="9" font-weight="700" fill="#2B6CB0">ΔE bleibt</text>
+                        <text x="530" y="115" font-family="Raleway" font-size="8.5" fill="#2B6CB0">identisch!</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-m3-2">2. Feinbau der Enzyme &amp; 3. Wirkungsweise / Spezifität</h2>
+                <ul>
+                    <li><span class="highlight">Molekularer Aufbau:</span> Bestehen aus Aminosäuren &rarr; gehören zu den Proteinen (Tertiär- bzw. Quartärstruktur) &rarr; individuelle Aminosäuresequenz (Primärstruktur) legt die exakte räumliche 3D-Form fest.</li>
+                    <li><span class="highlight">Funktionszentren am Enzym:</span>
+                        <ul>
+                            <li><span class="highlight">Aktives Zentrum:</span> spezifisch geformte Tasche/Einbuchtung &rarr; Bindungsstelle für das Substrat &amp; Ort der katalytischen Reaktion.</li>
+                            <li><span class="highlight">Allosterisches Zentrum:</span> regulatorische Bindungsstelle („An- und Ausschalter“) &rarr; Aktivator bindet &rarr; Enzym wird aktiviert | Hemmstoff (Inhibitor) bindet &rarr; Enzym wird gehemmt (Raumstruktur verändert sich).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Katalyse-Zyklus (Pfeilkette):</span> Enzym + Substrat &rarr; räumlich komplementäre Anlagerung ans aktive Zentrum (Schlüssel-Schloss-Prinzip) &rarr; Enzym-Substrat-Komplex &rarr; Absenkung der E<sub>A</sub> &amp; chemische Reaktion &rarr; Ablösung der Produkte + unverändertes Enzym (startklar für nächstes Substratmolekül).</li>
+                </ul>
+
+                <div class="merk-box">
+                    <span class="merk-box-title">Klausur-Schwerpunkt („Für KA zeichnen!“): Checkliste Enzym-Schema &amp; Reaktionsablauf</span>
+                    <ol>
+                        <li><span class="highlight">Enzym-Grundkörper mit 2 Buchten:</span> Aktives Zentrum (Katalyse-Ort) + separates allosterisches Zentrum („An-/Ausschalter“ mit Symbolen für Aktivator = an / Hemmstoff = aus) einzeichnen &amp; beschriften.</li>
+                        <li><span class="highlight">Schritt 1 – Ausgangszustand:</span> Enzym + räumlich exakt passendes Substrat getrennt voneinander vor dem aktiven Zentrum darstellen.</li>
+                        <li><span class="highlight">Schritt 2 – Enzym-Substrat-Komplex:</span> Substrat sitzt passgenau im aktiven Zentrum &rarr; Beschriftung: <em>Schlüssel-Schloss-Prinzip &amp; substratspezifisch</em>.</li>
+                        <li><span class="highlight">Schritt 3 – Stoffumsatz:</span> Pfeil zum nächsten Bild mit Beschriftung <em>„Substrat wird umgesetzt“ (wirkungsspezifisch)</em>.</li>
+                        <li><span class="highlight">Schritt 4 – Endzustand:</span> Freigesetzte Produkte (z. B. in 2 Spaltstücke zerlegt) + exakt gleich geformtes Enzym mit Vermerk: <em>„geht unverändert aus der Reaktion hervor“</em>.</li>
+                    </ol>
+                </div>
+
+                <!-- SVG 12: Feinbau & Reaktionszyklus Enzym -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Feinbau eines Enzyms (2 Zentren) &amp; Katalyse-Zyklus</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" aria-label="Feinbau eines Enzyms mit aktivem und allosterischem Zentrum sowie dreistufiger Katalyse-Zyklus">
+                        <rect x="0" y="0" width="720" height="185" rx="6" fill="#FDFCF8"/>
+                        <!-- 1. Einzel-Enzym mit 2 Buchten -->
+                        <text x="115" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">1. Feinbau (2 Zentren)</text>
+                        <path d="M 48 52 L 88 52 L 106 76 L 126 52 L 176 52 L 176 126 L 132 126 L 132 108 L 96 108 L 96 126 L 48 126 Z" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <text x="108" y="42" text-anchor="middle" font-family="Raleway" font-size="8.6" font-weight="700" fill="#3A5A3F">Aktives Zentrum</text>
+                        <text x="114" y="144" text-anchor="middle" font-family="Raleway" font-size="8.6" font-weight="700" fill="#9E3B2E">Allosterisches Zentrum</text>
+                        <rect x="52" y="152" width="58" height="18" rx="4" fill="#3A5A3F"/>
+                        <text x="81" y="164" text-anchor="middle" font-family="Raleway" font-size="8" font-weight="700" fill="#fff">Aktivator (AN)</text>
+                        <rect x="116" y="152" width="66" height="18" rx="4" fill="#9E3B2E"/>
+                        <text x="149" y="164" text-anchor="middle" font-family="Raleway" font-size="8" font-weight="700" fill="#fff">Inhibitor (AUS)</text>
+
+                        <line x1="205" y1="14" x2="205" y2="174" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- 2. Dreischritt-Zyklus -->
+                        <text x="462" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">2. Katalyse-Zyklus (Schlüssel-Schloss-Prinzip)</text>
+
+                        <!-- Schritt 1: E + S -->
+                        <path d="M 224 76 L 258 76 L 274 96 L 290 76 L 324 76 L 324 128 L 224 128 Z" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="2"/>
+                        <polygon points="256,42 292,42 292,50 274,70 256,50" fill="#C9A96E" stroke="#8C6214" stroke-width="1.6"/>
+                        <text x="274" y="54" text-anchor="middle" font-family="Raleway" font-size="8.2" font-weight="700" fill="#2D3A2E">Substrat</text>
+                        <text x="274" y="114" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">Enzym</text>
+                        <text x="274" y="148" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">1. Ausgangszustand</text>
+
+                        <!-- Pfeil 1->2 -->
+                        <line x1="334" y1="100" x2="372" y2="100" stroke="#3A5A3F" stroke-width="2"/>
+                        <polygon points="376,100 369,96 369,104" fill="#3A5A3F"/>
+                        <text x="355" y="90" text-anchor="middle" font-family="Raleway" font-size="7.6" font-weight="700" fill="#3A5A3F">substrat-</text>
+                        <text x="355" y="114" text-anchor="middle" font-family="Raleway" font-size="7.6" font-weight="700" fill="#3A5A3F">spezifisch</text>
+
+                        <!-- Schritt 2: ES-Komplex -->
+                        <path d="M 386 76 L 420 76 L 436 96 L 452 76 L 486 76 L 486 128 L 386 128 Z" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="2"/>
+                        <polygon points="418,68 454,68 454,76 436,96 418,76" fill="#C9A96E" stroke="#8C6214" stroke-width="1.6"/>
+                        <text x="436" y="114" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">ES-Komplex</text>
+                        <text x="436" y="148" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#8C6214">2. Passgenau gebunden</text>
+
+                        <!-- Pfeil 2->3 -->
+                        <line x1="496" y1="100" x2="546" y2="100" stroke="#9E3B2E" stroke-width="2"/>
+                        <polygon points="550,100 543,96 543,104" fill="#9E3B2E"/>
+                        <text x="523" y="88" text-anchor="middle" font-family="Raleway" font-size="7.6" font-weight="700" fill="#9E3B2E">Substrat wird</text>
+                        <text x="523" y="114" text-anchor="middle" font-family="Raleway" font-size="7.6" font-weight="700" fill="#9E3B2E">umgesetzt</text>
+
+                        <!-- Schritt 3: Produkte + unverändertes Enzym -->
+                        <path d="M 560 76 L 594 76 L 610 96 L 626 76 L 660 76 L 660 128 L 560 128 Z" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="2"/>
+                        <polygon points="586,42 606,42 606,66 586,50" fill="#9E3B2E" opacity="0.82"/>
+                        <polygon points="614,42 634,42 634,50 614,66" fill="#2B6CB0" opacity="0.82"/>
+                        <text x="610" y="34" text-anchor="middle" font-family="Raleway" font-size="8.3" font-weight="700" fill="#9E3B2E">2 Spaltprodukte</text>
+                        <text x="610" y="114" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">unverändert!</text>
+                        <text x="610" y="148" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#5A6B5C">3. Sofort wieder bereit</text>
+                    </svg>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Eigenschaft</th>
+                            <th>Bedeutung / Mechanismus</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Substratspezifität</span></td>
+                            <td>Durch die exakte 3D-Form des aktiven Zentrums (Schlüssel-Schloss-Prinzip) kann jedes Enzym nur ein ganz bestimmtes Substrat binden (z. B. Lipase bindet nur Fette, keine Stärke).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Wirkungsspezifität</span></td>
+                            <td>Jedes Enzym katalysiert am gebundenen Substrat immer nur eine einzige, chemisch festgelegte Reaktion (Art der Umsetzung ist festgelegt).</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2 id="sec-m3-4">4. Enzymklassen &amp; Alltags-Beispiele</h2>
+                <p><span class="highlight">Namensregel:</span> Substratname + Endung <strong>„-ase“</strong> (Enzyme werden vom Körper selbst gebildet oder über frische Nahrung aufgenommen).</p>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Enzymklasse</th>
+                            <th>Substrat &amp; Katalysierte Reaktion</th>
+                            <th>Praxis-Beispiel &amp; Funktion</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Proteasen</span></td>
+                            <td>Eiweiße (Proteine) &rarr; hydrolytischer Abbau (Spaltung + H<sub>2</sub>O) in Peptide/Aminosäuren</td>
+                            <td>Bromelain in frischer Ananas (Omas Hausmittel mit Zwiebelsaft bei Erkältung &rarr; wirkt entzündungshemmend); Waschmittel (Eiweißflecken)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Lipasen</span></td>
+                            <td>Fette (Lipide) &rarr; Abbau in Glycerin + Fettsäuren</td>
+                            <td>Menschliche Verdauung; Waschmittel (Fettflecken)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Amylasen</span></td>
+                            <td>Stärke &rarr; Abbau in kleinere Zuckereinheiten</td>
+                            <td>Menschliche Verdauung; Waschmittel (Stärkeflecken)</td>
+                        </tr>
+                    </table>
+                </div>
+                <p><span class="highlight">Waschmittel-Transfer (Max’ 90 °C-Sportwäsche):</span> Waschmittel enthält Proteasen, Lipasen &amp; Amylasen (+ Tenside, Aufheller) &rarr; bauen Eiweiß-, Fett- und Stärkeflecken gezielt schon bei niedrigen Temperaturen ab &rarr; Max wäscht bei 90 °C: extreme Hitze &rarr; <span class="warn">Denaturierung der Waschmittelenzyme</span> (Proteinstruktur zerstört) &rarr; Umsetzungsaktivität bricht ein &rarr; Enzyme werden wirkungslos.</p>
+
+                <h2 id="sec-m3-5">5. Temperaturabhängigkeit &amp; Denaturierung</h2>
+                <ul>
+                    <li><span class="highlight">Temperaturoptimum (Mensch):</span> <strong>35–40 °C</strong> (Maximum bei ca. 37 °C).</li>
+                    <li><span class="highlight">Verlauf der Temperatur-Aktivitäts-Kurve:</span>
+                        <ul>
+                            <li><strong>Anstieg bis ~37 °C:</strong> Höhere Temperatur &rarr; stärkere Eigenbewegung der Teilchen &rarr; häufigere Zusammenstöße von Enzym &amp; Substrat &rarr; Umsetzungsaktivität steigt bis zum Optimum.</li>
+                            <li><strong>Steiler Abfall ab ~40 °C:</strong> Zu starke Wärmebewegung zerstört die 3D-Proteinstruktur (Denaturierung) &rarr; Aktivität fällt rapide auf null.</li>
+                        </ul>
+                    </li>
+                    <li><span class="warn">Fieber-Transfer (Pfeilkette):</span> Infektion &rarr; Fieber als natürliche Abwehrreaktion gegen Krankheitserreger &rarr; steigt Körpertemperatur ab ca. <strong>42 °C</strong> &rarr; Hitze bricht schwache Bindungen (H-Brücken, Ionen-, London-Kräfte) der Tertiärstruktur auf &rarr; irreversible Denaturierung körpereigener Enzyme &rarr; aktives Zentrum verformt sich &rarr; Substrat passt nicht mehr (Schlüssel-Schloss-Prinzip versagt) &rarr; Funktionsverlust lebenswichtiger Stoffwechselwege &rarr; lebensgefährlich!</li>
+                </ul>
+
+                <!-- SVG 13: Temperatur-Aktivitäts-Kurve -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Temperatur-Aktivitäts-Kurve menschlicher Enzyme</div>
+                    <svg class="graphic-svg" viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg" aria-label="Temperatur-Aktivitäts-Kurve mit Optimum bei 37 Grad Celsius und steilem Abfall ab 40 bis 42 Grad">
+                        <rect x="0" y="0" width="640" height="175" rx="6" fill="#FDFCF8"/>
+                        <!-- Optimum-Bereich Highlight -->
+                        <rect x="336" y="26" width="52" height="120" fill="#E8EFE9" opacity="0.75"/>
+                        <!-- Achsen -->
+                        <line x1="74" y1="146" x2="584" y2="146" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <polygon points="589,146 581,142 581,150" fill="#2D3A2E"/>
+                        <line x1="74" y1="146" x2="74" y2="20" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <polygon points="74,15 70,23 78,23" fill="#2D3A2E"/>
+                        <text x="330" y="167" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">Temperatur (°C)</text>
+                        <text x="52" y="84" text-anchor="middle" font-family="Raleway" font-size="9.2" font-weight="700" fill="#2D3A2E" transform="rotate(-90 52 84)">Umsetzungsaktivität</text>
+
+                        <!-- Ticks -->
+                        <text x="80" y="158" font-family="Raleway" font-size="8.5" fill="#5A6B5C">0°</text>
+                        <text x="218" y="158" font-family="Raleway" font-size="8.5" fill="#5A6B5C">20°</text>
+                        <text x="354" y="158" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">37°</text>
+                        <text x="406" y="158" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">42°</text>
+                        <text x="478" y="158" font-family="Raleway" font-size="8.5" fill="#5A6B5C">50°</text>
+
+                        <!-- Kurve: flacher Anstieg bis 37°C, extrem steiler Absturz danach -->
+                        <path d="M 80 142 C 180 132, 290 76, 356 34 C 378 24, 392 42, 412 104 C 420 128, 430 144, 452 146" fill="none" stroke="#3A5A3F" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="362" cy="32" r="4.5" fill="#3A5A3F"/>
+                        <text x="362" y="21" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">Optimum (35–40 °C)</text>
+                        <text x="195" y="92" text-anchor="middle" font-family="Raleway" font-size="8.6" fill="#2D3A2E">mehr Teilchenbewegung</text>
+                        <text x="195" y="104" text-anchor="middle" font-family="Raleway" font-size="8.6" fill="#2D3A2E">→ häufigere Stöße</text>
+                        <text x="506" y="76" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#9E3B2E">Steiler Absturz (&gt;40/42 °C):</text>
+                        <text x="506" y="89" text-anchor="middle" font-family="Raleway" font-size="8.6" fill="#9E3B2E">Denaturierung der</text>
+                        <text x="506" y="101" text-anchor="middle" font-family="Raleway" font-size="8.6" fill="#9E3B2E">3D-Proteinstruktur!</text>
+                    </svg>
+                </div>
+
+                <h2 id="sec-checkliste">Last-Minute-Checkliste für die Klassenarbeit (Alle 3 Module)</h2>
+                <div class="merk-box">
+                    <ul class="checklist">
+                        <li><span class="highlight">Plasmolyse/Osmose:</span> Immer Bezugspunkt nennen („Außenlösung hyperton zum Zellsaft“) + nur H<sub>2</sub>O diffundiert durch die Membran!</li>
+                        <li><span class="highlight">Rotkohl-Kontrollen:</span> Ausbluten = Schnitt-Farbstoff raus | I,5 (Spüli) = Lipide | II,5 (Essigsäure) = Proteine | 1 = Negativ-, 3 = Gegen-, 4 = Ausblutkontrolle.</li>
+                        <li><span class="highlight">Phospholipid vs. Neutralfett:</span> Phospholipid = amphiphil (polarer Phosphat-Kopf + 2 Fettsäuren via Esterbindung) vs. Fett (3 Fettsäuren, unpolar).</li>
+                        <li><span class="highlight">Fluid-Mosaik-Modell:</span> Singer &amp; Nicolson (1972) &rarr; fluide Doppelschicht, integrale/periphere Proteine, Glykokalyx nur außen (Asymmetrie), Cholesterol puffert Hitze/Kälte.</li>
+                        <li><span class="highlight">Membrantransport:</span> Passiv = mit Gefälle ohne ATP (Diffusion, Kanal, Carrier) | Aktiv = gegen Gefälle mit Energie (primär: direkt ATP; sekundär: Ionengradient/Cotransport).</li>
+                        <li><span class="highlight">Cola-Falle bei Durchfall:</span> Glucose-Carrier gesättigt &rarr; Zucker bleibt im Darmlumen (hyperton, „Weinende Gurke“) &rarr; zieht per Osmose H<sub>2</sub>O aus Darmzellen &rarr; Durchfall stärker!</li>
+                        <li><span class="highlight">Aminosäure &amp; Peptidbindung erkennen:</span> &alpha;-C mit –NH<sub>2</sub>, –COOH, –H + Rest R (nur C/H = unpolar; –OH/–SH/–CONH<sub>2</sub> = polar ungeladen; +/&minus; = geladen) | Verknüpfung über –CO–NH– unter H<sub>2</sub>O-Abspaltung (Glycin &ne; Glycerin!).</li>
+                        <li><span class="highlight">4 Proteinstrukturen:</span> Primär (AS-Sequenz) &rarr; Sekundär (&alpha;-Helix/&beta;-Faltblatt, H-Brücken am Rückgrat) &rarr; Tertiär (3D-Faltung durch Reste: H-Brücken, Ionen, London, Dipol, Disulfidbrücke –S–S– nur bei Cystein!) &rarr; Quartär (mehrere Ketten).</li>
+                        <li><span class="highlight">Enzym-Zeichnung &amp; Katalyse:</span> Enzyme senken E<sub>A</sub> (ohne &Delta;E zu ändern) &amp; bleiben unverändert | Zeichnung: aktives Zentrum (ES-Komplex, Substrat-/Wirkungsspezifität) + allosterisches Zentrum (Aktivator/Hemmstoff).</li>
+                        <li><span class="highlight">Temperatur &amp; Denaturierung:</span> Optimum Mensch 35–40 °C &rarr; Hitze (&gt;42 °C Fieber / 90 °C Wäsche) zerstört Tertiärstruktur &rarr; aktives Zentrum verformt &rarr; Substrat passt nicht mehr &rarr; Funktionsverlust!</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[Modul 3: Enzyme, Biokatalyse &amp; Last-Minute-Checkliste]</span>
+                <span>Olga V.</span>
+                <span>Seite 6</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const body = document.body;
+        const btnPlakat = document.getElementById('btn-plakat');
+        const btnDruck = document.getElementById('btn-druck');
+        const btnPrint = document.getElementById('btn-print');
+        const btnInhalt = document.getElementById('btn-inhalt');
+        const dropdown = document.getElementById('toc-dropdown');
+
+        btnPlakat.addEventListener('click', () => { body.classList.remove('print-mode'); btnPlakat.classList.add('active'); btnDruck.classList.remove('active'); });
+        btnDruck.addEventListener('click', () => { body.classList.add('print-mode'); btnDruck.classList.add('active'); btnPlakat.classList.remove('active'); });
+        btnPrint.addEventListener('click', () => { window.print(); });
+
+        btnInhalt.addEventListener('click', (e) => { e.stopPropagation(); dropdown.parentElement.classList.toggle('show'); });
+        document.addEventListener('click', (e) => { if (!dropdown.contains(e.target) && e.target !== btnInhalt) dropdown.parentElement.classList.remove('show'); });
+
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        if (btnFullscreen) {
+            btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => { console.error(err); });
+                    btnFullscreen.textContent = 'Vollbild beenden';
+                } else {
+                    if (document.exitFullscreen) { document.exitFullscreen(); btnFullscreen.textContent = 'Vollbild'; }
+                }
+            });
+        }
+
+        document.querySelectorAll('h1[id], h2[id]').forEach(heading => {
+            const item = document.createElement('a');
+            item.className = 'dropdown-item';
+            if (heading.tagName === 'H2') item.style.paddingLeft = '20px';
+
+            item.textContent = heading.textContent;
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdown.parentElement.classList.remove('show');
+                const topPosition = heading.getBoundingClientRect().top + window.scrollY - 80;
+                window.scrollTo({ top: topPosition, behavior: 'smooth' });
+            });
+            dropdown.appendChild(item);
+        });
+    </script>
+    <script src="../pdf-export.js"></script>
+</body>
+</html>

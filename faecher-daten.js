@@ -137,7 +137,14 @@ const subjectData = {
     section: "gk",
     type: "GK",
     accent: "mint",
-    categories: []
+    categories: [
+      {
+        name: "J1",
+        topics: [
+          { title: "Biomembran, Proteine & Enzyme", link: "biologie/biomembran-proteine-enzyme.html" }
+        ]
+      }
+    ]
   },
 
   kunst: {
