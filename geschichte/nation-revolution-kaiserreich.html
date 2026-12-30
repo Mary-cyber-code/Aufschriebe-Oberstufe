@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geschichte (J1): Nation, Revolution 1848/49, Reichsgründung &amp; Bismarck</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --paper-white: #F8F6F1;
+            --paper-cream: #FDFCF8;
+            --text-primary: #2D3A2E;
+            --text-secondary: #5A6B5C;
+            --gold: #C9A96E;
+            --forest: #3A5A3F;
+            --crimson: #9E3B2E;
+            --nav-bg: rgba(248, 246, 241, 0.95);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--paper-white);
+            color: var(--text-primary);
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.58;
+            padding-top: 70px;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 0.45rem; }
+        h1 { font-size: 2.05rem; text-align: center; margin-bottom: 1.3rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.8rem; }
+        h2 { font-size: 1.55rem; margin-top: 1.15rem; border-bottom: 1px solid rgba(201, 169, 110, 0.4); padding-bottom: 0.28rem; }
+        h2:first-of-type { margin-top: 0.2rem; }
+        h3 { font-size: 1.16rem; margin-top: 0.85rem; color: var(--text-primary); }
+
+        p { margin-bottom: 0.7rem; }
+        ul, ol { margin-bottom: 0.85rem; padding-left: 1.7rem; }
+        li { margin-bottom: 0.34rem; }
+
+        .highlight { color: var(--forest); font-weight: 600; }
+        .warn { color: var(--crimson); font-weight: 600; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; background-color: var(--nav-bg); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 14px 18px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); border-bottom: 1px solid var(--gold);
+        }
+        .nav-group { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .nav-btn {
+            background: transparent; border: 1px solid var(--forest); color: var(--forest); padding: 7px 14px;
+            font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 0.88rem; cursor: pointer; border-radius: 4px;
+            transition: all 0.25s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--forest); color: var(--paper-white); }
+        .nav-btn.gold { border-color: var(--gold); color: var(--text-primary); }
+        .nav-btn.gold:hover { background: var(--gold); color: #fff; }
+
+        /* Dropdown */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none; position: absolute; background-color: var(--paper-cream); min-width: 295px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1); border: 1px solid var(--gold); border-radius: 4px;
+            z-index: 1; top: 100%; left: 0; margin-top: 5px; max-height: 72vh; overflow-y: auto;
+        }
+        .dropdown.show .dropdown-content { display: block; }
+        .dropdown-item {
+            color: var(--text-primary); padding: 10px 15px; text-decoration: none; display: block; cursor: pointer;
+            font-family: 'Raleway', sans-serif; font-size: 0.88rem; border-bottom: 1px solid rgba(201, 169, 110, 0.12); transition: background 0.2s;
+        }
+        .dropdown-item:hover { background-color: rgba(201, 169, 110, 0.12); color: var(--forest); }
+        .dropdown-item:last-child { border-bottom: none; }
+
+        /* Container & Plakat-Modus (2-Spalten-Kartenraster) */
+        .content-wrapper { margin: 0 auto; transition: all 0.3s ease; }
+        body:not(.print-mode) .content-wrapper { max-width: 1500px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+        body:not(.print-mode) .page { display: contents; }
+        body:not(.print-mode) .page-footer { display: none !important; }
+        body:not(.print-mode) .card {
+            background: var(--paper-cream); border: 1px solid var(--gold); border-radius: 8px; padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); flex: 1 1 620px; max-width: 100%;
+        }
+
+        /* Merkbox */
+        .merk-box {
+            background: #FFFDF8; border: 1px solid var(--gold); border-left: 4px solid var(--crimson);
+            border-radius: 6px; padding: 11px 15px; margin: 0.65rem 0 0.9rem;
+        }
+        .merk-box-title {
+            display: block; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--crimson);
+            font-size: 0.98rem; margin-bottom: 4px;
+        }
+        .merk-box ul { margin-bottom: 0; }
+
+        /* Tabellen */
+        .table-wrapper { overflow-x: auto; margin-bottom: 1.05rem; border-radius: 4px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02); border: 1px solid rgba(201, 169, 110, 0.28); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+        th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid rgba(45, 58, 46, 0.1); vertical-align: top; }
+        th { background-color: rgba(58, 90, 63, 0.06); color: var(--forest); font-family: 'Playfair Display', serif; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Druck-Modus (A4) */
+        body.print-mode { background-color: #E2E2E2; padding-top: 86px; font-size: 0.78rem; line-height: 1.34; }
+        body.print-mode h1 { font-size: 1.48rem; margin-bottom: 0.65rem; padding-bottom: 0.3rem; }
+        body.print-mode h2 { font-size: 1.15rem; margin-top: 0.6rem; padding-bottom: 0.15rem; }
+        body.print-mode h3 { font-size: 0.96rem; margin-top: 0.45rem; margin-bottom: 0.18rem; }
+        body.print-mode p, body.print-mode ul, body.print-mode ol { margin-bottom: 0.45rem; }
+        body.print-mode li { margin-bottom: 0.16rem; }
+        body.print-mode th, body.print-mode td { padding: 4px 7px; font-size: 0.73rem; }
+        body.print-mode .merk-box { padding: 6px 10px; margin: 0.35rem 0 0.45rem; }
+
+        body.print-mode .content-wrapper { max-width: none; padding: 0; display: block; }
+        body.print-mode .page {
+            width: 210mm; height: auto; min-height: 297mm; padding: 11mm 13mm; margin: 0 auto 18mm auto; background: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: visible; break-after: page;
+        }
+        body.print-mode .card { background: transparent; border: none; padding: 0; box-shadow: none; margin-bottom: 0; }
+
+        .page-footer {
+            margin-top: auto; border-top: 1px solid var(--gold); padding-top: 8px;
+            display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); font-family: 'Playfair Display', serif;
+        }
+
+        @media (max-width: 768px) {
+            #btn-fullscreen { display: none !important; }
+            body { padding-top: 86px; }
+            .nav-group { gap: 7px; }
+            .nav-btn { padding: 5px 9px; font-size: 0.78rem; }
+            nav { padding: 9px; }
+            body:not(.print-mode) .card { padding: 17px 15px; }
+        }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            nav { display: none !important; }
+        }
+
+        /* PC-Modus */
+        @media screen and (min-width: 1200px) {
+            html:not(:has(body.print-mode)) { font-size: 17px; }
+            body:not(.print-mode) { font-weight: 500; line-height: 1.62; --text-secondary: #4A5A4C; }
+            body:not(.print-mode) h1, body:not(.print-mode) h2, body:not(.print-mode) h3, body:not(.print-mode) .highlight { font-weight: 700; }
+            body:not(.print-mode) .card { border-width: 1.5px; padding: 30px 34px; box-shadow: 0 6px 22px rgba(45, 58, 46, 0.07); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-group">
+            <a href="../index.html" class="nav-btn">← Journal</a>
+            <div class="dropdown">
+                <button type="button" class="nav-btn" id="btn-inhalt">Inhalt ▼</button>
+                <div class="dropdown-content" id="toc-dropdown"></div>
+            </div>
+            <button type="button" class="nav-btn" id="btn-fullscreen">Vollbild</button>
+            <button type="button" class="nav-btn active" id="btn-plakat">Plakat-Modus</button>
+            <button type="button" class="nav-btn" id="btn-druck">Druck-Modus (A4)</button>
+            <button type="button" class="nav-btn gold" id="btn-save-pdf">📄 Als PDF speichern</button>
+            <button type="button" class="nav-btn" id="btn-print">🖨️ Drucken</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper" id="content">
+
+        <!-- ============================================================
+             SEITE 1: 1. NATION & IDEOLOGIEN + 2. REVOLUTION 1848/49
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-1">
+                <h1 id="sec-titel">Nation, Revolution 1848/49, Reichsgründung &amp; Bismarck<br><small style="font-size: 0.58em; font-weight: normal;">(Geschichte · J1)</small></h1>
+
+                <h2 id="sec-1">1. Grundlagen: Nation &amp; Ideologien</h2>
+                <ul>
+                    <li><span class="highlight">Nation:</span> Kollektives Bewusstsein, „gedachte Ordnung“ auf Basis gemeinsamer Vergangenheit.</li>
+                    <li><span class="highlight">Staat:</span> Funktionales politisches Ordnungsgebilde innerhalb fester territorialer Grenzen.</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Konzept</th>
+                            <th>Kerngedanke &amp; Kriterien</th>
+                            <th>Beispiele</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Kulturnation</span></td>
+                            <td>Gemeinsame Sprache (Sprachprinzip), Kultur, Sitten, teils Ethnie; grenzüberschreitend; Abgrenzung nach außen.</td>
+                            <td>Deutschland vor 1871, Italien, Griechenland</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Staats(bürger)nation</span></td>
+                            <td>Gemeinsame politische Institutionen, feste Grenzen (Territorialprinzip), Freiheitswille; Sprache/Ethnie zweitrangig.</td>
+                            <td>USA, Schweiz</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Zentrale Ideologien des 19. Jahrhunderts</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Ideologie</th>
+                            <th>Kernidee &amp; Werte</th>
+                            <th>Rolle des Staates</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Liberalismus</span></td>
+                            <td>Individuelle Freiheit, Rechtsgleichheit, Eigentum, Verfassung, freier Markt (Adam Smith).</td>
+                            <td>Begrenzte Macht (Rechtsstaat); sichert Grundrechte und Rahmenbedingungen.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Nationalismus</span></td>
+                            <td>Nationale Identität, Selbstbestimmung, Souveränität, nationale Einheit (oft bürgerlich).</td>
+                            <td>Staat als Ausdruck der Nation; sichert Einheit und Unabhängigkeit.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Konservatismus</span></td>
+                            <td>Bewahrung traditioneller, christlicher Ordnung; Skepsis gegen radikale Umbrüche.</td>
+                            <td>Starkes Ordnungsorgan für Sicherheit, Stabilität und Eigentumsschutz.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Sozialismus</span></td>
+                            <td>Kapitalismuskritik, soziale Gleichheit, Gemeinwohl; Kommunismus (Marx/Engels): Klassenkampf, Revolution.</td>
+                            <td>Staat/Genossenschaften kontrollieren Wirtschaft; langfristig klassenlose/staatslose Gesellschaft.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h2 id="sec-2">2. Revolution 1848/49</h2>
+                <ul>
+                    <li><span class="highlight">Ziele &amp; Ausbruch:</span> Märzrevolution 1848 mit dem Doppelziel <span class="highlight">nationale Einheit (Nationalstaat)</span> und <span class="highlight">politische Freiheit (Verfassung)</span>. Demonstrationen und Versammlungen; Liberale wollen konstitutionelle Monarchie, Demokraten fordern Republik.</li>
+                    <li><span class="highlight">Paulskirchenverfassung (März 1849):</span> Ausgearbeitet von der Frankfurter Nationalversammlung (ab Mai 1848, erstes gesamtdeutsches Parlament). Fortschrittlicher Grundrechtskatalog sowie allgemeines, gleiches Männerwahlrecht. <span class="highlight">Kleindeutsche Lösung</span> (ohne Österreich) als konstitutionelle Erbmonarchie unter preußischer Führung.</li>
+                    <li><span class="highlight">Ursachen des Scheiterns:</span>
+                        <ul>
+                            <li>Fehlende eigene Machtmittel (kein Heer, keine Verwaltung) der Nationalversammlung.</li>
+                            <li>Uneinigkeit in Kernfragen (Staatsform, Staatsgebiet) und zu lange Beratungsdauer.</li>
+                            <li>Liberale wählen streng verfassungsmäßigen Weg statt rascher Neuordnung im Frühjahr 1848.</li>
+                            <li><strong>Friedrich Wilhelm IV.</strong> (Preußen) lehnt Kaiserkrone (April 1849) ab.</li>
+                            <li>Starke konservative Gegenrevolution (v. a. Preußen) schlägt demokratische Kräfte gewaltsam nieder.</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Folgen:</span> <strong>Kurzfristig:</strong> Restauration fürstlicher Macht (Reaktionsära). <strong>Langfristig:</strong> Prägende Verfassungserfahrung, Entstehung politischer Parteien, Ende feudaler Bauernlasten; Paulskirchenverfassung dient als demokratisches Vorbild für Weimarer Republik und Grundgesetz.</li>
+                </ul>
+            </div>
+            <div class="page-footer">
+                <span>[1. Nation &amp; Ideologien · 2. Revolution 1848/49]</span>
+                <span>Olga V.</span>
+                <span>Seite 1</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 2: 3. REICHSEINIGUNG 1861–1871 + 4. REICHSVERFASSUNG 1871
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-2">
+                <h2 id="sec-3">3. Stationen der Reichseinigung 1861–1871</h2>
+                <ul>
+                    <li><span class="highlight">Preußischer Heeres- und Verfassungskonflikt (1861/62):</span> König Wilhelm I. will Heeresreform; liberale Landtagsmehrheit blockiert den Haushalt. 1862 Berufung <span class="highlight">Otto von Bismarcks</span> zum preußischen Ministerpräsidenten zur Sicherung der Ordnung &rarr; Regieren ohne Parlamentsetat (<span class="highlight">Lückentheorie</span>); Durchsetzung durch „Eisen und Blut“.</li>
+                </ul>
+
+                <h3>Die drei Einigungskriege</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Krieg &amp; Jahr</th>
+                            <th>Anlass &amp; Konfliktparteien</th>
+                            <th>Verlauf &amp; politisches Ergebnis</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">1. Deutsch-Dänischer Krieg (1864)</span></td>
+                            <td>Schleswig-Holstein-Frage (Dänemark will Schleswig eingliedern); Preußen + Österreich vs. Dänemark.</td>
+                            <td>Bismarck nutzt Nationalstimmung; Sieg führt zu gemeinsamer Verwaltung (Schleswig, Holstein, Lauenburg).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">2. Preußisch-Österreichischer Krieg (1866)</span></td>
+                            <td>Verwaltungsstreit als Vorwand/Provokation Preußens; Preußen vs. Österreich + Bund.</td>
+                            <td>Preußensieg (Königgrätz); Bismarck bremst Annexionen gegen Österreich (milder Frieden); Auflösung Deutscher Bund; Preußen annektiert u. a. Hannover, Kurhessen, Schleswig-Holstein; <span class="highlight">Norddeutscher Bund (1867)</span>.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">3. Deutsch-Französischer Krieg (1870/71)</span></td>
+                            <td>Spanische Thronkandidatur; manipulierte <span class="highlight">Emser Depesche</span> provoziert Frankreich.</td>
+                            <td>Frankreich erklärt Krieg; süddeutsche Staaten kämpfen mit Preußen (Bündnisfall); Sieg (Sedan), Annexion Elsass-Lothringens.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul>
+                    <li><span class="highlight">Emser Depesche &amp; Reichsgründung:</span> Im Juli 1870 verkürzt Bismarck den Bericht scharf („König hat nichts weiter mitzuteilen“) und veröffentlicht ihn &rarr; Frankreich wirkt als Aggressor; nationale Begeisterung überwindet süddeutsche Vorbehalte (teils Reservatrechte). Am <span class="highlight">18. Januar 1871</span> erfolgt die Kaiserproklamation im Spiegelsaal von Versailles (<span class="highlight">Wilhelm I.</span> wird Deutscher Kaiser). Charakter: <span class="highlight">„Revolution von oben“</span> als kleindeutscher Nationalstaat unter preußischer Hegemonie.</li>
+                </ul>
+
+                <h2 id="sec-4">4. Reichsverfassung von 1871</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Organ / Faktor</th>
+                            <th>Stellung &amp; zentrale Kompetenzen</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Deutscher Kaiser</span></td>
+                            <td>Zugleich König von Preußen (Personalunion); Oberbefehl über Bundesheer &amp; Reichsmarine; ernennt/entlässt Kanzler, beruft/löst Reichstag auf.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Reichskanzler</span></td>
+                            <td>Chef der Reichsleitung; nur dem Kaiser verantwortlich (kein Misstrauensvotum des Reichstags); leitet Bundesrat.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Bundesrat</span></td>
+                            <td>Vertretung der 25 Bundesstaaten (58 Stimmen); Gesetzesinitiative, Zustimmung zu Gesetzen, Mitwirkung bei Reichstagsauflösung.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Rolle Preußens</span></td>
+                            <td>Hegemonialmacht: 17 von 58 Bundesratsstimmen sichern Vetorecht (Sperrminorität) bei Verfassungsänderungen (ab 14 Stimmen).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Reichstag</span></td>
+                            <td>Gewählte Volksvertretung; Zustimmung zu Gesetzen &amp; Budgetrecht; begrenzte Kontrolle der Exekutive.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <ul>
+                    <li><span class="highlight">Wahlrecht:</span> <strong>Reichstag:</strong> Allgemeines, gleiches, direktes, geheimes Männerwahlrecht ab 25 Jahren (ohne Frauen). <strong>Preußischer Landtag:</strong> Ungleiches Dreiklassenwahlrecht nach Steueraufkommen sichert konservative Dominanz.</li>
+                </ul>
+
+                <h3>Demokratische vs. autoritäre Elemente</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Demokratische / moderne Elemente</th>
+                            <th>Autoritäre / obrigkeitsstaatliche Elemente</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                • Allgemeines, gleiches Männerwahlrecht ab 25 (Reichstag)<br>
+                                • Mitgesetzgebung &amp; Budgetrecht des Reichstags<br>
+                                • Entstehung von Massenparteien, Rechtsstaatlichkeit<br>
+                                • Föderalismus (25 Bundesstaaten)
+                            </td>
+                            <td>
+                                • Exekutive (Kaiser/Kanzler) dem Reichstag nicht verantwortlich<br>
+                                • Kein Grundrechtskatalog, kein Frauenwahlrecht, preuß. Dreiklassenwahlrecht<br>
+                                • Kaiserlicher Oberbefehl über Militär („Staat im Staate“)<br>
+                                • Preußische Hegemonie (Personalunion, Vetorecht im Bundesrat)
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[3. Reichseinigung 1861–1871 · 4. Reichsverfassung 1871]</span>
+                <span>Olga V.</span>
+                <span>Seite 2</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 3: 5. BISMARCK & INNENPOLITIK
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-3">
+                <h2 id="sec-5">5. Bismarck &amp; Innenpolitik</h2>
+                <ul>
+                    <li><span class="highlight">Zentrale Ziele:</span> Sicherung der Reichseinheit und Erhalt der monarchisch-konservativen Herrschaft · Bekämpfung vermeintlicher „innerer Reichsfeinde“ (Katholiken, Sozialdemokraten, nationale Minderheiten).</li>
+                </ul>
+
+                <h3>Kernbereiche der Innenpolitik</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Handlungsfeld</th>
+                            <th>Motive &amp; Ziele</th>
+                            <th>Maßnahmen &amp; Ergebnis</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Kulturkampf</span> (1871–1878/87)</td>
+                            <td>Eindämmung von Einfluss der katholischen Kirche &amp; Zentrumspartei.</td>
+                            <td>Staatliche Schulaufsicht, Zivilehe, Kanzelparagraph; Kirche verliert Macht, Zentrum politisch gestärkt.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Sozialistengesetze</span> (1878–1890)</td>
+                            <td>Bekämpfung der Arbeiterbewegung/SPD („Peitsche“); Angst vor Revolution.</td>
+                            <td>Verbot sozialistischer Vereine, Zeitungen, Versammlungen; Mandate bleiben legal &rarr; stärkt SPD langfristig.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Sozialversicherungen</span> (Soziale Frage)</td>
+                            <td>Antwort auf Soziale Frage (Massenarmut/Pauperismus, fehlende Absicherung); Bindung an Staat („Zuckerbrot“), Wehrfähigkeit.</td>
+                            <td><strong>1883</strong> Kranken-, <strong>1884</strong> Unfall-, <strong>1889</strong> Invaliden- &amp; Altersversicherung; Einschränkung Kinderarbeit, Arbeitsschutzgesetze.</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Weitere Lösungsansätze zur Sozialen Frage (Kontext)</h3>
+                <ul>
+                    <li><span class="highlight">Unternehmer (Krupp):</span> Betriebliche Krankenkassen, Werkswohnungen, Schulen (Fürsorge &amp; Produktivität).</li>
+                    <li><span class="highlight">Kirchen (Papst Leo):</span> Karitative Fürsorge (Caritas), Gesellenvereine, Ablehnung von Klassenkampf.</li>
+                    <li><span class="highlight">Gewerkschaften &amp; Arbeiterparteien (ADAV 1863, SDAP 1869, SAP 1875):</span> Streiks, Tarifverträge, Kampf um politische Mitbestimmung.</li>
+                </ul>
+
+                <h3>Leistungen vs. Kritikpunkte („Bismarck-Dilemma“)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Leistungen (Pro)</th>
+                            <th>Kritikpunkte (Contra)</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                • Vollendung des deutschen Nationalstaats (1871)<br>
+                                • Begründer des modernen Sozialstaats (Sozialversicherungen)<br>
+                                • Zurückdrängung kirchlicher Macht (Säkularisierung)<br>
+                                • Friedenssichernde Bündnispolitik nach 1871
+                            </td>
+                            <td>
+                                • Bekämpfung demokratischer Bestrebungen, Obrigkeitsstaat<br>
+                                • Ausgrenzung von Katholiken, SPD, Minderheiten (Gesellschaftsspaltung)<br>
+                                • Gewalt &amp; Einigungskriege statt Diplomatie<br>
+                                • Ausschluss Österreichs; keine echte politische Integration der Arbeiter
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="merk-box">
+                    <span class="merk-box-title">Wichtige Fakten-Checks (Stolpersteine vermeiden!)</span>
+                    <ul>
+                        <li><span class="highlight">Jahreszahlen:</span> Revolution <strong>1848</strong> · Einigungskriege <strong>1864</strong>, <strong>1866</strong> und <strong>1870/71</strong> · erste Arbeiterpartei (ADAV) <strong>1863</strong> · Unfallversicherung <strong>1884</strong>.</li>
+                        <li><span class="highlight">Herrschernamen:</span> Deutscher Kaiser 1871 wurde <strong>Wilhelm I.</strong> (nicht „Friedrich Wilhelm I.“); <strong>Friedrich Wilhelm IV.</strong> war sein Bruder, der 1849 die Kaiserkrone ablehnte.</li>
+                        <li><span class="highlight">Wahlrecht:</span> Im <strong>Reichstag</strong> galt das gleiche Männerwahlrecht; das nach Steuerkraft abgestufte <strong>Dreiklassenwahlrecht</strong> galt nur im preußischen Landtag.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[5. Bismarck &amp; Innenpolitik]</span>
+                <span>Olga V.</span>
+                <span>Seite 3</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 4: 6. HISTORISCHE ERÖRTERUNG MIT TEXTQUELLE (AFB III)
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-4">
+                <h2 id="sec-6">6. Aufbau: Historische Erörterung mit Textquelle (AFB III)</h2>
+                <ol>
+                    <li><span class="highlight">Einleitung (Kontext &amp; Leitfrage):</span>
+                        <ul>
+                            <li>Kurze Hinführung zur historischen Problemstellung bzw. Streitfrage.</li>
+                            <li>Formale Kurzvorstellung der Textquelle (Autor, Jahr, Textsorte, Kontext) und Zuspitzung ihrer Kernthese.</li>
+                            <li>Formulierung der zentralen Erörterungsfrage (Leitfrage).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Knappe Analyse &amp; Einordnung der Textquelle:</span>
+                        <ul>
+                            <li>Zentrale Argumente der Quelle strukturiert herausarbeiten (indirekte Rede/Konjunktiv, nicht abschreiben).</li>
+                            <li>Perspektive/Standortgebundenheit des Autors benennen und in den historischen Kontext einordnen.</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Hauptteil: Abwägung nach dem Sanduhrprinzip:</span>
+                        <ul>
+                            <li><strong>Gegenposition</strong> (meist die weniger überzeugende Seite bzw. kritische Prüfung der Quelle): Vom stärksten zum mittelstarken Argument absteigend; konkrete Fachbegriffe und Fakten als Belege.</li>
+                            <li><strong>Wendepunkt / Überleitung:</strong> Gewichtender Übergang (Argumente der Gegenseite relativieren oder entkräften).</li>
+                            <li><strong>Eigene Position:</strong> Vom mittelstarken zum stärksten (durchschlagenden) Argument aufsteigend; direkte Auseinandersetzung mit der Quellenposition.</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Schluss: Synthese, Sach- und Werturteil:</span>
+                        <ul>
+                            <li><span class="highlight">Sachurteil (beurteilen):</span> Abwägendes Ergebnis anhand expliziter historischer Kriterien im Kontext der damaligen Zeit (z. B. Realisierbarkeit, Stabilität, zeitgenössische Maßstäbe).</li>
+                            <li><span class="highlight">Werturteil (bewerten):</span> Eigene Stellungnahme unter Offenlegung heutiger Wertmaßstäbe (z. B. Demokratie, Menschenrechte, Erinnerungskultur).</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3>Wichtigste Formulierungshilfen</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Schritt</th>
+                            <th>Kurze Satzanfänge (je 2 Varianten)</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Textquellen-Einbindung</span></td>
+                            <td>
+                                • <em>„[Autor] vertritt in seiner Quelle von [Jahr] die These, dass …“</em><br>
+                                • <em>„Diese Argumentation überzeugt insofern / greift jedoch zu kurz, als historisch …“</em>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Abwägung (Sanduhrprinzip)</span></td>
+                            <td>
+                                • <em>„Zwar spricht für diese Sichtweise, dass …, doch wiegt demgegenüber schwerer, dass …“</em><br>
+                                • <em>„Entscheidend gegen diese Position spricht jedoch …, wie am Beispiel … deutlich wird.“</em>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Urteilsbildung (Sach- &amp; Werturteil)</span></td>
+                            <td>
+                                • <em>„Gemessen an den Maßstäben des 19. Jahrhunderts lässt sich festhalten, dass …“</em> (Sachurteil)<br>
+                                • <em>„Aus heutiger demokratischer Perspektive ist jedoch kritisch zu bewerten, dass …“</em> (Werturteil)
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[6. Historische Erörterung mit Textquelle (AFB III)]</span>
+                <span>Olga V.</span>
+                <span>Seite 4</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 5: 7. PRO- & CONTRA-TABELLEN ZU DEN 3 TOP-ERÖRTERUNGSFRAGEN
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-5">
+                <h2 id="sec-7">7. Pro- &amp; Contra-Tabellen zu den 3 Top-Erörterungsfragen</h2>
+
+                <h3>Frage 1: War die Reichseinigung 1871 eine „nachgeholte Modernisierung“ oder eine „Revolution von oben“?</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Pro: „Nachgeholte Modernisierung“</th>
+                            <th>Contra: „Revolution von oben“ / Defizite</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Nationalstaatsbildung:</span> Kleindeutscher Staat (1871) überwindet territoriale Zersplitterung.</td>
+                            <td><span class="warn">Machtpolitik statt Volkssouveränität:</span> Einigung durch Fürsten &amp; 3 Kriege (1864–1871).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Wirtschafts- &amp; Rechtsraum:</span> Einheitlicher Binnenmarkt, Hochindustrialisierung, Rechtsstaatlichkeit.</td>
+                            <td><span class="warn">Obrigkeitsstaat:</span> Kaiser &amp; Kanzler dem Reichstag nicht verantwortlich; kein Grundrechtskatalog.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Politischer Fortschritt:</span> Allgemeines, gleiches Männerwahlrecht (Reichstag), Massenparteien.</td>
+                            <td><span class="warn">Preußische Hegemonie:</span> 17/58 Bundesratsstimmen (Veto), preuß. Dreiklassenwahlrecht, Militärdominanz.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Sozialstaat &amp; Säkularisierung:</span> Sozialversicherungen (1883–1889), Zivilehe/Schulaufsicht (Kulturkampf).</td>
+                            <td><span class="warn">Innere Ausgrenzung:</span> Kampf gegen „Reichsfeinde“ (Sozialistengesetze 1878, Katholiken, Minderheiten).</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Frage 2: War die Revolution 1848/49 ein völliges Scheitern oder ein wichtiger Schritt zur Demokratie?</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Pro: Völliges Scheitern (kurzfristig)</th>
+                            <th>Contra: Wichtiger Demokratieschritt (langfristig)</th>
+                        </tr>
+                        <tr>
+                            <td><span class="warn">Hauptziele verfehlt:</span> Weder Nationalstaat noch Reichsverfassung umgesetzt.</td>
+                            <td><span class="highlight">Paulskirchenverfassung (1849):</span> Erster deutscher Grundrechtskatalog &amp; allgemeines Männerwahlrecht.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="warn">Fehlende Machtmittel:</span> Kein eigenes Heer/Verwaltung; Uneinigkeit über Staatsform &amp; Staatsgebiet.</td>
+                            <td><span class="highlight">Parlamentarismuserfahrung:</span> Erstes gesamtdeutsches Parlament; Entstehung politischer Parteien.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="warn">Ablehnung der Kaiserkrone:</span> Friedrich Wilhelm IV. (Preußen) verweigert Krone (April 1849).</td>
+                            <td><span class="highlight">Gesellschaftlicher Wandel:</span> Endgültiges Ende feudaler Bauernlasten (Bauernbefreiung).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="warn">Siegreiche Gegenrevolution:</span> Militärische Niederschlagung (v. a. Preußen) &amp; fürstliche Reaktionsära.</td>
+                            <td><span class="highlight">Verfassungsvorbild:</span> Demokratische Grundlage für Weimarer Republik (1919) &amp; Grundgesetz (1949).</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Frage 3: Wie ist Bismarck historisch zu bewerten (großer Staatsmann vs. Demokratiegegner / Erinnerungskultur)?</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Pro: Großer Staatsmann / Würdigung</th>
+                            <th>Contra: Demokratiegegner / Kritik</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Vollender der Einheit:</span> Schafft 1871 kleindeutschen Nationalstaat durch geschickte Realpolitik.</td>
+                            <td><span class="warn">Kriegs- &amp; Gewaltpolitik:</span> „Eisen und Blut“, manipulierte Emser Depesche (1870) statt Diplomatie.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Vater des Sozialstaats:</span> Kranken- (1883), Unfall- (1884), Altersversicherung (1889) lindern Soziale Frage.</td>
+                            <td><span class="warn">Verfassungsbruch &amp; Autoritarismus:</span> Lückentheorie (1862), Blockade echter Parlamentarisierung.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Friedenssicherung nach 1871:</span> Milder Frieden mit Österreich (1866); stabilisierende Bündnispolitik.</td>
+                            <td><span class="warn">Gesellschaftsspaltung:</span> Sozialistengesetze (1878), Kulturkampf, Ausgrenzung von Minderheiten.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Erinnerungskultur:</span> Historische Bedeutung anerkennen; Umbenennung (z. B. Schule) droht Geschichtsvergessenheit &rarr; kritisch kontextualisieren.</td>
+                            <td><span class="warn">Erinnerungskultur &amp; Werte:</span> Kein moralisches/demokratisches Vorbild; NS-belastete Namensgebungen (z. B. 1938) &rarr; reflektierte Distanz statt Ehrung.</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[7. Pro- &amp; Contra-Tabellen zu den 3 Top-Erörterungsfragen]</span>
+                <span>Olga V.</span>
+                <span>Seite 5</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const body = document.body;
+        const btnPlakat = document.getElementById('btn-plakat');
+        const btnDruck = document.getElementById('btn-druck');
+        const btnPrint = document.getElementById('btn-print');
+        const btnInhalt = document.getElementById('btn-inhalt');
+        const dropdown = document.getElementById('toc-dropdown');
+
+        btnPlakat.addEventListener('click', () => { body.classList.remove('print-mode'); btnPlakat.classList.add('active'); btnDruck.classList.remove('active'); });
+        btnDruck.addEventListener('click', () => { body.classList.add('print-mode'); btnDruck.classList.add('active'); btnPlakat.classList.remove('active'); });
+        btnPrint.addEventListener('click', () => { window.print(); });
+
+        btnInhalt.addEventListener('click', (e) => { e.stopPropagation(); dropdown.parentElement.classList.toggle('show'); });
+        document.addEventListener('click', (e) => { if (!dropdown.contains(e.target) && e.target !== btnInhalt) dropdown.parentElement.classList.remove('show'); });
+
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        if (btnFullscreen) {
+            btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => { console.error(err); });
+                    btnFullscreen.textContent = 'Vollbild beenden';
+                } else {
+                    if (document.exitFullscreen) { document.exitFullscreen(); btnFullscreen.textContent = 'Vollbild'; }
+                }
+            });
+        }
+
+        document.querySelectorAll('h1[id], h2[id]').forEach(heading => {
+            const item = document.createElement('a');
+            item.className = 'dropdown-item';
+            if (heading.tagName === 'H2') item.style.paddingLeft = '20px';
+
+            item.textContent = heading.textContent;
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdown.parentElement.classList.remove('show');
+                const topPosition = heading.getBoundingClientRect().top + window.scrollY - 80;
+                window.scrollTo({ top: topPosition, behavior: 'smooth' });
+            });
+            dropdown.appendChild(item);
+        });
+    </script>
+    <script src="../pdf-export.js"></script>
+</body>
+</html>

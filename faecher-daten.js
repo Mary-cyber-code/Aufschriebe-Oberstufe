@@ -191,7 +191,14 @@ const subjectData = {
     section: "gk",
     type: "GK",
     accent: "mauve",
-    categories: []
+    categories: [
+      {
+        name: "J1",
+        topics: [
+          { title: "Nation, Revolution 1848/49, Reichsgründung & Bismarck", link: "geschichte/nation-revolution-kaiserreich.html" }
+        ]
+      }
+    ]
   },
 
   geographie: {
