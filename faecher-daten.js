@@ -76,7 +76,8 @@ const subjectData = {
       {
         name: "J1",
         topics: [
-          { title: "Chemische Energetik", link: "chemie/chemische-energetik.html" }
+          { title: "Chemische Energetik", link: "chemie/chemische-energetik.html" },
+          { title: "Entropie, Freie Enthalpie & Fette", link: "chemie/entropie-freie-enthalpie-fette.html" }
         ]
       }
     ]

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemie LK (J1): Entropie S, Freie Enthalpie G &amp; Fette</title>
+    <!-- MathJax für LaTeX-Formeln -->
+    <script>
+        MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --paper-white: #F8F6F1;
+            --paper-cream: #FDFCF8;
+            --text-primary: #2D3A2E;
+            --text-secondary: #5A6B5C;
+            --gold: #C9A96E;
+            --gold-soft: rgba(201, 169, 110, 0.14);
+            --forest: #3A5A3F;
+            --forest-soft: rgba(58, 90, 63, 0.07);
+            --crimson: #9E3B2E;
+            --nav-bg: rgba(248, 246, 241, 0.95);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--paper-white);
+            color: var(--text-primary);
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.58;
+            padding-top: 70px;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 0.45rem; }
+        h1 { font-size: 2.05rem; text-align: center; margin-bottom: 1.3rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.8rem; }
+        h2 { font-size: 1.55rem; margin-top: 1.15rem; border-bottom: 1px solid rgba(201, 169, 110, 0.4); padding-bottom: 0.28rem; }
+        h2:first-of-type { margin-top: 0.2rem; }
+        h3 { font-size: 1.16rem; margin-top: 0.85rem; color: var(--text-primary); }
+
+        p { margin-bottom: 0.7rem; }
+        ul, ol { margin-bottom: 0.85rem; padding-left: 1.7rem; }
+        li { margin-bottom: 0.34rem; }
+
+        .highlight { color: var(--forest); font-weight: 600; }
+        .warn { color: var(--crimson); font-weight: 600; }
+
+        sub, sup { line-height: 0; vertical-align: baseline; font-size: 0.78em; }
+        sub { position: relative; top: 0.28em; }
+        sup { position: relative; top: -0.32em; }
+
+        mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.4em 0 !important; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; background-color: var(--nav-bg); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; justify-content: center; align-items: center; padding: 14px 18px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); border-bottom: 1px solid var(--gold);
+        }
+        .nav-group { display: flex; gap: 13px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .nav-btn {
+            background: transparent; border: 1px solid var(--forest); color: var(--forest); padding: 7px 14px;
+            font-family: 'Raleway', sans-serif; font-weight: 500; font-size: 0.88rem; cursor: pointer; border-radius: 4px;
+            transition: all 0.25s ease; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--forest); color: var(--paper-white); }
+        .nav-btn.gold { border-color: var(--gold); color: var(--text-primary); }
+        .nav-btn.gold:hover { background: var(--gold); color: #fff; }
+
+        /* Dropdown */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none; position: absolute; background-color: var(--paper-cream); min-width: 295px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1); border: 1px solid var(--gold); border-radius: 4px;
+            z-index: 1; top: 100%; left: 0; margin-top: 5px; max-height: 72vh; overflow-y: auto;
+        }
+        .dropdown.show .dropdown-content { display: block; }
+        .dropdown-item {
+            color: var(--text-primary); padding: 10px 15px; text-decoration: none; display: block; cursor: pointer;
+            font-family: 'Raleway', sans-serif; font-size: 0.88rem; border-bottom: 1px solid rgba(201, 169, 110, 0.12); transition: background 0.2s;
+        }
+        .dropdown-item:hover { background-color: rgba(201, 169, 110, 0.12); color: var(--forest); }
+        .dropdown-item:last-child { border-bottom: none; }
+
+        /* Container & Plakat-Modus (2-Spalten-Kartenraster) */
+        .content-wrapper { margin: 0 auto; transition: all 0.3s ease; }
+        body:not(.print-mode) .content-wrapper { max-width: 1500px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+        body:not(.print-mode) .page { display: contents; }
+        body:not(.print-mode) .page-footer { display: none !important; }
+        body:not(.print-mode) .card {
+            background: var(--paper-cream); border: 1px solid var(--gold); border-radius: 8px; padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); flex: 1 1 620px; max-width: 100%;
+        }
+
+        /* Grafik-Boxen für Skizzen */
+        .graphic-box {
+            background: #fff; border: 1px solid rgba(201, 169, 110, 0.45); border-radius: 7px;
+            padding: 10px 14px; margin: 0.65rem 0 0.95rem; display: flex; flex-direction: column; align-items: center;
+        }
+        .graphic-title {
+            font-family: 'Playfair Display', serif; font-weight: 700; color: var(--forest);
+            font-size: 0.95rem; margin-bottom: 6px; text-align: center; width: 100%;
+        }
+        .graphic-svg { width: 100%; max-width: 720px; height: auto; display: block; }
+
+        /* Merkbox */
+        .merk-box {
+            background: #FFFDF8; border: 1px solid var(--gold); border-left: 4px solid var(--forest);
+            border-radius: 6px; padding: 10px 14px; margin: 0.6rem 0 0.85rem;
+        }
+        .merk-box-title {
+            display: block; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--forest);
+            font-size: 0.98rem; margin-bottom: 4px;
+        }
+
+        /* Tabellen */
+        .table-wrapper { overflow-x: auto; margin-bottom: 1.05rem; border-radius: 4px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.02); border: 1px solid rgba(201, 169, 110, 0.28); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 7px 11px; text-align: left; border-bottom: 1px solid rgba(45, 58, 46, 0.1); vertical-align: top; }
+        th { background-color: rgba(58, 90, 63, 0.06); color: var(--forest); font-family: 'Playfair Display', serif; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Druck-Modus (A4) */
+        body.print-mode { background-color: #E2E2E2; padding-top: 86px; font-size: 0.76rem; line-height: 1.32; }
+        body.print-mode h1 { font-size: 1.45rem; margin-bottom: 0.65rem; padding-bottom: 0.3rem; }
+        body.print-mode h2 { font-size: 1.12rem; margin-top: 0.55rem; padding-bottom: 0.14rem; }
+        body.print-mode h3 { font-size: 0.94rem; margin-top: 0.42rem; margin-bottom: 0.16rem; }
+        body.print-mode p, body.print-mode ul, body.print-mode ol { margin-bottom: 0.42rem; }
+        body.print-mode li { margin-bottom: 0.14rem; }
+        body.print-mode th, body.print-mode td { padding: 4px 7px; font-size: 0.71rem; }
+        body.print-mode .merk-box { padding: 6px 10px; margin: 0.32rem 0 0.45rem; }
+        body.print-mode .graphic-box { padding: 5px 8px; margin: 0.3rem 0 0.45rem; }
+        body.print-mode .graphic-title { font-size: 0.78rem; margin-bottom: 3px; }
+        body.print-mode .graphic-svg { max-height: 145px; width: auto; max-width: 100%; }
+
+        body.print-mode .content-wrapper { max-width: none; padding: 0; display: block; }
+        body.print-mode .page {
+            width: 210mm; height: auto; min-height: 297mm; padding: 10mm 12mm; margin: 0 auto 18mm auto; background: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: visible; break-after: page;
+        }
+        body.print-mode .card { background: transparent; border: none; padding: 0; box-shadow: none; margin-bottom: 0; }
+
+        .page-footer {
+            margin-top: auto; border-top: 1px solid var(--gold); padding-top: 8px;
+            display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-secondary); font-family: 'Playfair Display', serif;
+        }
+
+        @media (max-width: 768px) {
+            #btn-fullscreen { display: none !important; }
+            body { padding-top: 86px; }
+            .nav-group { gap: 7px; }
+            .nav-btn { padding: 5px 9px; font-size: 0.78rem; }
+            nav { padding: 9px; }
+            body:not(.print-mode) .card { padding: 17px 15px; }
+        }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            nav { display: none !important; }
+        }
+
+        /* PC-Modus */
+        @media screen and (min-width: 1200px) {
+            html:not(:has(body.print-mode)) { font-size: 17px; }
+            body:not(.print-mode) { font-weight: 500; line-height: 1.62; --text-secondary: #4A5A4C; }
+            body:not(.print-mode) h1, body:not(.print-mode) h2, body:not(.print-mode) h3, body:not(.print-mode) .highlight { font-weight: 700; }
+            body:not(.print-mode) .card { border-width: 1.5px; padding: 30px 34px; box-shadow: 0 6px 22px rgba(45, 58, 46, 0.07); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-group">
+            <a href="../index.html" class="nav-btn">← Journal</a>
+            <div class="dropdown">
+                <button type="button" class="nav-btn" id="btn-inhalt">Inhalt ▼</button>
+                <div class="dropdown-content" id="toc-dropdown"></div>
+            </div>
+            <button type="button" class="nav-btn" id="btn-fullscreen">Vollbild</button>
+            <button type="button" class="nav-btn active" id="btn-plakat">Plakat-Modus</button>
+            <button type="button" class="nav-btn" id="btn-druck">Druck-Modus (A4)</button>
+            <button type="button" class="nav-btn gold" id="btn-save-pdf">📄 Als PDF speichern</button>
+            <button type="button" class="nav-btn" id="btn-print">🖨️ Drucken</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper" id="content">
+
+        <!-- ============================================================
+             SEITE 1: 1. ENTROPIE S
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-1">
+                <h1 id="sec-titel">Entropie $S$, Freie Enthalpie $G$ &amp; Fette<br><small style="font-size: 0.58em; font-weight: normal;">(Chemie LK · J1)</small></h1>
+
+                <h2 id="sec-1">1. Entropie $S$</h2>
+
+                <h3>A) Spontane Reaktionen &amp; Einführungsbeispiele</h3>
+                <ul>
+                    <li><span class="highlight">Definition:</span> Physikalische Vorgänge und chemische Reaktionen, die bei einer bestimmten Temperatur ohne äußere Einwirkungen freiwillig ablaufen, sind <span class="highlight">spontan</span>. Dabei spielt die Reaktionsgeschwindigkeit keine Rolle ($\text{spontan} \neq \text{schnell}$).</li>
+                    <li><span class="highlight">Beispiele:</span> Rosten von Eisen (langsame Reaktion) · Verdünnung von Kaliumpermanganat / selbstständige Diffusion (physikalischer Vorgang) · Spontane Verbrennung (z. B. Lappen mit Leinöl).</li>
+                    <li><span class="highlight">Energiebetrachtung:</span> Endotherm ($\Delta_r H &gt; 0$): System nimmt Wärmeenergie auf $\rightarrow$ Umgebung kühlt ab · Exotherm ($\Delta_r H &lt; 0$): System gibt Wärmeenergie ab $\rightarrow$ Umgebung erwärmt sich. $\Rightarrow$ Sowohl exotherme als auch endotherme Reaktionen können spontan ablaufen. Die Enthalpie allein entscheidet nicht über die Spontaneität.</li>
+                    <li><span class="highlight">Versuch 1 – Bariumhydroxid-Octahydrat und Ammoniumthiocyanat:</span>
+                        $$\text{Ba(OH)}_2 \cdot 8\,\text{H}_2\text{O (s)} + 2\,\text{NH}_4\text{SCN (s)} \longrightarrow \text{Ba(SCN)}_2 + 2\,\text{NH}_3\text{ (g)}\uparrow + 10\,\text{H}_2\text{O (l)} \qquad (\Delta H &gt; 0)$$
+                        (Beteiligte Ionen/Stoffe: $\text{Ba}^{2+}/\text{OH}^-$, $\text{NH}_4^+$/Thiocyanat, entstehendes Ammoniakgas $\text{NH}_3$).</li>
+                    <li><span class="highlight">Versuch 2 – Verdunsten von Pentan:</span> $\text{C}_5\text{H}_{12}\text{ (l)} \rightarrow \text{C}_5\text{H}_{12}\text{ (g)}$ ist ein endothermer Vorgang: Um die zwischenmolekularen Kräfte zu überwinden, wird der Umgebung Wärmeenergie entzogen, wodurch die Temperatur sinkt.</li>
+                    <li><span class="highlight">Gemeinsame Auswertung:</span> Obwohl beide Vorgänge endotherm sind, laufen sie spontan ab, weil die <span class="highlight">Unordnung zunimmt</span>: Im ersten Versuch steigt die Teilchenanzahl und es entstehen Flüssigkeit und Gas aus Feststoffen; beim Pentan gehen die Moleküle vom flüssigen in den beweglicheren gasförmigen Zustand über.</li>
+                </ul>
+
+                <!-- SVG 1: Versuch Ba(OH)2·8H2O + NH4SCN + System/Umgebung -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Spontaner endothermer Versuch &amp; Abgrenzung System / Umgebung</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg" aria-label="Versuch Bariumhydroxid-Octahydrat mit Ammoniumthiocyanat sowie Schema System und Umgebung">
+                        <rect x="0" y="0" width="720" height="175" rx="6" fill="#FDFCF8"/>
+                        <!-- Versuch links -->
+                        <text x="235" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.2" font-weight="700" fill="#3A5A3F">Versuch: Ba(OH)₂·8 H₂O + 2 NH₄SCN (ΔH &gt; 0)</text>
+                        <!-- Schritt A -->
+                        <path d="M 62 46 L 62 128 A 24 10 0 0 0 130 128 L 130 46" fill="#fff" stroke="#2D3A2E" stroke-width="2"/>
+                        <path d="M 66 108 Q 96 98 126 108 L 126 126 A 22 8 0 0 1 66 126 Z" fill="#E8EFE9" stroke="#5A6B5C"/>
+                        <circle cx="80" cy="116" r="2.2" fill="#3A5A3F"/><circle cx="96" cy="113" r="2.2" fill="#C9A96E"/><circle cx="110" cy="118" r="2.2" fill="#3A5A3F"/>
+                        <text x="96" y="152" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">(A) 2 Feststoffe (s)</text>
+                        <!-- Pfeil -->
+                        <line x1="146" y1="88" x2="218" y2="88" stroke="#3A5A3F" stroke-width="2.2"/><polygon points="222,88 214,84 214,92" fill="#3A5A3F"/>
+                        <text x="182" y="79" text-anchor="middle" font-family="Raleway" font-size="8.5" font-weight="700" fill="#3A5A3F">Schütteln</text>
+                        <!-- Schritt B -->
+                        <path d="M 244 46 L 244 128 A 24 10 0 0 0 312 128 L 312 46" fill="#fff" stroke="#2D3A2E" stroke-width="2"/>
+                        <path d="M 247 92 L 309 92 L 309 126 A 22 8 0 0 1 247 126 Z" fill="#EBF4FB" stroke="#2B6CB0"/>
+                        <!-- Thermometer / Kälte -->
+                        <text x="348" y="102" font-family="Raleway" font-size="9" font-weight="700" fill="#2B6CB0">T sinkt stark!</text>
+                        <text x="348" y="114" font-family="Raleway" font-size="8.3" fill="#5A6B5C">(verflüssigt sich)</text>
+                        <!-- NH3 + blaues Indikatorpapier -->
+                        <line x1="278" y1="88" x2="278" y2="52" stroke="#9E3B2E" stroke-width="1.8" stroke-dasharray="3,2"/><polygon points="278,48 274,55 282,55" fill="#9E3B2E"/>
+                        <rect x="250" y="28" width="56" height="14" rx="2" fill="#2B6CB0"/>
+                        <text x="314" y="39" font-family="Raleway" font-size="8.4" font-weight="700" fill="#2B6CB0">Indikatorpapier blau (NH₃↑)</text>
+                        <text x="278" y="152" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2B6CB0">(B) Flüssigkeit + Gas</text>
+
+                        <line x1="464" y1="14" x2="464" y2="164" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- System & Umgebung rechts -->
+                        <text x="592" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11.2" font-weight="700" fill="#3A5A3F">System &amp; Umgebung</text>
+                        <rect x="492" y="32" width="200" height="122" rx="10" fill="#FAF8F3" stroke="#C9A96E" stroke-width="1.8" stroke-dasharray="5,3"/>
+                        <text x="592" y="50" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#8C6214">UMGEBUNG (ΔS_Umg)</text>
+                        <rect x="536" y="64" width="112" height="58" rx="8" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <text x="592" y="90" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">SYSTEM</text>
+                        <text x="592" y="105" text-anchor="middle" font-family="Raleway" font-size="8.5" fill="#2D3A2E">(ΔS_System)</text>
+                        <text x="592" y="144" text-anchor="middle" font-family="Raleway" font-size="8.6" font-weight="700" fill="#3A5A3F">spontan: ΔS_ges = ΔS_Sys + ΔS_Umg &gt; 0</text>
+                    </svg>
+                </div>
+
+                <h3>B) Begriff der Entropie ($S$), Boltzmann &amp; Hauptsätze</h3>
+                <ul>
+                    <li><span class="highlight">Definition:</span> Das Maß der Unordnung eines Systems heißt <span class="highlight">Entropie</span> (Formelzeichen: $S$, Einheit: $\frac{\text{J}}{\text{K}}$; für molare Tabellenwerte $S_m^\circ$ in $\frac{\text{J}}{\text{K} \cdot \text{mol}}$).</li>
+                    <li><span class="highlight">Die Ordnung wird geringer (Entropie $S$ nimmt zu), wenn ...</span>
+                        <ol>
+                            <li>der Aggregatzustand wechselt: $\text{fest (s)} \rightarrow \text{flüssig (l)} \rightarrow \text{gasförmig (g)}$</li>
+                            <li>die Teilchenanzahl zunimmt (besonders bei Gasen)</li>
+                            <li>das Volumen zunimmt</li>
+                            <li>unterschiedliche Teilchen vermischt werden</li>
+                            <li>die Temperatur steigt</li>
+                            <li>es zu einem Temperatur-, Druck- oder Konzentrationsausgleich kommt</li>
+                        </ol>
+                    </li>
+                    <li><span class="highlight">Boltzmann-Gleichung (1877):</span> Zusammenhang zwischen der Anzahl der <span class="highlight">Realisierungsmöglichkeiten $W$</span> (auf wie viele verschiedene Arten sich Teilchen und ihre Energie im Raum anordnen können, sodass von außen derselbe Zustand entsteht; mehr Platz/Bewegungsfreiheit $\implies$ größeres $W$ und $S$) und der Entropie $S$:
+                        $$S = k \cdot \ln W \qquad \text{mit } k = 1{,}38 \cdot 10^{-23}\,\frac{\text{J}}{\text{K}} \text{ (Boltzmann-Konstante)}$$</li>
+                    <li><span class="highlight">Gesamtentropie &amp; 2. Hauptsatz der Thermodynamik:</span> $\Delta S_{\text{ges}} = \Delta S_{\text{System}} + \Delta S_{\text{Umgebung}}$. Spontaner Vorgang: $\Delta S_{\text{gesamt}} &gt; 0$ · Gleichgewicht (reversibel): $\Delta S_{\text{gesamt}} = 0$. <span class="highlight">2. Hauptsatz:</span> Die Gesamtentropie eines Systems und seiner Umgebung kann nicht abnehmen – sie bleibt entweder gleich oder nimmt zu ($\Delta S_{\text{gesamt}} \ge 0$).</li>
+                    <li><span class="highlight">3. Hauptsatz der Thermodynamik:</span> Am absoluten Nullpunkt ($T = 0\,\text{K}$) ist die Entropie eines idealen Reinstoffs null, da jedes Teilchen fest auf seinem Gitterplatz sitzt und es nur eine einzige Anordnungsmöglichkeit gibt ($W = 1 \Rightarrow \ln 1 = 0 \Rightarrow S = 0$).</li>
+                </ul>
+
+                <h3>C) Entropieänderung durch Wärmezufuhr &amp; Standardentropie</h3>
+                <ul>
+                    <li><span class="highlight">Wärmezufuhr und Temperatur</span> ($0\,\text{K} = -273{,}15\,^\circ\text{C}$, also $0\,^\circ\text{C} = 273{,}15\,\text{K}$):
+                        $$\Delta S_{\text{System}} = \frac{Q}{T} \qquad \text{bzw. für die Umgebung bei Reaktionen: } \Delta S_{\text{Umgebung}} = \frac{-Q}{T} = \frac{-\Delta_r H}{T}$$</li>
+                    <li><span class="highlight">Molare Standardentropie ($S_m^\circ$) &amp; Standardreaktionsentropie ($\Delta_r S^\circ$):</span> Alle Stoffe – auch Elemente – besitzen bei Standardbedingungen eine positive molare Standardentropie $S_m^\circ$ in $\frac{\text{J}}{\text{K} \cdot \text{mol}}$:
+                        $$\Delta_r S^\circ = \sum n \cdot S_m^\circ(\text{Produkte}) - \sum n \cdot S_m^\circ(\text{Edukte})$$</li>
+                </ul>
+            </div>
+            <div class="page-footer">
+                <span>[1. Entropie S]</span>
+                <span>Olga V.</span>
+                <span>Seite 1</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 2: 2. FREIE ENTHALPIE G, GLEICHGEWICHT & METASTABILE SYSTEME
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-2">
+                <h2 id="sec-2">2. Freie Enthalpie $G$, Gleichgewicht &amp; Katalyse</h2>
+
+                <h3>A) Wiederholung: Reaktionsenthalpie ($\Delta_r H$)</h3>
+                <ul>
+                    <li><span class="highlight">Definition &amp; Vorzeichen:</span> $\Delta_r H = H_{\text{Produkte}} - H_{\text{Edukte}}$ (in $\text{kJ}$ bzw. molar $\Delta_r H_m$ in $\frac{\text{kJ}}{\text{mol}}$): $\Delta_r H &lt; 0$ (exotherm $\rightarrow$ Umgebung erwärmt sich), $\Delta_r H &gt; 0$ (endotherm $\rightarrow$ Umgebung kühlt ab). Zusammenhang zur Umgebungswärme: $Q_{\text{Umgebung}} = -\Delta_r H \implies \Delta S_{\text{Umgebung}} = \frac{-\Delta_r H}{T}$.</li>
+                    <li><span class="highlight">Satz von Hess &amp; Phasenübergänge:</span> $\Delta_r H^\circ = \sum n \cdot \Delta_f H_m^\circ(\text{Produkte}) - \sum n \cdot \Delta_f H_m^\circ(\text{Edukte})$ &nbsp;|&nbsp; Phasenübergänge: $Q = n \cdot \Delta_{\text{vap/fus}} H_m$.</li>
+                </ul>
+
+                <h3>B) Die freie Enthalpie ($G$) &amp; Gibbs-Helmholtz-Gleichung</h3>
+                <ul>
+                    <li><span class="highlight">Grundidee &amp; Gibbs-Helmholtz-Gleichung:</span> Vereint das Streben nach Energieminimum ($\Delta_r H$) und Entropiemaximum ($\Delta_r S$) bei konstantem Druck und konstanter Temperatur:
+                        $$G = H - T \cdot S \qquad \Longrightarrow \qquad \mathbf{\Delta_r G = \Delta_r H - T \cdot \Delta_r S} \qquad (\Delta_r S = \Delta S_{\text{System}})$$</li>
+                    <li><span class="highlight">Zusammenhang mit der Gesamtentropie:</span> Mit $\Delta_r H = -T \cdot \Delta S_{\text{Umgebung}}$ folgt $\Delta_r G = -T \cdot (\Delta S_{\text{Umgebung}} + \Delta S_{\text{System}}) \implies \mathbf{\Delta_r G = -T \cdot \Delta S_{\text{gesamt}}}$.</li>
+                    <li><span class="highlight">Kriterium für Spontaneität:</span> $\Delta_r G &lt; 0$: <span class="highlight">exergonisch</span> $\rightarrow$ spontan ($\Delta S_{\text{ges}} &gt; 0$) · $\Delta_r G &gt; 0$: <span class="warn">endergonisch</span> $\rightarrow$ nicht spontan · $\Delta_r G = 0$: <span class="highlight">chemisches Gleichgewicht</span>.</li>
+                </ul>
+
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Vorzeichen von $\Delta_r H$ &amp; $\Delta_r S$</th>
+                            <th>Thermodynamische Bedingung (Die 4 Szenarien)</th>
+                        </tr>
+                        <tr>
+                            <td>$\Delta_r H &lt; 0$ und $\Delta_r S &gt; 0$</td>
+                            <td><span class="highlight">Immer exergonisch</span> (temperaturunabhängig)</td>
+                        </tr>
+                        <tr>
+                            <td>$\Delta_r H &gt; 0$ und $\Delta_r S &lt; 0$</td>
+                            <td><span class="warn">Immer endergonisch</span> (temperaturunabhängig)</td>
+                        </tr>
+                        <tr>
+                            <td>$\Delta_r H &lt; 0$ und $\Delta_r S &lt; 0$</td>
+                            <td><span class="highlight">Exergonisch bei niedrigen Temperaturen</span>, wenn $|T \cdot \Delta_r S| &lt; |\Delta_r H|$</td>
+                        </tr>
+                        <tr>
+                            <td>$\Delta_r H &gt; 0$ und $\Delta_r S &gt; 0$</td>
+                            <td><span class="highlight">Exergonisch bei hohen Temperaturen</span>, wenn $T \cdot \Delta_r S &gt; \Delta_r H$</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>C) Mischungsentropie, Umsatzvariable ($\xi$) &amp; Iodwasserstoff-Gleichgewicht</h3>
+                <ul>
+                    <li><span class="highlight">Grundprinzip &amp; Mischungsentropie:</span> Eine Reaktion läuft spontan ab, solange $S_{\text{ges}}$ steigt bzw. $G$ sinkt. Am Minimum von $G$ liegt ein chemisches Gleichgewicht ($\rightleftharpoons$) vor. Sobald sich Edukte und Produkte mischen, erhöht die <span class="highlight">Mischungsentropie</span> die Unordnung und verhindert, dass Reaktionen immer vollständig bis zum reinen Produkt ablaufen.</li>
+                    <li><span class="highlight">Umsatzvariable $\xi$ (in $\text{mol}$) &amp; Steigung $\frac{\mathrm{d}G}{\mathrm{d}\xi}$:</span> $\xi = 0$ (reine Edukte) bis $\xi = 1$ (reine Produkte). $\frac{\mathrm{d}G}{\mathrm{d}\xi} &lt; 0$ (Kurve fällt) $\rightarrow$ Hinreaktion spontan · $\frac{\mathrm{d}G}{\mathrm{d}\xi} = 0$ (Tiefpunkt) $\rightarrow$ Gleichgewicht · $\frac{\mathrm{d}G}{\mathrm{d}\xi} &gt; 0$ (Kurve steigt) $\rightarrow$ Rückreaktion spontan.</li>
+                    <li><span class="highlight">Iodwasserstoff-Gleichgewicht</span> ($\text{H}_2\text{ (g)} + \text{I}_2\text{ (g)} \rightleftharpoons 2\,\text{HI (g)}$ bei $T = 700\,\text{K}$): $\Delta H$ fällt linear ab (exotherm), $T \cdot \Delta S$ wölbt sich wegen der Mischungsentropie nach oben (Maximum bei stärkster Durchmischung), sodass $\Delta G = \Delta H - T \cdot \Delta S$ ein Minimum vor vollständigem Umsatz bei $\xi \approx 0{,}8\,\text{mol}$ ($\frac{\mathrm{d}G}{\mathrm{d}\xi} = 0$) ausbildet.</li>
+                    <li><span class="highlight">Faustregel zur Gleichgewichtslage:</span> $\Delta_r G^\circ &lt; -30\,\text{kJ}$: (fast) vollständig ablaufende Reaktion · $-30\,\text{kJ} &lt; \Delta_r G^\circ &lt; +30\,\text{kJ}$: Gleichgewichtsreaktion (bei $\Delta_r G^\circ = 0$ ca. $50:50$) · $\Delta_r G^\circ &gt; +30\,\text{kJ}$: Reaktion läuft so gut wie gar nicht ab.</li>
+                </ul>
+
+                <!-- SVG 2: HI-Gleichgewicht (ΔH, T·ΔS, ΔG) + 3 kleine G-ξ-Diagramme -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Iodwasserstoff-Gleichgewicht ($\Delta H$, $T\cdot\Delta S$, $\Delta G$) &amp; Faustregel zur Gleichgewichtslage</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 205" xmlns="http://www.w3.org/2000/svg" aria-label="Dreiteiliges Diagramm für HI-Gleichgewicht und drei G-xi-Diagramme zur Gleichgewichtslage">
+                        <rect x="0" y="0" width="720" height="205" rx="6" fill="#FDFCF8"/>
+                        <!-- Links: 3-teiliges Diagramm -->
+                        <text x="165" y="16" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">HI-Gleichgewicht (700 K): ξ = 0 → 1 mol</text>
+                        <!-- Oben: ΔH -->
+                        <line x1="48" y1="62" x2="295" y2="62" stroke="#2D3A2E" stroke-width="1.2"/>
+                        <line x1="48" y1="24" x2="48" y2="66" stroke="#2D3A2E" stroke-width="1.2"/>
+                        <line x1="48" y1="30" x2="288" y2="56" stroke="#9E3B2E" stroke-width="2.2"/>
+                        <text x="38" y="45" text-anchor="end" font-family="Raleway" font-size="8.8" font-weight="700" fill="#9E3B2E">ΔH</text>
+                        <text x="292" y="46" font-family="Raleway" font-size="7.8" fill="#9E3B2E">linear fallend</text>
+                        <!-- Mitte: T·ΔS -->
+                        <line x1="48" y1="122" x2="295" y2="122" stroke="#2D3A2E" stroke-width="1.2"/>
+                        <line x1="48" y1="78" x2="48" y2="126" stroke="#2D3A2E" stroke-width="1.2"/>
+                        <path d="M 48 118 Q 168 72 288 114" fill="none" stroke="#2B6CB0" stroke-width="2.2"/>
+                        <text x="42" y="102" text-anchor="end" font-family="Raleway" font-size="8.4" font-weight="700" fill="#2B6CB0">T·ΔS</text>
+                        <text x="168" y="84" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#2B6CB0">Mischungsentropie-Max.</text>
+                        <!-- Unten: ΔG -->
+                        <line x1="48" y1="184" x2="295" y2="184" stroke="#2D3A2E" stroke-width="1.3"/>
+                        <line x1="48" y1="138" x2="48" y2="188" stroke="#2D3A2E" stroke-width="1.3"/>
+                        <path d="M 48 148 Q 225 202 288 164" fill="none" stroke="#3A5A3F" stroke-width="2.5"/>
+                        <circle cx="236" cy="176" r="4" fill="#9E3B2E"/>
+                        <line x1="236" y1="176" x2="236" y2="184" stroke="#9E3B2E" stroke-dasharray="2,2"/>
+                        <text x="38" y="164" text-anchor="end" font-family="Raleway" font-size="8.8" font-weight="700" fill="#3A5A3F">ΔG</text>
+                        <text x="236" y="198" text-anchor="middle" font-family="Raleway" font-size="8" font-weight="700" fill="#9E3B2E">ξ ≈ 0,8 (GGW, dG/dξ=0)</text>
+                        <text x="52" y="198" font-family="Raleway" font-size="7.8" fill="#5A6B5C">0 (H₂+I₂)</text>
+                        <text x="292" y="198" font-family="Raleway" font-size="7.8" fill="#5A6B5C">1 (2 HI)</text>
+
+                        <line x1="354" y1="14" x2="354" y2="196" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- Rechts: 3 G-ξ-Diagramme -->
+                        <text x="536" y="16" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">Faustregel: 3 Lagen des Minimums</text>
+                        <!-- (a) < -30 kJ -->
+                        <text x="415" y="38" text-anchor="middle" font-family="Raleway" font-size="8.6" font-weight="700" fill="#3A5A3F">(a) Δ_r G° &lt; −30 kJ</text>
+                        <line x1="370" y1="146" x2="462" y2="146" stroke="#2D3A2E" stroke-width="1.3"/><line x1="370" y1="48" x2="370" y2="146" stroke="#2D3A2E" stroke-width="1.3"/>
+                        <path d="M 372 64 Q 428 148 456 130" fill="none" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <circle cx="445" cy="133" r="3.6" fill="#9E3B2E"/>
+                        <text x="415" y="162" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">fast vollständig</text>
+                        <text x="415" y="173" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">(Min. nah bei ξ = 1)</text>
+
+                        <!-- (b) -30 bis +30 kJ -->
+                        <text x="536" y="38" text-anchor="middle" font-family="Raleway" font-size="8.6" font-weight="700" fill="#2B6CB0">(b) −30 bis +30 kJ</text>
+                        <line x1="490" y1="146" x2="582" y2="146" stroke="#2D3A2E" stroke-width="1.3"/><line x1="490" y1="48" x2="490" y2="146" stroke="#2D3A2E" stroke-width="1.3"/>
+                        <path d="M 492 78 Q 536 146 580 86" fill="none" stroke="#2B6CB0" stroke-width="2.2"/>
+                        <circle cx="538" cy="114" r="3.6" fill="#9E3B2E"/>
+                        <text x="536" y="162" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">Gleichgewichtsgemisch</text>
+                        <text x="536" y="173" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">(spontan von beiden Seiten)</text>
+
+                        <!-- (c) > +30 kJ -->
+                        <text x="656" y="38" text-anchor="middle" font-family="Raleway" font-size="8.6" font-weight="700" fill="#9E3B2E">(c) Δ_r G° &gt; +30 kJ</text>
+                        <line x1="610" y1="146" x2="702" y2="146" stroke="#2D3A2E" stroke-width="1.3"/><line x1="610" y1="48" x2="610" y2="146" stroke="#2D3A2E" stroke-width="1.3"/>
+                        <path d="M 612 128 Q 640 146 700 62" fill="none" stroke="#9E3B2E" stroke-width="2.2"/>
+                        <circle cx="624" cy="131" r="3.6" fill="#9E3B2E"/>
+                        <text x="656" y="162" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">überwiegend Edukte</text>
+                        <text x="656" y="173" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">(Min. nah bei ξ = 0)</text>
+                    </svg>
+                </div>
+
+                <h3>D) Metastabile Systeme &amp; Katalyse</h3>
+                <ul>
+                    <li><span class="highlight">Metastabile Systeme (kinetisch gehemmt):</span> Manche Reaktionen sind thermodynamisch stark exergonisch, laufen bei Raumtemperatur aber trotzdem nicht von selbst ab (z. B. Knallgasgemisch: $2\,\text{H}_2\text{ (g)} + \text{O}_2\text{ (g)} \rightarrow 2\,\text{H}_2\text{O (g)}$, $\Delta_r G^\circ = -457\,\text{kJ}$). Die Ausgangsstoffe müssen erst durch kurzzeitige Energiezufuhr (<span class="highlight">Aktivierungsenergie $E_A$</span>) den energiereichen Übergangszustand überwinden.</li>
+                    <li><span class="highlight">Katalyse:</span> Ein Katalysator eröffnet einen alternativen Reaktionsweg mit geringerer Aktivierungsenergie $E_A$, sodass die Reaktion deutlich schneller abläuft. <span class="warn">Wichtig:</span> Ein Katalysator verändert <strong>nicht</strong> $\Delta H$, $\Delta S$ oder $\Delta G$ und verschiebt <strong>nicht</strong> die Lage des Gleichgewichts – er sorgt nur dafür, dass es schneller erreicht wird.</li>
+                </ul>
+
+                <!-- SVG 3: Kugel-Modell metastabil / stabil / instabil -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Kugel-Modell für metastabile, stabile und instabile Zustände</div>
+                    <svg class="graphic-svg" viewBox="0 0 660 120" xmlns="http://www.w3.org/2000/svg" aria-label="Kugelmodell für metastabil, stabil und instabil">
+                        <rect x="0" y="0" width="660" height="120" rx="6" fill="#FDFCF8"/>
+                        <!-- Metastabil -->
+                        <text x="115" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#8C6214">1. Metastabil</text>
+                        <path d="M 30 40 Q 65 76 92 50 Q 112 32 132 76 Q 162 114 200 84" fill="none" stroke="#3A5A3F" stroke-width="2.4"/>
+                        <circle cx="67" cy="54" r="9" fill="#C9A96E" stroke="#8C6214" stroke-width="1.6"/>
+                        <text x="115" y="109" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">kleine Mulde (E_A nötig)</text>
+                        <!-- Stabil -->
+                        <text x="330" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">2. Stabil</text>
+                        <path d="M 250 38 Q 330 122 410 38" fill="none" stroke="#3A5A3F" stroke-width="2.4"/>
+                        <circle cx="330" cy="70" r="9" fill="#3A5A3F" stroke="#243A28" stroke-width="1.6"/>
+                        <text x="330" y="109" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">im tiefsten Tal (Minimum)</text>
+                        <!-- Instabil -->
+                        <text x="545" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#9E3B2E">3. Instabil</text>
+                        <path d="M 465 92 Q 545 14 625 92" fill="none" stroke="#3A5A3F" stroke-width="2.4"/>
+                        <circle cx="545" cy="43" r="9" fill="#9E3B2E" stroke="#6E241B" stroke-width="1.6"/>
+                        <text x="545" y="109" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">auf der Spitze (Übergangszustand)</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[2. Freie Enthalpie G, Gleichgewicht &amp; Katalyse]</span>
+                <span>Olga V.</span>
+                <span>Seite 2</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 3: 3. FETTE – AUFBAU, SYNTHESE & WICHTIGE FETTSÄUREN
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-3">
+                <h2 id="sec-3">3. Fette: Aufbau, Synthese &amp; Fettsäuren</h2>
+
+                <h3>A) Aufbau von Fetten &amp; Synthese</h3>
+                <ul>
+                    <li><span class="highlight">Stoffklasse:</span> Fette gehören zu den <span class="highlight">Estern</span>. Sie entstehen aus dem dreiwertigen Alkohol <span class="highlight">Glycerin (Propan-1,2,3-triol)</span> und drei <span class="highlight">Fettsäuren</span> (meist langkettige Carbonsäuren mit gerader C-Atom-Anzahl, typischerweise $\text{C}_4$ bis $\text{C}_{20}$).</li>
+                    <li><span class="highlight">Bezeichnung:</span> Da bei ca. 97 % der natürlichen Fette alle drei Hydroxy-Gruppen des Glycerins verestert sind, nennt man Fett-Moleküle <span class="highlight">Triglyceride (bzw. Triacylglycerine)</span>.</li>
+                    <li><span class="highlight">Synthese (Veresterung / Kondensationsreaktion):</span> Reaktion unter Abspaltung von drei Wassermolekülen (Rückreaktion = <span class="highlight">Hydrolyse / Esterspaltung</span> unter Wasseraufnahme).</li>
+                    <li><span class="highlight">Gesättigte vs. ungesättigte Fettsäuren:</span>
+                        <ul>
+                            <li><span class="highlight">Gesättigt:</span> Nur C–C-Einfachbindungen $\rightarrow$ gestreckte, lineare Kohlenstoffkette.</li>
+                            <li><span class="highlight">Ungesättigt:</span> Mindestens eine C=C-Doppelbindung. Natürliche ungesättigte Fettsäuren liegen fast immer in <span class="highlight">cis- bzw. (Z)-Konfiguration</span> vor. Da um die Doppelbindung keine freie Drehbarkeit herrscht, ist die Kette dort fixiert und hat einen <span class="highlight">Knick</span> (Bindungswinkel an C=C ca. $120^\circ$ statt $109{,}5^\circ$ wie bei Einfachbindungen).</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- SVG 4: Triglycerid-Synthese + cis vs. trans -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Veresterung zum Triglycerid &amp; cis-/(Z)- vs. trans-Konfiguration</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" aria-label="Synthese eines Triglycerids aus Glycerin und drei Fettsäuren sowie cis- und trans-Konfiguration">
+                        <rect x="0" y="0" width="720" height="185" rx="6" fill="#FDFCF8"/>
+                        <!-- Links: Veresterung -->
+                        <text x="236" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">1. Veresterung (Kondensation) ⇌ Hydrolyse</text>
+                        <!-- Glycerin -->
+                        <text x="20" y="54" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">H₂C–OH</text>
+                        <text x="20" y="88" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">HC–OH</text>
+                        <text x="20" y="122" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2D3A2E">H₂C–OH</text>
+                        <line x1="30" y1="58" x2="30" y2="76" stroke="#2D3A2E" stroke-width="1.4"/><line x1="30" y1="92" x2="30" y2="110" stroke="#2D3A2E" stroke-width="1.4"/>
+                        <text x="40" y="144" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">Glycerin</text>
+                        <!-- + 3 FS -->
+                        <text x="75" y="88" font-family="Raleway" font-size="11" font-weight="700" fill="#3A5A3F">+</text>
+                        <text x="90" y="54" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">HOOC–C₁₇H₃₅</text>
+                        <text x="90" y="88" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">HOOC–C₁₇H₃₃</text>
+                        <text x="90" y="122" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">HOOC–C₁₇H₃₁</text>
+                        <text x="128" y="144" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#5A6B5C">3 Fettsäuren</text>
+                        <!-- Gleichgewichtspfeil -->
+                        <line x1="172" y1="82" x2="220" y2="82" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="224,82 217,78 217,85" fill="#3A5A3F"/>
+                        <line x1="224" y1="91" x2="176" y2="91" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="172,91 179,88 179,95" fill="#3A5A3F"/>
+                        <text x="198" y="73" text-anchor="middle" font-family="Raleway" font-size="7.5" font-weight="700" fill="#3A5A3F">Veresterung</text>
+                        <text x="198" y="106" text-anchor="middle" font-family="Raleway" font-size="7.5" fill="#5A6B5C">Hydrolyse</text>
+                        <!-- Triglycerid -->
+                        <text x="234" y="54" font-family="Raleway" font-size="9.2" font-weight="700" fill="#2D3A2E">H₂C–</text>
+                        <text x="234" y="88" font-family="Raleway" font-size="9.2" font-weight="700" fill="#2D3A2E">HC–</text>
+                        <text x="234" y="122" font-family="Raleway" font-size="9.2" font-weight="700" fill="#2D3A2E">H₂C–</text>
+                        <line x1="244" y1="58" x2="244" y2="76" stroke="#2D3A2E" stroke-width="1.4"/><line x1="244" y1="92" x2="244" y2="110" stroke="#2D3A2E" stroke-width="1.4"/>
+                        <!-- Markierte Estergruppen -->
+                        <rect x="260" y="38" width="52" height="92" rx="5" fill="#FFF3F0" stroke="#9E3B2E" stroke-width="1.5"/>
+                        <text x="286" y="54" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#9E3B2E">O–CO–</text>
+                        <text x="286" y="88" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#9E3B2E">O–CO–</text>
+                        <text x="286" y="122" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#9E3B2E">O–CO–</text>
+                        <text x="286" y="144" text-anchor="middle" font-family="Raleway" font-size="8" font-weight="700" fill="#9E3B2E">Estergruppen</text>
+                        <text x="316" y="54" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">C₁₇H₃₅</text>
+                        <text x="316" y="88" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">C₁₇H₃₃</text>
+                        <text x="316" y="122" font-family="Raleway" font-size="9" font-weight="700" fill="#8C6214">C₁₇H₃₁</text>
+                        <text x="364" y="88" font-family="Raleway" font-size="9.5" font-weight="700" fill="#2B6CB0">+ 3 H₂O</text>
+
+                        <line x1="432" y1="14" x2="432" y2="174" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+
+                        <!-- Rechts: cis vs. trans -->
+                        <text x="576" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="11" font-weight="700" fill="#3A5A3F">2. cis- / (Z)- vs. trans-Konfiguration</text>
+                        <!-- cis -->
+                        <text x="502" y="42" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#3A5A3F">cis / (Z) (Knick!)</text>
+                        <line x1="484" y1="88" x2="520" y2="88" stroke="#2D3A2E" stroke-width="2"/><line x1="484" y1="94" x2="520" y2="94" stroke="#2D3A2E" stroke-width="2"/>
+                        <text x="476" y="95" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">C</text>
+                        <text x="528" y="95" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">C</text>
+                        <line x1="470" y1="82" x2="454" y2="62" stroke="#9E3B2E" stroke-width="2"/><text x="450" y="57" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#9E3B2E">R₁</text>
+                        <line x1="534" y1="82" x2="550" y2="62" stroke="#9E3B2E" stroke-width="2"/><text x="554" y="57" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#9E3B2E">R₂</text>
+                        <line x1="470" y1="100" x2="458" y2="118" stroke="#5A6B5C" stroke-width="1.6"/><text x="454" y="130" text-anchor="middle" font-family="Raleway" font-size="9" fill="#5A6B5C">H</text>
+                        <line x1="534" y1="100" x2="546" y2="118" stroke="#5A6B5C" stroke-width="1.6"/><text x="550" y="130" text-anchor="middle" font-family="Raleway" font-size="9" fill="#5A6B5C">H</text>
+                        <text x="502" y="152" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">Reste auf gleicher Seite</text>
+                        <text x="502" y="164" text-anchor="middle" font-family="Raleway" font-size="8" fill="#3A5A3F">(ca. 120°-Winkel)</text>
+
+                        <!-- trans -->
+                        <text x="646" y="42" text-anchor="middle" font-family="Raleway" font-size="9" font-weight="700" fill="#9E3B2E">trans / (E) (gestreckt)</text>
+                        <line x1="628" y1="88" x2="664" y2="88" stroke="#2D3A2E" stroke-width="2"/><line x1="628" y1="94" x2="664" y2="94" stroke="#2D3A2E" stroke-width="2"/>
+                        <text x="620" y="95" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">C</text>
+                        <text x="672" y="95" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">C</text>
+                        <line x1="614" y1="82" x2="598" y2="62" stroke="#9E3B2E" stroke-width="2"/><text x="594" y="57" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#9E3B2E">R₁</text>
+                        <line x1="678" y1="100" x2="694" y2="120" stroke="#9E3B2E" stroke-width="2"/><text x="698" y="132" text-anchor="middle" font-family="Raleway" font-size="9.5" font-weight="700" fill="#9E3B2E">R₂</text>
+                        <line x1="614" y1="100" x2="602" y2="118" stroke="#5A6B5C" stroke-width="1.6"/><text x="598" y="130" text-anchor="middle" font-family="Raleway" font-size="9" fill="#5A6B5C">H</text>
+                        <line x1="678" y1="82" x2="690" y2="64" stroke="#5A6B5C" stroke-width="1.6"/><text x="694" y="57" text-anchor="middle" font-family="Raleway" font-size="9" fill="#5A6B5C">H</text>
+                        <text x="646" y="152" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">Reste gegenüberliegend</text>
+                    </svg>
+                </div>
+
+                <h3>B) Wichtige Fettsäuren im Überblick</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <tr>
+                            <th>Trivialname</th>
+                            <th>Systematischer Name</th>
+                            <th>Formel / Halbstrukturformel</th>
+                            <th>Typ</th>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Buttersäure</span></td>
+                            <td>Butansäure</td>
+                            <td>$\text{C}_3\text{H}_7\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_2\text{-COOH}$</td>
+                            <td>gesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Caprylsäure</span></td>
+                            <td>Octansäure</td>
+                            <td>$\text{C}_7\text{H}_{15}\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_6\text{-COOH}$</td>
+                            <td>gesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Laurinsäure</span></td>
+                            <td>Dodecansäure</td>
+                            <td>$\text{C}_{11}\text{H}_{23}\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_{10}\text{-COOH}$</td>
+                            <td>gesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Palmitinsäure</span></td>
+                            <td>Hexadecansäure</td>
+                            <td>$\text{C}_{15}\text{H}_{31}\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_{14}\text{-COOH}$</td>
+                            <td>gesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Stearinsäure</span></td>
+                            <td>Octadecansäure</td>
+                            <td>$\text{C}_{17}\text{H}_{35}\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_{16}\text{-COOH}$</td>
+                            <td>gesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Ölsäure</span></td>
+                            <td>(Z)- / cis-Octadec-9-ensäure</td>
+                            <td>$\text{C}_{17}\text{H}_{33}\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_7\text{-CH=CH-(CH}_2)_7\text{-COOH}$</td>
+                            <td>1x ungesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Linolsäure</span></td>
+                            <td>(9Z,12Z)-Octadeca-9,12-diensäure</td>
+                            <td>$\text{C}_{17}\text{H}_{31}\text{COOH}$ / $\text{CH}_3\text{-(CH}_2)_4\text{-CH=CH-CH}_2\text{-CH=CH-(CH}_2)_7\text{-COOH}$</td>
+                            <td>2x ungesättigt</td>
+                        </tr>
+                        <tr>
+                            <td><span class="highlight">Linolensäure</span></td>
+                            <td>all-cis-Octadeca-9,12,15-triensäure</td>
+                            <td>$\text{C}_{17}\text{H}_{29}\text{COOH}$ / $\text{CH}_3\text{-CH}_2\text{-CH=CH-CH}_2\text{-CH=CH-CH}_2\text{-CH=CH-(CH}_2)_7\text{-COOH}$</td>
+                            <td>3x ungesättigt</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[3. Fette: Aufbau, Synthese &amp; Fettsäuren]</span>
+                <span>Olga V.</span>
+                <span>Seite 3</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 4: 4. EIGENSCHAFTEN, NACHWEISE & ELEKTROPHILE ADDITION (A_E)
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-4">
+                <h2 id="sec-4">4. Eigenschaften von Fetten, Nachweise &amp; Elektrophile Addition ($\text{A}_\text{E}$)</h2>
+
+                <h3>A) Löslichkeit, Schmelztemperatur-Bereich (SMT) &amp; Fettfleckprobe</h3>
+                <ul>
+                    <li><span class="highlight">Löslichkeit:</span> Fette haben einen sehr großen unpolaren (lipophilen/hydrophoben) Alkyl-Teil und nur einen kleinen polaren Ester-Bereich: gut löslich in lipophilen Lösungsmitteln (z. B. Heptan, Trichlormethan) · unlöslich in hydrophilen Lösungsmitteln (z. B. Wasser) · kaum / sehr schlecht löslich in Ethanol (nur ein kleiner Teil des Ethanol-Moleküls ist unpolar).</li>
+                    <li><span class="highlight">Schmelztemperatur-Bereich (SMT):</span> Einteilung bei Raumtemperatur in feste, halbfeste und flüssige Fette (= fette Öle). Da natürliche Fette <span class="highlight">Stoffgemische</span> aus verschiedenen Triglyceriden sind, haben sie keinen exakten Schmelzpunkt, sondern einen Schmelztemperaturbereich.
+                        <ul>
+                            <li><span class="highlight">Einfluss der Kettenlänge:</span> Je länger die C-Ketten (größere Moleküle), desto größer die Kontaktfläche $\rightarrow$ stärkere London-Kräfte $\rightarrow$ höherer SMT-Bereich.</li>
+                            <li><span class="highlight">Einfluss der Doppelbindungen:</span> <strong>Fett B (3x Stearinsäure, gesättigt):</strong> gestreckte, lineare Ketten lagern sich dicht nebeneinander an $\rightarrow$ große Kontaktfläche $\rightarrow$ starke London-Kräfte $\rightarrow$ höherer SMT-Bereich. <strong>Fett A (2x Stearinsäure, 1x Ölsäure):</strong> cis-Doppelbindung erzeugt einen Knick $\rightarrow$ weniger dichte Packung, größere Abstände, kleinere Kontaktfläche $\rightarrow$ schwächere London-Kräfte $\rightarrow$ niedrigerer SMT-Bereich.</li>
+                            <li><span class="highlight">Merksatz:</span> Je mehr C=C-Doppelbindungen, desto niedriger der SMT-Bereich ($\text{C}_{18}$-Reihe: Stearin $70\,^\circ\text{C} &gt;$ Öl $16\,^\circ\text{C} &gt;$ Linol $-5\,^\circ\text{C} &gt;$ Linolen $-11\,^\circ\text{C}$).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Fettfleckprobe:</span> Lebensmittel auf Papier drücken, mit Föhn trocknen, gegen Licht halten $\rightarrow$ bei fetthaltigen Lebensmitteln bleibt ein transparenter Fleck bestehen, der sich im Gegensatz zu Wasser nicht wegtrocknen lässt.</li>
+                </ul>
+
+                <!-- SVG 5: Fett A (geknickt) vs. Fett B (gestreckt) + Stärke-Iod-Helix -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Fett A vs. Fett B (Packungsdichte) &amp; Iod-Stärke-Test / Addition</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" aria-label="Vergleich geknicktes Fett A und gestrecktes Fett B sowie Stärke-Helix mit Iod und Additionsreaktion">
+                        <rect x="0" y="0" width="720" height="170" rx="6" fill="#FDFCF8"/>
+                        <!-- Fett A -->
+                        <text x="112" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10.8" font-weight="700" fill="#9E3B2E">Fett A (2× Stearin, 1× Öl)</text>
+                        <rect x="22" y="34" width="16" height="84" rx="4" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.5"/>
+                        <polyline points="38,44 60,40 82,48 104,40 126,48 148,40 170,48 192,40" fill="none" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <polyline points="38,76 60,72 82,80 104,72 126,80 148,72 170,80 192,72" fill="none" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <!-- Geknickte Ölsäure -->
+                        <polyline points="38,108 60,104 82,112 104,104 126,118 146,134 166,144 186,154" fill="none" stroke="#9E3B2E" stroke-width="2.4"/>
+                        <line x1="106" y1="100" x2="124" y2="112" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <text x="112" y="162" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#9E3B2E">cis-Knick → lockere Packung (SMT ↓)</text>
+
+                        <!-- Fett B -->
+                        <line x1="226" y1="14" x2="226" y2="160" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+                        <text x="336" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10.8" font-weight="700" fill="#3A5A3F">Fett B (3× Stearinsäure)</text>
+                        <rect x="246" y="34" width="16" height="84" rx="4" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.5"/>
+                        <polyline points="262,48 284,44 306,52 328,44 350,52 372,44 394,52 416,44" fill="none" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <polyline points="262,76 284,72 306,80 328,72 350,80 372,72 394,80 416,72" fill="none" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <polyline points="262,104 284,100 306,108 328,100 350,108 372,100 394,108 416,100" fill="none" stroke="#3A5A3F" stroke-width="2.2"/>
+                        <text x="336" y="138" text-anchor="middle" font-family="Raleway" font-size="8.2" fill="#3A5A3F">gestreckt &amp; dicht gepackt</text>
+                        <text x="336" y="150" text-anchor="middle" font-family="Raleway" font-size="8.2" font-weight="700" fill="#3A5A3F">→ starke London-Kräfte (SMT ↑)</text>
+
+                        <!-- Stärke-Helix & Additionsschema -->
+                        <line x1="446" y1="14" x2="446" y2="160" stroke="#E5DAC3" stroke-dasharray="4,3"/>
+                        <text x="582" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10.8" font-weight="700" fill="#2B6CB0">Iod-Stärke-Helix &amp; Addition</text>
+                        <!-- Helix -->
+                        <path d="M 472 56 C 482 32, 502 32, 512 56 C 522 80, 542 80, 552 56 C 562 32, 582 32, 592 56 C 602 80, 622 80, 632 56 C 642 32, 662 32, 672 56" fill="none" stroke="#C9A96E" stroke-width="3"/>
+                        <!-- I3- Kette innen -->
+                        <circle cx="512" cy="56" r="5" fill="#2B6CB0"/><circle cx="532" cy="56" r="5" fill="#2B6CB0"/><circle cx="552" cy="56" r="5" fill="#2B6CB0"/>
+                        <circle cx="592" cy="56" r="5" fill="#2B6CB0"/><circle cx="612" cy="56" r="5" fill="#2B6CB0"/><circle cx="632" cy="56" r="5" fill="#2B6CB0"/>
+                        <text x="582" y="92" text-anchor="middle" font-family="Raleway" font-size="8.2" font-weight="700" fill="#2B6CB0">I₃⁻ in Stärke-Helix (tiefblau)</text>
+                        <!-- Addition -->
+                        <rect x="464" y="106" width="236" height="44" rx="6" fill="#E8EFE9" stroke="#3A5A3F"/>
+                        <text x="582" y="124" text-anchor="middle" font-family="Raleway" font-size="8.8" font-weight="700" fill="#2D3A2E">R–CH=CH–R' + I₂ → R–CHI–CHI–R'</text>
+                        <text x="582" y="140" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">Iod wird verbraucht → Entfärbung!</text>
+                    </svg>
+                </div>
+
+                <h3>B) Nachweis ungesättigter Fettsäuren, Iodzahl &amp; Elektrophile Addition ($\text{A}_\text{E}$)</h3>
+                <ul>
+                    <li><span class="highlight">Iod-Stärke-Test:</span> Iod bildet mit Stärke eine tiefblaue Lösung ($\text{I}_2 + \text{I}^-$ aus Kaliumiodid $\text{KI}$ $\rightleftharpoons \text{I}_3^-$, wasserlöslich; lagert sich im Stärkemolekül ein). <strong>Raps-/Sonnenblumenöl (ungesättigt):</strong> blaue Lösung entfärbt sich beim Schütteln, da Iod an C=C addiert und verbraucht wird (je schneller/stärker, desto mehr Doppelbindungen). <strong>Palmin/Kokosfett (fast nur gesättigt):</strong> Blaufärbung bleibt bestehen. Allgemein können Halogene ($\text{F}_2, \text{Cl}_2, \text{Br}_2, \text{I}_2$) in einer <span class="highlight">elektrophilen Addition</span> an C=C addiert werden.</li>
+                    <li><span class="highlight">Die Iodzahl:</span> Gibt an, wie viel Gramm Iod von $100\,\text{g}$ Fett gebunden werden (Maß für Anteil ungesättigter Fettsäuren): Kokosfett (7) $&lt;$ Butter (35) $&lt;$ Schweineschmalz (65) $&lt;$ Olivenöl (80) $&lt;$ Sonnenblumenöl (130) $&lt;$ Leinöl (180).</li>
+                    <li><span class="highlight">Reaktionsmechanismus: Elektrophile Addition ($\text{A}_\text{E}$) – Ethen + Iod (4 Schritte):</span>
+                        <ol>
+                            <li><span class="highlight">Polarisation:</span> Hohe Elektronendichte der C=C-Doppelbindung polarisiert das sich nähernde $\text{I}_2$-Molekül ($\text{I}^{\delta+}-\text{I}^{\delta-}$).</li>
+                            <li><span class="highlight">Heterolytische Spaltung:</span> Ungleichmäßige Spaltung in positiv geladenes <span class="highlight">Elektrophil ($\text{I}^+$)</span> und negativ geladenes <span class="highlight">Nucleophil ($\text{I}^-$)</span>. <em>(Zusatzinfo Katalysator bei reaktionsträgeren Stoffen: $\text{Br}_2 + \text{AlBr}_3 \rightarrow \text{Br}^+ + \text{AlBr}_4^-$.)</em></li>
+                            <li><span class="highlight">Elektrophiler Angriff &amp; Zwischenstufen:</span> $\text{I}^+$ lagert sich brückenartig an die Doppelbindung an (<span class="highlight">cyclisches Iodonium-Ion</span>). Durch Öffnung einer C–I-Bindung entsteht ein positiv geladenes <span class="highlight">Carbenium-Ion</span> ($\text{H}_2\text{C}^+-\text{CH}_2\text{I}$).</li>
+                            <li><span class="highlight">Nucleophiler Angriff:</span> Das übrige Nucleophil ($\text{I}^-$) greift das positiv geladene C-Atom an $\rightarrow$ Additionsprodukt <span class="highlight">1,2-Diiodethan</span> ($\text{I}-\text{CH}_2-\text{CH}_2-\text{I}$).</li>
+                        </ol>
+                    </li>
+                    <li><span class="highlight">Nachweis von altem/ranzigem Fett:</span> Durch Spaltung entstehen kurzkettige freie Fettsäuren (z. B. Buttersäure) $\rightarrow$ stechender Geruch und saure Reaktion. Probe mit warmem Wasser mischen + Universalindikator: frisches Fett reagiert neutral, ranziges Fett sauer.</li>
+                </ul>
+
+                <!-- SVG 6: 4-stufiger Mechanismus Elektrophile Addition -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Mechanismus der Elektrophilen Addition ($\text{A}_\text{E}$): Ethen + $\text{I}_2$</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" aria-label="Vierstufiger Reaktionsmechanismus der elektrophilen Addition von Iod an Ethen">
+                        <rect x="0" y="0" width="720" height="150" rx="6" fill="#FDFCF8"/>
+                        <!-- Schritt 1: Polarisation -->
+                        <text x="82" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">1. Polarisation</text>
+                        <text x="82" y="54" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂C = CH₂</text>
+                        <text x="82" y="96" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2B6CB0">I<tspan baseline-shift="super" font-size="8">δ+</tspan> — I<tspan baseline-shift="super" font-size="8">δ−</tspan></text>
+                        <path d="M 82 60 Q 74 74 68 84" fill="none" stroke="#9E3B2E" stroke-width="1.6"/><polygon points="66,87 72,83 66,80" fill="#9E3B2E"/>
+                        <text x="82" y="132" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">π-Elektronen polarisieren I₂</text>
+
+                        <line x1="152" y1="74" x2="178" y2="74" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="182,74 175,70 175,78" fill="#3A5A3F"/>
+
+                        <!-- Schritt 2: Cyclisches Iodonium-Ion -->
+                        <text x="258" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">2. Iodonium-Ion</text>
+                        <text x="258" y="54" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂C — CH₂</text>
+                        <line x1="238" y1="60" x2="254" y2="82" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <line x1="278" y1="60" x2="262" y2="82" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <text x="258" y="96" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#9E3B2E">I⁺</text>
+                        <text x="304" y="96" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2B6CB0">+ I⁻</text>
+                        <text x="258" y="132" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">cyclische Brücke + Nucleophil</text>
+
+                        <line x1="336" y1="74" x2="362" y2="74" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="366,74 359,70 359,78" fill="#3A5A3F"/>
+
+                        <!-- Schritt 3: Carbenium-Ion -->
+                        <text x="444" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">3. Carbenium-Ion</text>
+                        <text x="444" y="54" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂C<tspan fill="#9E3B2E" baseline-shift="super" font-size="9">+</tspan> — CH₂</text>
+                        <line x1="472" y1="60" x2="472" y2="82" stroke="#2D3A2E" stroke-width="1.8"/>
+                        <text x="472" y="96" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">I</text>
+                        <text x="412" y="96" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2B6CB0">|I|⁻</text>
+                        <path d="M 414 82 Q 414 68 422 60" fill="none" stroke="#2B6CB0" stroke-width="1.6"/><polygon points="424,57 418,60 423,64" fill="#2B6CB0"/>
+                        <text x="444" y="132" text-anchor="middle" font-family="Raleway" font-size="8" fill="#5A6B5C">nucleophiler Angriff von I⁻</text>
+
+                        <line x1="518" y1="74" x2="544" y2="74" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="548,74 541,70 541,78" fill="#3A5A3F"/>
+
+                        <!-- Schritt 4: 1,2-Diiodethan -->
+                        <text x="634" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">4. 1,2-Diiodethan</text>
+                        <rect x="562" y="34" width="144" height="76" rx="8" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.6"/>
+                        <text x="634" y="58" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂C — CH₂</text>
+                        <line x1="606" y1="64" x2="606" y2="82" stroke="#2B6CB0" stroke-width="1.8"/>
+                        <line x1="662" y1="64" x2="662" y2="82" stroke="#9E3B2E" stroke-width="1.8"/>
+                        <text x="606" y="96" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#2B6CB0">I</text>
+                        <text x="662" y="96" text-anchor="middle" font-family="Raleway" font-size="11" font-weight="700" fill="#9E3B2E">I</text>
+                        <text x="634" y="132" text-anchor="middle" font-family="Raleway" font-size="8" font-weight="700" fill="#3A5A3F">Additionsprodukt (gesättigt)</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[4. Eigenschaften, Nachweise &amp; Elektrophile Addition]</span>
+                <span>Olga V.</span>
+                <span>Seite 4</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 5: 5. FETTE ALS NÄHRSTOFFE & TREIBSTOFFE (BIODIESEL)
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-5">
+                <h2 id="sec-5">5. Fette als Nährstoffe &amp; Treibstoffe (Biodiesel)</h2>
+
+                <h3>A) Funktion im Organismus &amp; als Nährstoff</h3>
+                <ul>
+                    <li><span class="highlight">Aufgaben:</span> Speicherstoff, Wärmeisolator, Stoßdämpfer (Fettdepots), Baustoff, Stoffwechselbaustein (z. B. Ausgangsstoff für Hormone), Geschmacksträger und wichtig für die Aufnahme fettlöslicher Vitamine.</li>
+                    <li><span class="highlight">Energielieferant:</span> $1\,\text{g}$ Fett liefert ca. doppelt so viel Energie wie $1\,\text{g}$ Kohlenhydrate oder Proteine ($1\,\text{g Fett} \approx 2{,}27\,\text{g Kohlenhydrate}$ im Brennwert).</li>
+                    <li><span class="highlight">Essenzielle Fettsäuren:</span> Mehrfach ungesättigte Fettsäuren (z. B. Linol- und Linolensäure), die der Körper nicht selbst bilden kann.</li>
+                    <li><span class="highlight">Ernährungsfolgen:</span> Völlig fettfreie Ernährung führt zu Mangelerscheinungen; eine „Kohlenhydratmast“ führt trotzdem zu Übergewicht (Umwandlung in Fett) und fördert Diabetes.</li>
+                    <li><span class="highlight">Technische Nutzung:</span> Ausgangsstoff für Treibstoff, Kunststoff, Kosmetik, Sprengstoff und Seifen.</li>
+                </ul>
+
+                <h3>B) Fette als Treibstoff – Biodiesel</h3>
+                <ul>
+                    <li><span class="highlight">Problem mit reinem Rapsöl:</span> Zu hoher Siedetemperaturbereich, zu hohe Viskosität (= zu zähflüssig) und zu hohe Entzündungstemperatur für moderne Dieselmotoren.</li>
+                    <li><span class="highlight">Lösung – Umesterung:</span> Rapsöl (Triglycerid) reagiert mit <span class="highlight">Methanol ($\text{CH}_3\text{OH}$)</span> und <span class="highlight">$\text{NaOH}$ als Katalysator</span> zu <span class="highlight">Fettsäuremethylestern (RME / Biodiesel)</span> und Glycerin (Nebenprodukt, genutzt in Kosmetik). Aus der Estergruppe entsteht die Methylestergruppe ($-\text{COOCH}_3$):
+                        <ul>
+                            <li><strong>Ölsäuremethylester:</strong> $\text{CH}_3\text{-(CH}_2)_7\text{-CH=CH-(CH}_2)_7\text{-COOCH}_3$</li>
+                            <li><strong>Linolsäuremethylester:</strong> $\text{CH}_3\text{-(CH}_2)_4\text{-CH=CH-CH}_2\text{-CH=CH-(CH}_2)_7\text{-COOCH}_3$</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Industrielles CD-Verfahren (6 Schritte):</span>
+                        <ol>
+                            <li>Rapssamen auspressen und mit Hexan extrahieren (Presskuchen $\rightarrow$ Tierfutter)</li>
+                            <li>Umesterung mit Methanol und $\text{NaOH}$ bei ca. $70\,^\circ\text{C}$</li>
+                            <li>Überschüssiges Methanol abtrennen</li>
+                            <li>Neutralisation mit $\text{H}_2\text{SO}_4$ + Wasser</li>
+                            <li>Phasentrennung / Dekantieren (RME oben, wässriges Glycerin unten)</li>
+                            <li>Waschen und Trocknen des RME (Im B7-Diesel sind 7 % Biodiesel enthalten.)</li>
+                        </ol>
+                    </li>
+                    <li><span class="highlight">Diskussion (Pro/Contra Raps-Biodiesel):</span>
+                        <ul>
+                            <li><span class="highlight">Pro:</span> Nachwachsender Rohstoff, biologisch abbaubar, Presskuchen &amp; Glycerin verwertbar.</li>
+                            <li><span class="warn">Contra:</span> Geringer Flächenertrag (Flächenkonkurrenz zu Lebensmitteln), hoher Dünger- und Pestizideinsatz.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="page-footer">
+                <span>[5. Fette als Nährstoffe &amp; Treibstoffe (Biodiesel)]</span>
+                <span>Olga V.</span>
+                <span>Seite 5</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SEITE 6: 6. FETTHÄRTUNG (HYDRIERUNG) & VERSEIFUNG
+             ============================================================ -->
+        <div class="page">
+            <div class="card" id="thema-6">
+                <h2 id="sec-6">6. Fetthärtung (Hydrierung) &amp; Verseifung</h2>
+
+                <h3>A) Fetthärtung / Hydrierung</h3>
+                <ul>
+                    <li><span class="highlight">Prinzip:</span> Flüssige Pflanzenöle werden unter hohem Druck, hoher Temperatur (und Katalysator) mit Wasserstoff ($\text{H}_2$) umgesetzt (<span class="highlight">Hydrierung</span>). Die C=C-Doppelbindungen werden zu C–C-Einfachbindungen gesättigt $\rightarrow$ die Ketten werden wieder linear $\rightarrow$ stärkere London-Kräfte $\rightarrow$ der Schmelzbereich steigt und das Öl wird fest (z. B. Margarine).</li>
+                    <li><span class="highlight">Vorteile &amp; Nachteile:</span> <strong>Technisch:</strong> Verfestigung, bessere Lagerfähigkeit, höhere Rauchtemperatur, günstiger als Butter/Schmalz · <span class="warn">Gesundheitlich:</span> Gehärtete Pflanzenfette (insbesondere bei Teilhärtung durch entstehende <em>trans</em>-Fettsäuren) gelten als Mitverursacher für Herz-Kreislauf-Erkrankungen.</li>
+                    <li><span class="highlight">Reaktionsbeispiele:</span>
+                        <ul>
+                            <li><strong>Modellreaktion:</strong> $\text{CH}_3\text{-CH=CH-CH}_3 + \text{H}_2 \longrightarrow \text{CH}_3\text{-CH}_2\text{-CH}_2\text{-CH}_3$ (But-2-en $\rightarrow$ Butan).</li>
+                            <li><strong>Vollständige Hydrierung eines Triglycerids</strong> mit 1 Linolsäure- und 2 Ölsäure-Resten: Alle drei $\text{C}_{18}$-Reste werden gesättigt $\rightarrow$ es entstehen drei Stearinsäure-Reste (Octadecansäure-Reste = Tristearin).</li>
+                        </ul>
+                    </li>
+                    <li><span class="highlight">Schulversuch:</span> Durch Zink + konzentrierte Schwefelsäure entsteht Wasserstoff ($\text{H}_2$), der durch darüber geschichtetes Olivenöl perlt $\rightarrow$ nach dem Abkühlen verfestigt sich die obere Schicht.</li>
+                </ul>
+
+                <!-- SVG 7: Vollständig hydriertes Triglycerid (Tristearin) -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: Halbstrukturformel des vollständig hydrierten Triglycerids (Tristearin)</div>
+                    <svg class="graphic-svg" viewBox="0 0 580 112" xmlns="http://www.w3.org/2000/svg" aria-label="Halbstrukturformel von Tristearin mit drei gesättigten Stearinsäure-Resten">
+                        <rect x="0" y="0" width="580" height="112" rx="6" fill="#FDFCF8"/>
+                        <rect x="52" y="14" width="476" height="84" rx="8" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.5"/>
+                        <text x="84" y="38" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂C — O — CO — (CH₂)₁₆ — CH₃</text>
+                        <text x="84" y="61" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">HC  — O — CO — (CH₂)₁₆ — CH₃</text>
+                        <text x="84" y="84" font-family="Raleway" font-size="11" font-weight="700" fill="#2D3A2E">H₂C — O — CO — (CH₂)₁₆ — CH₃</text>
+                        <line x1="94" y1="42" x2="94" y2="50" stroke="#2D3A2E" stroke-width="1.5"/>
+                        <line x1="94" y1="65" x2="94" y2="73" stroke="#2D3A2E" stroke-width="1.5"/>
+                        <text x="415" y="56" font-family="Playfair Display, serif" font-size="10.5" font-weight="700" fill="#3A5A3F">Tristearin</text>
+                        <text x="415" y="70" font-family="Raleway" font-size="8.5" fill="#5A6B5C">(3× Stearinsäure-Rest,</text>
+                        <text x="415" y="81" font-family="Raleway" font-size="8.5" fill="#5A6B5C">vollständig gesättigt)</text>
+                    </svg>
+                </div>
+
+                <h3>B) Esterspaltung &amp; Verseifung (alkalische Esterhydrolyse)</h3>
+                <ul>
+                    <li><span class="highlight">Definition:</span> Die <span class="highlight">Verseifung</span> ist eine alkalische Esterhydrolyse (Esterspaltung mithilfe einer Lauge bei erhöhter Temperatur). Dabei entstehen Glycerin und die Salze der Fettsäuren (= Seifen):
+                        $$\text{Fett (Triglycerid)} + 3\,\text{NaOH} \longrightarrow \text{Glycerin} + 3\,\text{Fettsäure-Natriumsalze (Kernseife)}$$
+                        Mit Natronlauge ($\text{NaOH}$): Natriumsalze der Fettsäuren $\rightarrow$ feste <span class="highlight">Kernseife</span> · mit Kalilauge ($\text{KOH}$): Kaliumsalze der Fettsäuren $\rightarrow$ weiche <span class="highlight">Schmierseife</span>.</li>
+                    <li><span class="highlight">Handversuch (Pflanzenöl + $\text{NaOH}$-Plätzchen + Wasser + Ethanol):</span> <strong>Rolle des Ethanols:</strong> Dient als <span class="highlight">Lösungsvermittler</span> zwischen wässriger Lauge (polar) und Öl (unpolar). <strong>Beobachtung:</strong> $\text{NaOH}$ löst sich unter Erwärmung; zunächst drei Schichten; beim Schütteln Vermischung, Trübung und Bildung einer weiß-gelblichen, cremig-festen Masse. Mit Wasser geschüttelt löst sich das Produkt teilweise, bildet starken weißen Schaum und fühlt sich seifig an.</li>
+                    <li><span class="highlight">Reaktionsmechanismus der alkalischen Esterhydrolyse (3 Schritte):</span>
+                        <ol>
+                            <li><span class="highlight">Nucleophiler Angriff</span> des $\text{OH}^-$-Ions am positiv polarisierten Carbonyl-C-Atom ($\text{C}^{\delta+}$) des Esters (langsam) $\rightarrow$ <span class="highlight">tetraedrische Zwischenstufe</span>.</li>
+                            <li><span class="highlight">Abspaltung des Alkoholat-Ions</span> ($\text{R}_2\text{-O}^-$) $\rightarrow$ es entsteht zunächst das Carbonsäure-Molekül ($\text{R}_1\text{-COOH}$) plus das stark basische Alkoholat-Ion.</li>
+                            <li><span class="highlight">Protonenübergang (irreversibel!):</span> Die Carbonsäure überträgt ihr Proton auf das Alkoholat-Ion $\rightarrow$ es entstehen das <span class="highlight">mesomeriestabilisierte Carboxylat-Ion ($\text{R}_1\text{-COO}^-$)</span> und das Alkohol-Molekül ($\text{R}_2\text{-OH}$, bei Fetten: Glycerin). <span class="warn">Wichtig:</span> Weil Schritt 3 irreversibel ist, werden in alkalischer Lösung alle Ester-Moleküle vollständig gespalten.</li>
+                        </ol>
+                    </li>
+                </ul>
+
+                <!-- SVG 8: 3-stufiger Mechanismus alkalische Esterhydrolyse -->
+                <div class="graphic-box">
+                    <div class="graphic-title">Skizze: 3-stufiger Reaktionsmechanismus der alkalischen Esterhydrolyse (Verseifung)</div>
+                    <svg class="graphic-svg" viewBox="0 0 720 158" xmlns="http://www.w3.org/2000/svg" aria-label="Dreistufiger Mechanismus der alkalischen Esterhydrolyse über tetraedrische Zwischenstufe zum Carboxylat-Ion">
+                        <rect x="0" y="0" width="720" height="158" rx="6" fill="#FDFCF8"/>
+                        <!-- 1. Ester + OH- -->
+                        <text x="80" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">1. Nucleophiler Angriff</text>
+                        <text x="80" y="42" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">O<tspan baseline-shift="super" font-size="8">δ−</tspan></text>
+                        <line x1="78" y1="46" x2="78" y2="58" stroke="#2D3A2E" stroke-width="1.6"/><line x1="82" y1="46" x2="82" y2="58" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="80" y="72" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">R₁ — C<tspan fill="#9E3B2E" baseline-shift="super" font-size="8">δ+</tspan> — O–R₂</text>
+                        <text x="80" y="114" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2B6CB0">|OH|⁻</text>
+                        <path d="M 80 100 L 80 80" fill="none" stroke="#2B6CB0" stroke-width="1.8"/><polygon points="80,76 76,83 84,83" fill="#2B6CB0"/>
+                        <text x="80" y="142" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">OH⁻ greift Carbonyl-C an</text>
+
+                        <!-- Pfeil langsam -->
+                        <line x1="150" y1="70" x2="188" y2="70" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="192,70 185,66 185,74" fill="#3A5A3F"/>
+                        <text x="170" y="61" text-anchor="middle" font-family="Raleway" font-size="7.5" fill="#5A6B5C">langsam</text>
+
+                        <!-- 2. Tetraedrische Zwischenstufe -->
+                        <text x="270" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#8C6214">2. Tetraedr. Zwischenstufe</text>
+                        <rect x="200" y="28" width="140" height="90" rx="8" fill="#FFF8EA" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4,2"/>
+                        <text x="270" y="47" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#9E3B2E">|O|⁻</text>
+                        <line x1="270" y1="52" x2="270" y2="62" stroke="#2D3A2E" stroke-width="1.6"/>
+                        <text x="270" y="75" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2D3A2E">R₁ — C — O–R₂</text>
+                        <line x1="270" y1="80" x2="270" y2="94" stroke="#2B6CB0" stroke-width="1.6"/>
+                        <text x="270" y="108" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2B6CB0">OH</text>
+                        <text x="270" y="142" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">Abspaltung von R₂–O⁻</text>
+
+                        <line x1="346" y1="70" x2="374" y2="70" stroke="#3A5A3F" stroke-width="1.8"/><polygon points="378,70 371,66 371,74" fill="#3A5A3F"/>
+
+                        <!-- 3. Carbonsäure + Alkoholat -->
+                        <text x="456" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">3a. Säure + Alkoholat</text>
+                        <text x="456" y="64" text-anchor="middle" font-family="Raleway" font-size="10.2" font-weight="700" fill="#2D3A2E">R₁–COO<tspan fill="#9E3B2E">H</tspan></text>
+                        <text x="456" y="96" text-anchor="middle" font-family="Raleway" font-size="10.2" font-weight="700" fill="#2B6CB0">+  ⁻O–R₂</text>
+                        <path d="M 480 68 Q 490 80 472 88" fill="none" stroke="#9E3B2E" stroke-width="1.6"/><polygon points="468,89 475,91 473,85" fill="#9E3B2E"/>
+                        <text x="456" y="142" text-anchor="middle" font-family="Raleway" font-size="7.8" font-weight="700" fill="#9E3B2E">H⁺-Übergang (irreversibel!)</text>
+
+                        <line x1="522" y1="70" x2="550" y2="70" stroke="#9E3B2E" stroke-width="2"/><polygon points="554,70 547,66 547,74" fill="#9E3B2E"/>
+
+                        <!-- 4. Endprodukte -->
+                        <text x="634" y="18" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#3A5A3F">3b. Endprodukte</text>
+                        <rect x="560" y="34" width="148" height="78" rx="8" fill="#E8EFE9" stroke="#3A5A3F" stroke-width="1.6"/>
+                        <text x="634" y="62" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#3A5A3F">R₁–COO⁻</text>
+                        <text x="634" y="76" text-anchor="middle" font-family="Raleway" font-size="7.8" fill="#5A6B5C">(Carboxylat-Ion, mesomeriestab.)</text>
+                        <text x="634" y="98" text-anchor="middle" font-family="Raleway" font-size="10.5" font-weight="700" fill="#2B6CB0">+  R₂–OH (Alkohol)</text>
+                        <text x="634" y="142" text-anchor="middle" font-family="Raleway" font-size="7.8" font-weight="700" fill="#3A5A3F">vollständige Spaltung!</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="page-footer">
+                <span>[6. Fetthärtung (Hydrierung) &amp; Verseifung]</span>
+                <span>Olga V.</span>
+                <span>Seite 6</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const body = document.body;
+        const btnPlakat = document.getElementById('btn-plakat');
+        const btnDruck = document.getElementById('btn-druck');
+        const btnPrint = document.getElementById('btn-print');
+        const btnInhalt = document.getElementById('btn-inhalt');
+        const dropdown = document.getElementById('toc-dropdown');
+
+        btnPlakat.addEventListener('click', () => { body.classList.remove('print-mode'); btnPlakat.classList.add('active'); btnDruck.classList.remove('active'); });
+        btnDruck.addEventListener('click', () => { body.classList.add('print-mode'); btnDruck.classList.add('active'); btnPlakat.classList.remove('active'); });
+        btnPrint.addEventListener('click', () => { window.print(); });
+
+        btnInhalt.addEventListener('click', (e) => { e.stopPropagation(); dropdown.parentElement.classList.toggle('show'); });
+        document.addEventListener('click', (e) => { if (!dropdown.contains(e.target) && e.target !== btnInhalt) dropdown.parentElement.classList.remove('show'); });
+
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        if (btnFullscreen) {
+            btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(err => { console.error(err); });
+                    btnFullscreen.textContent = 'Vollbild beenden';
+                } else {
+                    if (document.exitFullscreen) { document.exitFullscreen(); btnFullscreen.textContent = 'Vollbild'; }
+                }
+            });
+        }
+
+        document.querySelectorAll('h1[id], h2[id]').forEach(heading => {
+            const item = document.createElement('a');
+            item.className = 'dropdown-item';
+            if (heading.tagName === 'H2') item.style.paddingLeft = '20px';
+
+            item.textContent = heading.textContent;
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdown.parentElement.classList.remove('show');
+                const topPosition = heading.getBoundingClientRect().top + window.scrollY - 80;
+                window.scrollTo({ top: topPosition, behavior: 'smooth' });
+            });
+            dropdown.appendChild(item);
+        });
+    </script>
+    <script src="../pdf-export.js"></script>
+</body>
+</html>
